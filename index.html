@@ -520,6 +520,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 
 <script>
 /* ===== EDIT THESE DETAILS ===== */
+let currentLang = "en";
 const CONFIG = {
   // Fill these details before publishing. Blank values are intentionally not displayed.
   name: "",
@@ -561,8 +562,8 @@ const d=new Date(),localToday=[d.getFullYear(),String(d.getMonth()+1).padStart(2
 document.getElementById("apptDate").min=localToday;
 
 const inr = n => {
-  if (n >= 1e7) return "₹" + +(n / 1e7).toFixed(2) + " crore";
-  if (n >= 1e5) return "₹" + +(n / 1e5).toFixed(2) + " lakh";
+  if (n >= 1e7) return "₹" + +(n / 1e7).toFixed(2) + (currentLang === "hi" ? " करोड़" : currentLang === "pa" ? " ਕਰੋੜ" : " crore");
+  if (n >= 1e5) return "₹" + +(n / 1e5).toFixed(2) + (currentLang === "hi" ? " लाख" : currentLang === "pa" ? " ਲੱਖ" : " lakh");
   return "₹" + n.toLocaleString("en-IN");
 };
 const ids = ["inc", "loan", "have"].map(i => document.getElementById(i));
@@ -570,7 +571,7 @@ function calc() {
   const [inc, loan, have] = ids.map(e => +e.value);
   ids.forEach(e => { document.getElementById(e.id + "O").textContent = inr(+e.value); });
   const need = Math.max(0, inc * 10 + loan - have);
-  document.getElementById("need").textContent = need ? inr(need) : "You may already be covered";
+  document.getElementById("need").textContent = need ? inr(need) : tr("You may already be covered");
   const msg = "Hello, I used the cover calculator on your website. Yearly income: " + inr(inc) +
     ", loans: " + inr(loan) + ", existing cover: " + inr(have) + ". Suggested cover: " + inr(need) + ". Can we discuss?";
   const link = document.getElementById("estWa");
@@ -582,7 +583,7 @@ calc();
 document.getElementById("leadForm").addEventListener("submit", e => {
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  if(!CONFIG.phone){alert("The advisor / agent has not added a WhatsApp number yet. Please use the contact details shared by the advisor / agent.");return;}
+  if(!CONFIG.phone){alert(tr("The advisor / agent has not added a WhatsApp number yet. Please use the contact details shared by the advisor / agent."));return;}
   const text="Hello, my name is "+v("fn")+". My phone number is "+v("fp")+". I am interested in: "+v("fi")+". Preferred call date: "+(v("apptDate")||"Not specified")+". Preferred time: "+v("apptTime")+"."+(v("fm")?" My question: "+v("fm"):"")+" Please contact me about this enquiry.";
   window.open(wa(text),"_blank","noopener,noreferrer");
 });
@@ -650,18 +651,58 @@ const LEAD = {
  hi: "यह वेबसाइट आपको LIC योजनाओं को समझने, विकल्पों की जानकारी लेने और पॉलिसी से जुड़ी सहायता पाने में मदद करने के लिए है।",
  pa: "ਇਹ ਵੈੱਬਸਾਈਟ ਤੁਹਾਨੂੰ LIC ਯੋਜਨਾਵਾਂ ਸਮਝਣ, ਵਿਕਲਪਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਲੈਣ ਅਤੇ ਪਾਲਿਸੀ ਨਾਲ ਜੁੜੀ ਮਦਦ ਲੈਣ ਵਿੱਚ ਸਹਾਇਤਾ ਲਈ ਹੈ।"
 };
-const leaf = [...document.querySelectorAll("h1,h2,h3,summary,label,button,p,li,a,small,span")]
-  .filter(el => !el.children.length && !el.hasAttribute("data-cfg") && el.textContent.trim());
-leaf.forEach(el => { el.dataset.en = el.textContent.trim(); });
-const lead = document.getElementById("lead"), leadEn = lead.innerHTML;
-function setLang(l) {
-  document.documentElement.lang = l;
-  leaf.forEach(el => { el.textContent = (l !== "en" && DICT[l][el.dataset.en]) || el.dataset.en; });
-  lead.innerHTML = l === "en" ? leadEn : LEAD[l];
-  try { localStorage.setItem("lang", l); } catch (e) {}
+
+function tr(key) {
+  return currentLang !== "en" && DICT[currentLang] && DICT[currentLang][key] ? DICT[currentLang][key] : key;
+}
+function trFormat(template, values = {}) {
+  return tr(template).replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
 }
 const langSel = document.getElementById("lang");
-langSel.addEventListener("change", () => setLang(langSel.value));
+const translatedTextNodes = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+let textNode;
+while ((textNode = walker.nextNode())) {
+  const parent = textNode.parentElement;
+  if (!parent || parent.closest("script,style,noscript,#lead,[data-cfg]")) continue;
+  if (!textNode.nodeValue.trim()) continue;
+  translatedTextNodes.push({node:textNode, original:textNode.nodeValue});
+}
+const savedAttributes = [];
+document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el => {
+  ["placeholder","aria-label","title","alt"].forEach(attr => {
+    if (el.hasAttribute(attr)) savedAttributes.push({el,attr,original:el.getAttribute(attr)});
+  });
+});
+const originalPageTitle = document.title;
+const localizedRefreshers = [];
+function setLang(lang) {
+  currentLang = DICT[lang] ? lang : "en";
+  document.documentElement.lang = currentLang;
+  translatedTextNodes.forEach(({node,original}) => {
+    const leading = original.match(/^\s*/)?.[0] || "";
+    const trailing = original.match(/\s*$/)?.[0] || "";
+    node.nodeValue = leading + tr(original.trim()) + trailing;
+  });
+  savedAttributes.forEach(({el,attr,original}) => el.setAttribute(attr,tr(original)));
+  document.title = tr(originalPageTitle);
+  const name = (CONFIG.name || "").trim();
+  let leadText;
+  if (currentLang === "hi") {
+    leadText = name ? name + " आपके LIC सलाहकार / एजेंट हैं। LIC योजनाओं के विकल्प समझें और अपनी मौजूदा पॉलिसी के लिए सहायता पाएँ।" : "मैं आपका व्यक्तिगत LIC सलाहकार / एजेंट हूँ। LIC योजनाओं के विकल्प समझें और अपनी मौजूदा पॉलिसी के लिए सहायता पाएँ।";
+  } else if (currentLang === "pa") {
+    leadText = name ? name + " ਤੁਹਾਡੇ LIC ਸਲਾਹਕਾਰ / ਏਜੰਟ ਹਨ। LIC ਯੋਜਨਾਵਾਂ ਦੇ ਵਿਕਲਪ ਸਮਝੋ ਅਤੇ ਆਪਣੀ ਮੌਜੂਦਾ ਪਾਲਿਸੀ ਲਈ ਮਦਦ ਲਵੋ।" : "ਮੈਂ ਤੁਹਾਡਾ ਨਿੱਜੀ LIC ਸਲਾਹਕਾਰ / ਏਜੰਟ ਹਾਂ। LIC ਯੋਜਨਾਵਾਂ ਦੇ ਵਿਕਲਪ ਸਮਝੋ ਅਤੇ ਆਪਣੀ ਮੌਜੂਦਾ ਪਾਲਿਸੀ ਲਈ ਮਦਦ ਲਵੋ।";
+  } else {
+    leadText = name ? "I’m " + name + ", your personal LIC advisor / agent. Get clear guidance on LIC plans, understand your options and receive help with your existing policy." : "I’m your personal LIC advisor / agent. Get clear guidance on LIC plans, understand your options and receive help with your existing policy.";
+  }
+  document.getElementById("lead").textContent = leadText;
+  langSel.value = currentLang;
+  try { localStorage.setItem("lang",currentLang); } catch(e) {}
+  if (typeof calc === "function") calc();
+  localizedRefreshers.forEach(refresh => refresh());
+  if (typeof renderPlanComparison === "function") renderPlanComparison();
+}
+langSel.addEventListener("change",() => setLang(langSel.value));
 
 /* ---------- about, reviews, search data ---------- */
 document.getElementById("aboutText").textContent = CONFIG.about;
@@ -688,21 +729,22 @@ function bind(ids, out, btn, fn) {
   const els = ids.map(i => document.getElementById(i));
   const run = () => {
     const v = els.map(e => +e.value);
-    els.forEach(e => { document.getElementById(e.id + "O").textContent = e.dataset.u === "y" ? e.value + " years" : inr(+e.value); });
-    const [big, small, msg] = fn(...v);
+    els.forEach(e => { document.getElementById(e.id + "O").textContent = e.dataset.u === "y" ? e.value + " " + tr("years") : inr(+e.value); });
+    const [big, detail, msg] = fn(...v);
+    const small = typeof detail === "string" ? tr(detail) : trFormat(detail.template, detail.values);
     document.getElementById(out).innerHTML = "<small>" + small + "</small><strong>" + big + "</strong>";
     const l = document.getElementById(btn); l.href = wa(msg); l.target = "_blank"; l.rel = "noopener";
   };
-  els.forEach(e => e.addEventListener("input", run)); run();
+  els.forEach(e => e.addEventListener("input", run)); localizedRefreshers.push(run); run();
 }
 bind(["chC", "chY"], "chR", "chB", (cost, yrs) => {
   const fut = Math.round(cost * 1.06 ** yrs), per = Math.round(fut / yrs);
-  return [inr(fut), "Estimated cost in " + yrs + " years. Set aside about " + inr(per) + " a year, before any returns.",
+  return [inr(fut), {template:"Estimated cost in {years} years. Set aside about {amount} a year, before any returns.",values:{years:yrs,amount:inr(per)}},
     "Hello, I used the child planner. Cost today " + inr(cost) + ", " + yrs + " years to go, estimated cost " + inr(fut) + ". Can we discuss?"];
 });
 bind(["rtE", "rtY"], "rtR", "rtB", (exp, yrs) => {
   const m = Math.round(exp * 1.06 ** yrs), corpus = m * 12 * 25;
-  return [inr(corpus), "Fund to aim for (25 times yearly spending). Your monthly need then: about " + inr(m) + ".",
+  return [inr(corpus), {template:"Fund to aim for (25 times yearly spending). Your monthly need then: about {amount}.",values:{amount:inr(m)}},
     "Hello, I used the retirement planner. Expenses today " + inr(exp) + "/month, " + yrs + " years to retire, fund needed about " + inr(corpus) + ". Can we discuss?"];
 });
 
@@ -718,13 +760,13 @@ function renderPlanComparison(){
  const a=document.getElementById("compareA"),b=document.getElementById("compareB"),out=document.getElementById("compareOutput");if(!a||!b||!out)return;
  const x=PLAN_GUIDE[a.value],y=PLAN_GUIDE[b.value],rows=[["Main purpose","purpose"],["Benefits to check","benefit"],["When benefits may be paid","timing"],["Questions to consider","consider"]];
  const safe=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- out.innerHTML='<table class="compare-table"><thead><tr><th>What to compare</th><th>'+safe(x.name)+'</th><th>'+safe(y.name)+'</th></tr></thead><tbody>'+rows.map(([label,key])=>'<tr><td>'+safe(label)+'</td><td>'+safe(x[key])+'</td><td>'+safe(y[key])+'</td></tr>').join('')+'</tbody></table>';
+ out.innerHTML='<table class="compare-table"><thead><tr><th>What to compare</th><th>'+safe(tr(x.name))+'</th><th>'+safe(tr(y.name))+'</th></tr></thead><tbody>'+rows.map(([label,key])=>'<tr><td>'+safe(tr(label))+'</td><td>'+safe(tr(x[key]))+'</td><td>'+safe(tr(y[key]))+'</td></tr>').join('')+'</tbody></table>';
 }
 document.getElementById("compareA").addEventListener("change",renderPlanComparison);
 document.getElementById("compareB").addEventListener("change",renderPlanComparison);
 renderPlanComparison();
 
-try { const sv = localStorage.getItem("lang"); if (sv && DICT[sv]) { langSel.value = sv; setLang(sv); } } catch (e) {}
+try { const sv = localStorage.getItem("lang"); if (sv && DICT[sv]) setLang(sv); } catch (e) {}
 </script>
 </body>
 </html>
