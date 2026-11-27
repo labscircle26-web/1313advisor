@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1313 LIC Advisor – Life insurance guidance for your family</title>
+<meta name="description" content="1313 LIC Advisor helps families choose the right LIC life insurance plan: term, endowment, money-back, pension and child plans. Talk to an advisor on call or WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<link rel="canonical" href="https://labscircle26-web.github.io/1313advisor/">
+<meta property="og:title" content="1313 LIC Advisor">
+<meta property="og:description" content="Plain-language LIC life insurance guidance for your family. Free calculators, call or WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1f4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1b33; --muted:#4a566e; --blue:#12306b; --blue-deep:#0b1f4a;
+  --gold:#f0a81a; --gold-dark:#c98a08; --tint:#e8eef9; --paper:#f7f9fc; --line:#d5dded; --white:#fff;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;color:var(--blue-deep)}
+h2{font-size:clamp(1.6rem,3.2vw,2.25rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1rem}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--blue-deep);color:var(--white)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.25rem;max-width:1120px;margin:0 auto}
+.brand{font:800 1.3rem var(--head);color:var(--white);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--gold)}
+nav{display:flex;gap:1.4rem;align-items:center}
+nav a{color:#dbe5fa;text-decoration:none;font-weight:600;font-size:.98rem}
+nav a:hover{color:var(--white)}
+.btn{display:inline-block;border:0;border-radius:6px;padding:.8rem 1.35rem;font:700 1rem var(--head);text-decoration:none;cursor:pointer;text-align:center}
+.btn-gold{background:var(--gold);color:var(--blue-deep)}
+.btn-gold:hover{background:#ffbb33}
+.btn-line{border:2px solid #8fa5d6;color:var(--white);background:transparent}
+.btn-line:hover{border-color:var(--white)}
+.btn-blue{background:var(--blue);color:var(--white)}
+.btn-blue:hover{background:var(--blue-deep)}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{background:var(--blue-deep);color:var(--white);padding:3.5rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{color:var(--white);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.02em;max-width:14ch}
+.hero p.lead{font-size:1.2rem;color:#cdd9f2;max-width:34rem;margin:1.2rem 0 1.8rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.promise{margin:2rem 0 0;padding:0;list-style:none;color:#b7c6e8;font-size:.98rem}
+.promise li{padding-left:1.4rem;position:relative;margin-bottom:.3rem}
+.promise li::before{content:"";position:absolute;left:0;top:.62em;width:.7rem;height:.35rem;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg) translateY(-50%)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:2.2rem}}
+
+/* estimator */
+.est{background:var(--white);color:var(--ink);border-radius:10px;padding:1.6rem;border-top:6px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.est h2{font-size:1.35rem;margin-bottom:.3rem}
+.est .sub{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
+.field{margin-bottom:1.05rem}
+.field label{display:flex;justify-content:space-between;font-weight:600;font-size:.97rem;margin-bottom:.3rem}
+.field output{color:var(--blue);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number],input[type=text],input[type=tel],select,textarea{width:100%;padding:.65rem .75rem;border:1.5px solid var(--line);border-radius:6px;font:inherit;background:var(--white);color:var(--ink)}
+.result{background:var(--tint);border-radius:8px;padding:1rem 1.1rem;margin:1.2rem 0 1rem}
+.result small{display:block;color:var(--muted);font-size:.92rem}
+.result strong{font:800 2rem var(--head);color:var(--blue-deep);display:block;line-height:1.2}
+.est .btn{width:100%}
+.fine{font-size:.85rem;color:var(--muted);margin:.8rem 0 0}
+
+/* sections */
+section{padding:4.2rem 0}
+.intro{max-width:40rem;margin:.8rem 0 2.2rem;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem}
+.plan{border-top:2px solid var(--blue);padding:1rem 0 1.6rem}
+.plan h3{margin-bottom:.3rem}
+.plan p{color:var(--muted);margin:0}
+.plan em{font-style:normal;font-weight:600;color:var(--ink)}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+.alt{background:var(--tint)}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem 3rem}
+.why div{border-left:4px solid var(--gold);padding-left:1rem}
+.why p{margin:.25rem 0 0;color:var(--muted)}
+@media(max-width:700px){.why{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--blue);color:var(--white);font:800 1.1rem var(--head);margin-bottom:.8rem}
+.steps p{color:var(--muted);margin:.3rem 0 0}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font:700 1.1rem var(--head);color:var(--blue-deep);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--gold-dark);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:.7rem 0 0;color:var(--muted);max-width:46rem}
+
+/* contact */
+.contact{background:var(--blue-deep);color:var(--white)}
+.contact h2{color:var(--white)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact .intro{color:#cdd9f2}
+.direct p{margin:0 0 .6rem;color:#cdd9f2}
+.direct a{color:var(--white);font-weight:600}
+.form{background:var(--white);color:var(--ink);border-radius:10px;padding:1.5rem}
+.form label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.3rem}
+.form .field{margin-bottom:.9rem}
+@media(max-width:850px){.contact .wrap{grid-template-columns:1fr}}
+
+footer{background:#081634;color:#9fb0d6;padding:2rem 0;font-size:.88rem}
+footer p{margin:0 0 .6rem;max-width:62rem}
+footer a{color:#cfdcf7}
+.lang{width:auto;background:transparent;color:var(--white);border:1px solid #8fa5d6;border-radius:6px;padding:.35rem .5rem;font:600 .9rem var(--body)}
+.lang option{color:#000}
+.about{display:grid;grid-template-columns:240px 1fr;gap:2.5rem;align-items:center}
+.photo{position:relative;width:220px;height:220px;border-radius:50%;background:var(--blue);color:var(--gold);display:grid;place-items:center;font:800 3.4rem var(--head);overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.facts{list-style:none;padding:0;margin:1rem 0 0;color:var(--muted);font-size:.95rem}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+.tool{background:var(--white);border-radius:10px;padding:1.4rem;border-top:6px solid var(--blue)}
+.tool h3{margin-bottom:1rem}
+.tool .btn{width:100%}
+.rev{background:var(--white)}
+.fab{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30}
+.fab a{flex:1;padding:.85rem;padding-bottom:calc(.85rem + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font:700 1rem var(--head);text-decoration:none}
+@media(max-width:800px){.about,.tools{grid-template-columns:1fr}.photo{margin:0 auto}}
+@media(max-width:760px){.fab{display:flex}footer{padding-bottom:5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">1313 <b>LIC</b> Advisor</a>
+    <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
+    <nav>
+      <a href="#plans">Plans</a>
+      <a href="#about">About</a>
+      <a href="#process">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-gold" href="#contact">Get a free call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Protect the people who depend on you.</h1>
+      <p class="lead" id="lead">I’m <span data-cfg="name">Your Name</span>, an LIC advisor. I help families pick a life insurance plan they understand, can afford, and won’t regret, then stay with them for the life of the policy.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-wa="Hello, I’d like to talk about LIC plans." href="#contact">Chat on WhatsApp</a>
+        <a class="btn btn-line" data-tel href="#contact">Call me</a>
+      </div>
+      <ul class="promise">
+        <li>Plain-language advice, with every figure given in writing</li>
+        <li>No pressure and no charge for my guidance</li>
+        <li>Help with forms, renewals, nominee changes and claims</li>
+      </ul>
+    </div>
+
+    <div class="est" id="estimator">
+      <h2>How much cover does your family need?</h2>
+      <p class="sub">Move the sliders for a quick starting figure.</p>
+      <div class="field">
+        <label for="inc"><span>Your yearly income</span> <output id="incO"></output></label>
+        <input id="inc" type="range" min="200000" max="5000000" step="50000" value="600000">
+      </div>
+      <div class="field">
+        <label for="loan"><span>Loans you still owe</span> <output id="loanO"></output></label>
+        <input id="loan" type="range" min="0" max="10000000" step="100000" value="0">
+      </div>
+      <div class="field">
+        <label for="have"><span>Life cover you already have</span> <output id="haveO"></output></label>
+        <input id="have" type="range" min="0" max="10000000" step="100000" value="0">
+      </div>
+      <div class="result" aria-live="polite">
+        <small>Suggested life cover</small>
+        <strong id="need">–</strong>
+      </div>
+      <a class="btn btn-blue" id="estWa" href="#contact">Review this with me on WhatsApp</a>
+      <p class="fine">A rough guide using the common rule of 10 times yearly income, plus loans, minus existing cover. Your actual need depends on your family, goals and budget.</p>
+    </div>
+  </div>
+</div>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>LIC plans, matched to what you’re trying to do</h2>
+    <p class="intro">Plans and features change over time. I’ll show you what is currently on offer for your age and goal, and explain the trade-offs before you decide.</p>
+    <div class="plans">
+      <div class="plan"><h3>Term plans</h3><p>Pure protection: the largest cover for the smallest premium. <em>Best for earning members with dependants or loans.</em></p></div>
+      <div class="plan"><h3>Endowment plans</h3><p>Life cover along with savings, with a lump sum if you complete the term. <em>Best for disciplined, goal-based saving.</em></p></div>
+      <div class="plan"><h3>Money-back plans</h3><p>Cover with part-payments at fixed points in the term. <em>Best when expenses arrive at known intervals.</em></p></div>
+      <div class="plan"><h3>Whole life plans</h3><p>Cover that continues for your whole life. <em>Best for leaving something behind for your family.</em></p></div>
+      <div class="plan"><h3>Pension and annuity plans</h3><p>A regular income once you stop working. <em>Best for planning a steady retirement.</em></p></div>
+      <div class="plan"><h3>Child plans</h3><p>Built around a future milestone such as education or marriage. <em>Best for parents planning ahead.</em></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What working with me looks like</h2>
+    <div class="why" style="margin-top:2rem">
+      <div><h3>I explain, you decide</h3><p>You get the premium, term, cover and exclusions in simple words, so there are no surprises later.</p></div>
+      <div><h3>Your needs come first</h3><p>If a smaller or simpler plan fits you better, that’s the one I’ll suggest.</p></div>
+      <div><h3>I’m there after the sale</h3><p>Premium reminders, address and nominee updates, policy loans and claim paperwork: ask me anytime.</p></div>
+      <div><h3>Easy to reach</h3><p>Call or message me on WhatsApp. You will talk to me, not a call centre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="photo"><span id="ini"></span><img id="photo" src="photo.jpg" alt="" onerror="this.remove()"></div>
+    <div>
+      <h2>Meet your advisor</h2>
+      <p id="aboutText" style="margin-top:1rem"></p>
+      <ul class="facts">
+        <li>LIC agent code: <span data-cfg="agentCode"></span></li>
+        <li>IRDAI licence no.: <span data-cfg="irdai"></span></li>
+        <li>Based in <span data-cfg="city"></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="tools">
+  <div class="wrap">
+    <h2>More ways to plan</h2>
+    <div class="tools" style="margin-top:2rem">
+      <div class="tool"><h3>Your child’s future</h3>
+        <div class="field"><label for="chC"><span>Cost today</span> <output id="chCO"></output></label><input id="chC" type="range" min="200000" max="5000000" step="100000" value="1000000"></div>
+        <div class="field"><label for="chY"><span>Years to go</span> <output id="chYO"></output></label><input id="chY" data-u="y" type="range" min="1" max="25" value="15"></div>
+        <div class="result" id="chR" aria-live="polite"></div>
+        <a class="btn btn-blue" id="chB" href="#contact">Review this with me on WhatsApp</a>
+      </div>
+      <div class="tool"><h3>Retirement income</h3>
+        <div class="field"><label for="rtE"><span>Monthly expenses today</span> <output id="rtEO"></output></label><input id="rtE" type="range" min="10000" max="200000" step="5000" value="40000"></div>
+        <div class="field"><label for="rtY"><span>Years to retirement</span> <output id="rtYO"></output></label><input id="rtY" data-u="y" type="range" min="5" max="35" value="25"></div>
+        <div class="result" id="rtR" aria-live="polite"></div>
+        <a class="btn btn-blue" id="rtB" href="#contact">Review this with me on WhatsApp</a>
+      </div>
+    </div>
+    <p class="fine">Illustrative only. Assumes 6% yearly inflation. Not a quote, a return or a guarantee.</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>From first call to policy in three steps</h2>
+    <ol class="steps" style="margin-top:2rem">
+      <li><h3>We talk</h3><p>A short call about your family, income, goals and budget. No documents needed yet.</p></li>
+      <li><h3>I compare</h3><p>I send two or three suitable plans with premiums and benefits written out side by side.</p></li>
+      <li><h3>We complete it</h3><p>I help with the proposal form, KYC and any medical requirements, then follow up until your policy is issued.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rev" id="reviews" hidden>
+  <div class="wrap"><h2>What families say</h2><div class="why" id="revList" style="margin-top:2rem"></div></div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>Questions people ask me</h2>
+    <div style="margin-top:1.6rem;max-width:52rem">
+      <details><summary>How much life cover should I buy?</summary><p>A common starting point is about 10 times your yearly income, plus any loans, minus cover you already hold. Use the calculator at the top of this page, then we can adjust for children, dependent parents and your budget.</p></details>
+      <details><summary>Do you charge me for your advice?</summary><p>No. My guidance is free of charge. LIC pays agent commission under its own rules.</p></details>
+      <details><summary>Which documents will I need?</summary><p>Usually proof of identity, address and age, a recent photograph and bank details. Higher covers may also need income proof or a medical check-up. I’ll give you the exact list for your plan.</p></details>
+      <details><summary>Can I pay premiums online?</summary><p>Yes. LIC offers online premium payment on its official portal, and I’m happy to walk you through setting it up.</p></details>
+      <details><summary>Will I get tax benefits?</summary><p>Premiums and benefits may qualify for tax benefits under the income tax rules in force, depending on your situation. Please confirm with a tax professional before relying on this.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <h2>Already have an LIC policy?</h2>
+    <p class="intro">I’m happy to help with the following. Official services are on LIC’s own website.</p>
+    <div class="why">
+      <div><h3>Pay your premium</h3><p>Pay online on LIC’s official portal, or ask me to guide you step by step.</p></div>
+      <div><h3>Update your details</h3><p>Change your address, mobile number or nominee.</p></div>
+      <div><h3>Loans and revival</h3><p>Check whether you can borrow against your policy or revive a lapsed one.</p></div>
+      <div><h3>Make a claim</h3><p>Call me first and I’ll guide you through the paperwork.</p></div>
+    </div>
+    <p style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem">
+      <a class="btn btn-blue" href="https://licindia.in" target="_blank" rel="noopener">Open LIC’s official website</a>
+      <a class="btn btn-gold" data-wa="Hello, I need help with my existing LIC policy." href="#contact">Ask me on WhatsApp</a>
+    </p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s talk about your family’s plan</h2>
+      <p class="intro">Tell me a little about what you need and I’ll get back to you personally, usually the same day.</p>
+      <div class="direct">
+        <p>Phone: <a data-tel data-cfg="phoneShow" href="#">+91 XXXXX XXXXX</a></p>
+        <p>WhatsApp: <a data-wa="Hello, I’d like to talk about LIC plans." data-cfg="phoneShow" href="#">+91 XXXXX XXXXX</a></p>
+        <p>Email: <a data-mail data-cfg="email" href="#">you@example.com</a></p>
+        <p>Based in <span data-cfg="city">Your City</span></p>
+      </div>
+    </div>
+    <div class="form">
+      <form id="leadForm">
+        <div class="field"><label for="fn">Your name</label><input id="fn" type="text" required autocomplete="name"></div>
+        <div class="field"><label for="fp">Phone number</label><input id="fp" type="tel" required autocomplete="tel"></div>
+        <div class="field"><label for="fi">I’m interested in</label>
+          <select id="fi"><option>Term plan</option><option>Endowment plan</option><option>Money-back plan</option><option>Child plan</option><option>Pension plan</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="fm">Anything else I should know? (optional)</label><textarea id="fm" rows="3"></textarea></div>
+        <button class="btn btn-blue" type="submit" style="width:100%">Send on WhatsApp</button>
+        <p class="fine">This opens WhatsApp with your message ready to send. Nothing is stored on this website.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>1313 LIC Advisor</strong> · <span data-cfg="name">Your Name</span> · LIC agent code <span data-cfg="agentCode">XXXXXXXX</span> · IRDAI licence no. <span data-cfg="irdai">XXXXXXXX</span></p>
+    <p>This is an independent website of an LIC agent. It is not the official website of the Life Insurance Corporation of India. For official information visit <a href="https://licindia.in" rel="noopener">licindia.in</a>.</p>
+    <p>Insurance is the subject matter of solicitation. Plan features, premiums and benefits depend on the policy terms. Please read the sales brochure and policy document carefully before concluding a sale. Figures in the cover calculator are illustrative only.</p>
+    <p>© <span id="yr"></span> 1313 LIC Advisor</p>
+  </div>
+</footer>
+
+<div class="fab"><a data-tel style="background:var(--blue)" href="#contact">Call</a><a data-wa="Hello, I’d like to talk about LIC plans." style="background:#16794c" href="#contact">WhatsApp</a></div>
+
+<script>
+/* ===== EDIT THESE DETAILS ===== */
+const CONFIG = {
+  name: "Your Name",
+  phone: "919999999999",          // country code + number, digits only
+  phoneShow: "+91 99999 99999",
+  email: "you@example.com",
+  city: "Your City",
+  agentCode: "XXXXXXXX",
+  irdai: "XXXXXXXX",
+  siteUrl: "https://labscircle26-web.github.io/1313advisor/",
+  about: "Write 2 or 3 sentences about yourself here: how long you have been an LIC advisor, who you usually help, and why you started this site.",
+  // Add only real reviews that the customer has agreed to share. Example:
+  // { quote: "Clear and honest advice.", name: "Customer name, City" }
+  reviews: [],
+  formEndpoint: ""                // optional: your Formspree URL, e.g. https://formspree.io/f/xxxxxxx
+};
+/* ============================== */
+
+document.querySelectorAll("[data-cfg]").forEach(el => { el.textContent = CONFIG[el.dataset.cfg]; });
+const wa = t => "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-tel]").forEach(a => { a.href = "tel:+" + CONFIG.phone; });
+document.querySelectorAll("[data-mail]").forEach(a => { a.href = "mailto:" + CONFIG.email; });
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const inr = n => {
+  if (n >= 1e7) return "₹" + +(n / 1e7).toFixed(2) + " crore";
+  if (n >= 1e5) return "₹" + +(n / 1e5).toFixed(2) + " lakh";
+  return "₹" + n.toLocaleString("en-IN");
+};
+const ids = ["inc", "loan", "have"].map(i => document.getElementById(i));
+function calc() {
+  const [inc, loan, have] = ids.map(e => +e.value);
+  ids.forEach(e => { document.getElementById(e.id + "O").textContent = inr(+e.value); });
+  const need = Math.max(0, inc * 10 + loan - have);
+  document.getElementById("need").textContent = need ? inr(need) : "You may already be covered";
+  const msg = "Hello, I used the cover calculator on your website. Yearly income: " + inr(inc) +
+    ", loans: " + inr(loan) + ", existing cover: " + inr(have) + ". Suggested cover: " + inr(need) + ". Can we discuss?";
+  const link = document.getElementById("estWa");
+  link.href = wa(msg); link.target = "_blank"; link.rel = "noopener";
+}
+ids.forEach(e => e.addEventListener("input", calc));
+calc();
+
+document.getElementById("leadForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const text = "Hello, my name is " + v("fn") + ". I’m interested in a " + v("fi") + "." +
+    (v("fm") ? " " + v("fm") : "") + " Please call me on " + v("fp") + ".";
+  if (CONFIG.formEndpoint) {
+    fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name: v("fn"), phone: v("fp"), interest: v("fi"), message: v("fm") }) }).catch(() => {});
+  }
+  window.open(wa(text), "_blank", "noopener");
+});
+
+/* ---------- language (leaf text is matched by its English wording) ---------- */
+const DICT = {
+ hi: {"Plans":"योजनाएँ","About":"परिचय","How it works":"यह कैसे काम करता है","FAQ":"सवाल-जवाब","Get a free call":"मुफ़्त कॉल पाएँ",
+  "Protect the people who depend on you.":"उनकी सुरक्षा करें, जो आप पर निर्भर हैं।",
+  "Chat on WhatsApp":"WhatsApp पर बात करें","Call me":"मुझे कॉल करें","Call":"कॉल",
+  "Plain-language advice, with every figure given in writing":"सरल भाषा में सलाह, हर आँकड़ा लिखित में",
+  "No pressure and no charge for my guidance":"कोई दबाव नहीं, और मार्गदर्शन के लिए कोई शुल्क नहीं",
+  "Help with forms, renewals, nominee changes and claims":"फ़ॉर्म, नवीनीकरण, नॉमिनी बदलाव और क्लेम में मदद",
+  "How much cover does your family need?":"आपके परिवार को कितने कवर की ज़रूरत है?",
+  "Move the sliders for a quick starting figure.":"शुरुआती अंदाज़े के लिए स्लाइडर चलाएँ।",
+  "Your yearly income":"आपकी वार्षिक आय","Loans you still owe":"बकाया लोन","Life cover you already have":"आपके पास पहले से मौजूद जीवन कवर",
+  "Suggested life cover":"सुझाया गया जीवन कवर","Review this with me on WhatsApp":"WhatsApp पर मेरे साथ इसे देखें",
+  "LIC plans, matched to what you’re trying to do":"आपके लक्ष्य के अनुसार LIC योजनाएँ",
+  "Meet your advisor":"अपने सलाहकार से मिलें","What working with me looks like":"मेरे साथ काम करना कैसा रहता है",
+  "More ways to plan":"योजना बनाने के और तरीके","Your child’s future":"बच्चे का भविष्य","Retirement income":"रिटायरमेंट आय",
+  "From first call to policy in three steps":"पहली कॉल से पॉलिसी तक, तीन कदम","What families say":"परिवार क्या कहते हैं",
+  "Questions people ask me":"लोग मुझसे ये सवाल पूछते हैं","Already have an LIC policy?":"क्या आपके पास पहले से LIC पॉलिसी है?",
+  "Open LIC’s official website":"LIC की आधिकारिक वेबसाइट खोलें","Ask me on WhatsApp":"WhatsApp पर पूछें",
+  "Let’s talk about your family’s plan":"आइए आपके परिवार की योजना पर बात करें",
+  "Tell me a little about what you need and I’ll get back to you personally, usually the same day.":"अपनी ज़रूरत बताएँ, आपसे व्यक्तिगत रूप से संपर्क किया जाएगा, आमतौर पर उसी दिन।",
+  "Your name":"आपका नाम","Phone number":"फ़ोन नंबर","I’m interested in":"मेरी रुचि इसमें है",
+  "Anything else I should know? (optional)":"और कुछ बताना चाहें? (वैकल्पिक)","Send on WhatsApp":"WhatsApp पर भेजें"},
+ pa: {"Plans":"ਯੋਜਨਾਵਾਂ","About":"ਜਾਣ-ਪਛਾਣ","How it works":"ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ","FAQ":"ਸਵਾਲ-ਜਵਾਬ","Get a free call":"ਮੁਫ਼ਤ ਕਾਲ ਲਓ",
+  "Protect the people who depend on you.":"ਉਨ੍ਹਾਂ ਦੀ ਸੁਰੱਖਿਆ ਕਰੋ, ਜੋ ਤੁਹਾਡੇ ’ਤੇ ਨਿਰਭਰ ਹਨ।",
+  "Chat on WhatsApp":"WhatsApp ’ਤੇ ਗੱਲ ਕਰੋ","Call me":"ਮੈਨੂੰ ਕਾਲ ਕਰੋ","Call":"ਕਾਲ",
+  "Plain-language advice, with every figure given in writing":"ਸਰਲ ਭਾਸ਼ਾ ਵਿੱਚ ਸਲਾਹ, ਹਰ ਅੰਕੜਾ ਲਿਖਤੀ ਰੂਪ ਵਿੱਚ",
+  "No pressure and no charge for my guidance":"ਕੋਈ ਦਬਾਅ ਨਹੀਂ, ਅਤੇ ਮਾਰਗਦਰਸ਼ਨ ਲਈ ਕੋਈ ਫੀਸ ਨਹੀਂ",
+  "Help with forms, renewals, nominee changes and claims":"ਫਾਰਮ, ਨਵੀਨੀਕਰਨ, ਨਾਮਿਨੀ ਬਦਲਾਅ ਅਤੇ ਕਲੇਮ ਵਿੱਚ ਮਦਦ",
+  "How much cover does your family need?":"ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਕਿੰਨੇ ਕਵਰ ਦੀ ਲੋੜ ਹੈ?",
+  "Move the sliders for a quick starting figure.":"ਸ਼ੁਰੂਆਤੀ ਅੰਦਾਜ਼ੇ ਲਈ ਸਲਾਈਡਰ ਹਿਲਾਓ।",
+  "Your yearly income":"ਤੁਹਾਡੀ ਸਾਲਾਨਾ ਆਮਦਨ","Loans you still owe":"ਬਕਾਇਆ ਕਰਜ਼ੇ","Life cover you already have":"ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਜੀਵਨ ਕਵਰ",
+  "Suggested life cover":"ਸੁਝਾਇਆ ਗਿਆ ਜੀਵਨ ਕਵਰ","Review this with me on WhatsApp":"WhatsApp ’ਤੇ ਮੇਰੇ ਨਾਲ ਇਹ ਵੇਖੋ",
+  "LIC plans, matched to what you’re trying to do":"ਤੁਹਾਡੇ ਟੀਚੇ ਮੁਤਾਬਕ LIC ਯੋਜਨਾਵਾਂ",
+  "Meet your advisor":"ਆਪਣੇ ਸਲਾਹਕਾਰ ਨੂੰ ਮਿਲੋ","What working with me looks like":"ਮੇਰੇ ਨਾਲ ਕੰਮ ਕਰਨਾ ਕਿਹੋ ਜਿਹਾ ਹੈ",
+  "More ways to plan":"ਯੋਜਨਾ ਬਣਾਉਣ ਦੇ ਹੋਰ ਤਰੀਕੇ","Your child’s future":"ਬੱਚੇ ਦਾ ਭਵਿੱਖ","Retirement income":"ਰਿਟਾਇਰਮੈਂਟ ਆਮਦਨ",
+  "From first call to policy in three steps":"ਪਹਿਲੀ ਕਾਲ ਤੋਂ ਪਾਲਿਸੀ ਤੱਕ, ਤਿੰਨ ਕਦਮ","What families say":"ਪਰਿਵਾਰ ਕੀ ਕਹਿੰਦੇ ਹਨ",
+  "Questions people ask me":"ਲੋਕ ਮੈਨੂੰ ਇਹ ਸਵਾਲ ਪੁੱਛਦੇ ਹਨ","Already have an LIC policy?":"ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਤੋਂ LIC ਪਾਲਿਸੀ ਹੈ?",
+  "Open LIC’s official website":"LIC ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ਖੋਲ੍ਹੋ","Ask me on WhatsApp":"WhatsApp ’ਤੇ ਪੁੱਛੋ",
+  "Let’s talk about your family’s plan":"ਆਓ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀ ਯੋਜਨਾ ਬਾਰੇ ਗੱਲ ਕਰੀਏ",
+  "Tell me a little about what you need and I’ll get back to you personally, usually the same day.":"ਆਪਣੀ ਲੋੜ ਦੱਸੋ, ਤੁਹਾਡੇ ਨਾਲ ਨਿੱਜੀ ਤੌਰ ’ਤੇ ਸੰਪਰਕ ਕੀਤਾ ਜਾਵੇਗਾ, ਆਮ ਤੌਰ ’ਤੇ ਉਸੇ ਦਿਨ।",
+  "Your name":"ਤੁਹਾਡਾ ਨਾਮ","Phone number":"ਫ਼ੋਨ ਨੰਬਰ","I’m interested in":"ਮੇਰੀ ਦਿਲਚਸਪੀ ਇਸ ਵਿੱਚ ਹੈ",
+  "Anything else I should know? (optional)":"ਹੋਰ ਕੁਝ ਦੱਸਣਾ ਚਾਹੋ? (ਵਿਕਲਪਿਕ)","Send on WhatsApp":"WhatsApp ’ਤੇ ਭੇਜੋ"}
+};
+const LEAD = {
+ hi: "मैं {name}, LIC सलाहकार हूँ। परिवारों को ऐसी योजना चुनने में मदद के लिए मैं यहाँ हूँ जिसे वे समझ सकें, जो उनके बजट में हो और जिस पर बाद में पछतावा न हो। पॉलिसी की पूरी अवधि में भी साथ बना रहना मेरी ज़िम्मेदारी है।",
+ pa: "ਮੈਂ {name}, LIC ਸਲਾਹਕਾਰ ਹਾਂ। ਪਰਿਵਾਰਾਂ ਨੂੰ ਅਜਿਹੀ ਯੋਜਨਾ ਚੁਣਨ ਵਿੱਚ ਮਦਦ ਕਰਨਾ ਮੇਰਾ ਕੰਮ ਹੈ ਜਿਸ ਨੂੰ ਉਹ ਸਮਝ ਸਕਣ, ਜੋ ਉਨ੍ਹਾਂ ਦੇ ਬਜਟ ਵਿੱਚ ਹੋਵੇ ਅਤੇ ਜਿਸ ਦਾ ਬਾਅਦ ਵਿੱਚ ਪਛਤਾਵਾ ਨਾ ਹੋਵੇ। ਪਾਲਿਸੀ ਦੀ ਪੂਰੀ ਮਿਆਦ ਦੌਰਾਨ ਨਾਲ ਰਹਿਣਾ ਵੀ ਮੇਰੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੈ।"
+};
+const leaf = [...document.querySelectorAll("h1,h2,h3,summary,label,button,p,li,a,small,span")]
+  .filter(el => !el.children.length && !el.hasAttribute("data-cfg") && el.textContent.trim());
+leaf.forEach(el => { el.dataset.en = el.textContent.trim(); });
+const lead = document.getElementById("lead"), leadEn = lead.innerHTML;
+function setLang(l) {
+  document.documentElement.lang = l;
+  leaf.forEach(el => { el.textContent = (l !== "en" && DICT[l][el.dataset.en]) || el.dataset.en; });
+  lead.innerHTML = l === "en" ? leadEn : LEAD[l].replace("{name}", CONFIG.name);
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+const langSel = document.getElementById("lang");
+langSel.addEventListener("change", () => setLang(langSel.value));
+
+/* ---------- about, reviews, search data ---------- */
+document.getElementById("aboutText").textContent = CONFIG.about;
+document.getElementById("ini").textContent = CONFIG.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+document.getElementById("photo").alt = "Photo of " + CONFIG.name;
+if (CONFIG.reviews.length) {
+  const box = document.getElementById("revList");
+  CONFIG.reviews.forEach(r => {
+    const d = document.createElement("div"), q = document.createElement("p"), n = document.createElement("p");
+    q.textContent = "“" + r.quote + "”"; n.textContent = "— " + r.name; n.style.fontWeight = "600";
+    d.append(q, n); box.append(d);
+  });
+  document.getElementById("reviews").hidden = false;
+}
+const ld = document.createElement("script"); ld.type = "application/ld+json";
+ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "InsuranceAgency", name: "1313 LIC Advisor",
+  founder: { "@type": "Person", name: CONFIG.name }, telephone: "+" + CONFIG.phone, email: CONFIG.email,
+  areaServed: CONFIG.city, url: CONFIG.siteUrl });
+document.head.append(ld);
+
+/* ---------- planning tools ---------- */
+function bind(ids, out, btn, fn) {
+  const els = ids.map(i => document.getElementById(i));
+  const run = () => {
+    const v = els.map(e => +e.value);
+    els.forEach(e => { document.getElementById(e.id + "O").textContent = e.dataset.u === "y" ? e.value + " years" : inr(+e.value); });
+    const [big, small, msg] = fn(...v);
+    document.getElementById(out).innerHTML = "<small>" + small + "</small><strong>" + big + "</strong>";
+    const l = document.getElementById(btn); l.href = wa(msg); l.target = "_blank"; l.rel = "noopener";
+  };
+  els.forEach(e => e.addEventListener("input", run)); run();
+}
+bind(["chC", "chY"], "chR", "chB", (cost, yrs) => {
+  const fut = Math.round(cost * 1.06 ** yrs), per = Math.round(fut / yrs);
+  return [inr(fut), "Estimated cost in " + yrs + " years. Set aside about " + inr(per) + " a year, before any returns.",
+    "Hello, I used the child planner. Cost today " + inr(cost) + ", " + yrs + " years to go, estimated cost " + inr(fut) + ". Can we discuss?"];
+});
+bind(["rtE", "rtY"], "rtR", "rtB", (exp, yrs) => {
+  const m = Math.round(exp * 1.06 ** yrs), corpus = m * 12 * 25;
+  return [inr(corpus), "Fund to aim for (25 times yearly spending). Your monthly need then: about " + inr(m) + ".",
+    "Hello, I used the retirement planner. Expenses today " + inr(exp) + "/month, " + yrs + " years to retire, fund needed about " + inr(corpus) + ". Can we discuss?"];
+});
+
+try { const sv = localStorage.getItem("lang"); if (sv && DICT[sv]) { langSel.value = sv; setLang(sv); } } catch (e) {}
+</script>
+</body>
+</html>
