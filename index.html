@@ -122,21 +122,24 @@ section.alt{background:var(--soft)}
 .section-kicker{display:inline-block;margin-bottom:12px;color:var(--gold-deep);font-size:.7rem;font-weight:760;letter-spacing:.13em;text-transform:uppercase}
 .intro{max-width:700px;margin:10px 0 30px;color:var(--muted);font-size:1rem;line-height:1.75}
 .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:28px}
-.service-card{min-width:0;padding:22px 21px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(25,42,64,.025);transition:transform .18s,border-color .18s,box-shadow .18s}
-.service-card:hover{transform:translateY(-3px);border-color:#d2c4a7;box-shadow:var(--shadow)}
-.service-symbol{display:grid;place-items:center;width:38px;height:38px;margin-bottom:18px;border-radius:11px;background:#f4f0e6;color:#967137;font-size:1.12rem;font-weight:760}
-.service-card h3{margin-bottom:7px}
-.service-card p{margin-bottom:15px;color:var(--muted);font-size:.89rem;line-height:1.62}
-.service-card a{display:inline-flex;align-items:center;min-height:26px;color:var(--navy);font-size:.84rem;font-weight:700;text-decoration:none}
-.service-card a:hover{text-decoration:underline}
+.service-card{position:relative;isolation:isolate;min-width:0;overflow:hidden;padding:25px 23px 22px;border:1px solid #e7dfd0;border-radius:17px;background:linear-gradient(145deg,#fffefa 0%,#fbf8f1 100%);box-shadow:0 8px 24px rgba(28,43,62,.045),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .22s,border-color .22s,box-shadow .22s}
+.service-card:before{content:"";position:absolute;z-index:-1;top:0;left:22px;right:22px;height:2px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,#d7b36a 22%,#b58b49 78%,transparent);opacity:.8}
+.service-card:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-88px;bottom:-95px;border:1px solid rgba(183,145,78,.12);border-radius:50%;box-shadow:0 0 0 18px rgba(183,145,78,.025)}
+.service-card:hover{transform:translateY(-4px);border-color:#d5c39e;box-shadow:0 16px 34px rgba(28,43,62,.09)}
+.service-symbol{display:grid;place-items:center;width:42px;height:42px;margin-bottom:20px;border:1px solid #e9ddc4;border-radius:13px;background:linear-gradient(145deg,#f8f2e5,#eee5d3);color:#967137;font-size:1.12rem;font-weight:760;box-shadow:0 3px 8px rgba(126,95,44,.06)}
+.service-card h3{margin-bottom:8px;color:#1b304b}
+.service-card p{margin-bottom:17px;color:#697589;font-size:.89rem;line-height:1.68}
+.service-card a{display:inline-flex;align-items:center;min-height:28px;color:#8a682f;font-size:.84rem;font-weight:750;text-decoration:none}
+.service-card a:hover{color:#62471f;text-decoration:underline;text-underline-offset:3px}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
-.plan{padding:23px 24px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .18s,transform .18s,box-shadow .18s}
-.plan:hover{transform:translateY(-2px);border-color:#d5c6a5;box-shadow:var(--shadow)}
-.plan h3{margin-bottom:8px}
-.plan p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.68}
-.plan p+p{margin-top:15px}
-.plan a{color:var(--gold-deep);font-size:.84rem;font-weight:720;text-decoration:none}
-.plan a:hover{text-decoration:underline}
+.plan{position:relative;overflow:hidden;padding:25px 25px 23px;border:1px solid #e8dfd0;border-radius:16px;background:linear-gradient(145deg,#fffefa 0%,#faf7f0 100%);box-shadow:0 7px 22px rgba(28,43,62,.04),inset 0 1px 0 #fff;transition:border-color .22s,transform .22s,box-shadow .22s}
+.plan:before{content:"";position:absolute;top:0;left:22px;right:22px;height:2px;background:linear-gradient(90deg,transparent,#d7b36a,transparent)}
+.plan:hover{transform:translateY(-3px);border-color:#d5c39e;box-shadow:0 14px 30px rgba(28,43,62,.08)}
+.plan h3{margin-bottom:9px;color:#1b304b}
+.plan p{margin:0;color:#697589;font-size:.9rem;line-height:1.72}
+.plan p+p{margin-top:16px}
+.plan a{color:#8a682f;font-size:.84rem;font-weight:750;text-decoration:none}
+.plan a:hover{color:#62471f;text-decoration:underline;text-underline-offset:3px}
 .note-panel{margin-top:22px;padding:17px 19px;border:1px solid #ebdfc8;border-radius:12px;background:#fbf7ed;color:#5b5141;font-size:.9rem;line-height:1.65}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 .why>div{padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff}
