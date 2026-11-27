@@ -51,6 +51,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,254,250,.94);backdro
 .bar>.site-nav{max-width:none;margin:0;padding:0;display:flex;align-items:center;gap:7px;flex:0 0 auto}
 .bar>.site-nav a.nav-cta{margin-left:0}
 .bar>.site-nav .header-tools{margin-left:4px}
+.site-search{position:relative;flex:0 1 245px;min-width:190px;margin-left:auto}
+.site-search form{display:flex;align-items:center;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.site-search input{width:100%;min-width:0;height:38px;min-height:38px;padding:7px 10px;border:0;background:transparent;font:500 .84rem var(--body);outline:none;box-shadow:none}
+.site-search input:focus{outline:none;box-shadow:none}
+.site-search button{width:42px;height:38px;flex:0 0 42px;border:0;background:var(--navy);color:#fff;font-size:1.35rem;cursor:pointer}
+.search-results{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:min(340px,88vw);max-height: min(60vh,380px);overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 14px 38px rgba(15,31,52,.17);padding:6px}
+.search-results a,.search-results button{display:block;width:100%;padding:10px 11px;border:0;border-radius:8px;background:#fff;color:var(--ink);text-align:left;text-decoration:none;font:600 .86rem var(--body);cursor:pointer}
+.search-results a:hover,.search-results button:hover{background:#f5f3ee}
+.search-results small{display:block;color:var(--muted);font-size:.74rem;font-weight:450}
 .brand{color:var(--ink);text-decoration:none;font-size:1.26rem;font-weight:780;letter-spacing:-.045em;line-height:1.08;white-space:nowrap}
 .brand b{color:var(--gold-deep);font-weight:780}
 .brand small{display:block;margin-top:5px;color:#788294;font-size:.68rem;font-weight:560;letter-spacing:.045em}
@@ -192,7 +201,11 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
  html{scroll-padding-top:128px}
  .wrap{padding-inline:21px}
  .bar{min-height:68px;padding:10px 21px;flex-wrap:wrap;gap:9px}
- .bar>.site-nav{order:2;flex:1 0 100%;width:100%;justify-content:space-between;gap:4px}
+ .bar>.site-nav{order:3;flex:1 0 100%;width:100%;justify-content:flex-end;gap:4px}
+ .site-search{order:2;flex:0 1 220px;min-width:145px;margin-left:auto}
+ .site-search form{height:38px}
+ .site-search input{height:36px;min-height:36px;font-size:.78rem}
+ .site-search button{height:36px;width:36px;flex-basis:36px}
  .brand{font-size:1.15rem}
  .brand small{font-size:.62rem}
  .site-nav{display:flex;gap:4px;padding:0}
@@ -227,6 +240,10 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 @media(max-width:520px){
  .wrap{padding-inline:17px}
  .bar{padding-inline:17px}
+ .site-search{flex-basis:clamp(125px,42vw,190px);min-width:0}
+ .site-search input{padding-inline:8px;font-size:.73rem}
+ .site-search input::placeholder{color:#7b8492}
+ .site-search button{width:34px;flex-basis:34px}
  .site-nav{padding-inline:0}
  .site-nav a{font-size:.70rem}
  .site-nav a.nav-cta{font-size:.66rem;padding-inline:2px}
@@ -291,6 +308,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
  .hero p.lead{font-size:.93rem}
  .site-nav a{font-size:.68rem}
  .site-nav a.nav-cta{font-size:.64rem}
+ .search-results{right:0;width:min(320px,90vw)}
 }
 
 
@@ -315,12 +333,19 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
   <div class="bar">
     <a class="brand" href="#top"><img class="brand-logo" src="/assets/1313-lic-advisor.webp" alt="1313 LIC Advisor logo" width="48" height="48"><span class="brand-copy"><b>LIC Advisor</b><small>Personal insurance services</small></span></a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="/plans.html">Plans</a><a class="nav-cta" href="#contact">Contact Advisor / Agent</a>
+      <a class="nav-cta" href="#contact">Contact Advisor / Agent</a>
       <div class="header-tools">
         <label for="lang">Language</label>
         <select class="lang" id="lang" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
       </div>
     </nav>
+    <div class="site-search">
+      <form id="siteSearchForm" role="search">
+        <input id="siteSearchInput" type="search" placeholder="Search this site..." aria-label="Search this site" autocomplete="off">
+        <button type="submit" aria-label="Search"><span aria-hidden="true">⌕</span></button>
+      </form>
+      <div id="siteSearchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
   </div>
 </header>
 
@@ -742,6 +767,43 @@ function setLang(lang) {
   if (typeof renderPlanComparison === "function") renderPlanComparison();
 }
 langSel.addEventListener("change",() => setLang(langSel.value));
+/* Site search: find homepage sections and offer the LIC plans catalogue */
+const siteSearchForm=document.getElementById("siteSearchForm");
+const siteSearchInput=document.getElementById("siteSearchInput");
+const siteSearchResults=document.getElementById("siteSearchResults");
+const searchTargets=[...document.querySelectorAll("main section[id],main .hero[id]")].map(el=>{
+ const heading=el.querySelector("h1,h2,h3");
+ return {title:heading?.textContent.trim()||el.id, id:el.id, text:el.innerText.toLowerCase()};
+});
+function runSiteSearch(){
+ const q=siteSearchInput.value.trim().toLowerCase();
+ siteSearchResults.replaceChildren();
+ if(!q){siteSearchResults.hidden=true;return;}
+ const matches=searchTargets.filter(item=>(item.title+" "+item.text).toLowerCase().includes(q)).slice(0,6);
+ const addLink=(href,title,detail)=>{
+  const a=document.createElement("a");a.href=href;a.textContent=title;
+  const small=document.createElement("small");small.textContent=detail;a.append(small);siteSearchResults.append(a);
+ };
+ matches.forEach(item=>addLink("#"+item.id,item.title,"Go to section"));
+ addLink("/plans.html?q="+encodeURIComponent(siteSearchInput.value.trim()),"Explore LIC plans","Search the plans catalogue");
+ if(!matches.length){
+  const p=document.createElement("div");p.className="search-empty";p.textContent="No matching section found. Try the LIC plans catalogue.";siteSearchResults.append(p);
+ }
+ siteSearchResults.hidden=false;
+}
+siteSearchInput.addEventListener("input",runSiteSearch);
+siteSearchForm.addEventListener("submit",event=>{
+ event.preventDefault();runSiteSearch();
+ const first=siteSearchResults.querySelector("a");
+ if(first) first.click();
+});
+document.addEventListener("click",event=>{
+ if(!event.target.closest(".site-search"))siteSearchResults.hidden=true;
+});
+siteSearchInput.addEventListener("keydown",event=>{
+ if(event.key==="Escape")siteSearchResults.hidden=true;
+});
+
 
 /* ---------- about, reviews, search data ---------- */
 document.getElementById("aboutText").textContent = CONFIG.about;
