@@ -1,4 +1,4 @@
-const ALLOWED=new Set(["licindia.in","www.licindia.in"]);
+const ALLOWED=new Set(["licindia.in","www.licindia.in","web.licindia.in"]);
 const pdfParse=require("pdf-parse");
 function decode(s){return String(s||"").replace(/&amp;/gi,"&").replace(/&nbsp;/gi," ").replace(/&quot;/gi,'"').replace(/&#39;|&#x27;/gi,"'").replace(/&rsquo;/gi,"’").replace(/&ndash;/gi,"–").replace(/&mdash;/gi,"—").replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n)));}
 function strip(s){return decode(String(s||"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim());}
@@ -48,9 +48,9 @@ module.exports=async function handler(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"Method not allowed"});}
  res.setHeader("Cache-Control","no-store");
  try{
-  const path=String((req.query&&req.query.path)||"");
-  if(!path.startsWith("/web/guest/lic-"))return res.status(400).json({error:"A valid LIC product path is required."});
-  const url=new URL(path,"https://licindia.in");if(!ALLOWED.has(url.hostname)||url.pathname!==path)return res.status(400).json({error:"Invalid official LIC product path."});
+  const raw=String((req.query&&req.query.path)||"");
+  let url;try{url=new URL(raw,"https://licindia.in");}catch{return res.status(400).json({error:"A valid LIC product path is required."});}
+  if(!ALLOWED.has(url.hostname)||!/^\/(?:en\/)?web\/guest\/lic-/i.test(url.pathname))return res.status(400).json({error:"Invalid official LIC product path."});
   const page=await fetch(url.href,{headers:{"User-Agent":"Mozilla/5.0 (compatible; 1313LICAdvisor/1.0; +https://1313advisor.vercel.app)","Accept":"text/html"},signal:AbortSignal.timeout(12000)});
   if(!page.ok)return res.status(502).json({error:"LIC product page returned HTTP "+page.status});
   const html=await page.text(),links=linksIn(html);
