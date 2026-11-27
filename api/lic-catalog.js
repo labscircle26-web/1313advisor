@@ -23,7 +23,8 @@ function parsePage(html,cat){
   const a=row.match(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i);
   if(!a)continue;
   const name=textOf(a[2]),path=decode(a[1]).trim();
-  const planNo=cells.slice(1).find(x=>/^\d{3,4}$/.test(x))||cells.find(x=>/^[-—]$/.test(x))||"—";
+  const rawPlanNo=cells.slice(1).find(x=>/^\d{3,4}$/.test(x))||cells.find(x=>/^[-—]$/.test(x))||"—";
+  const planNo=rawPlanNo==="-"?"—":rawPlanNo;
   const uin=cells.find(x=>/^(?:512[NL]\w+|IIOLIC\w+)/i.test(x))||"";
   if(!name||!(/^\d{3,4}$/.test(planNo)||planNo==="—")||! /^(?:512[NL]\w+|IIOLIC\w+)/i.test(uin))continue;
   try{
