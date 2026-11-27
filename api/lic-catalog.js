@@ -31,11 +31,14 @@ module.exports=async function handler(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"Method not allowed"});}
  res.setHeader("Cache-Control",req.query&&req.query.refresh==="1"?"no-store":"public, s-maxage=300, stale-while-revalidate=1800");
  try{
-  const pages=await Promise.all(CATEGORY_PAGES.map(async c=>{
+  const settled=await Promise.allSettled(CATEGORY_PAGES.map(async c=>{
    const r=await fetch(LIC+c.path,{headers:{"User-Agent":"Mozilla/5.0 (compatible; 1313LICAdvisor/1.0; +https://1313advisor.vercel.app)","Accept":"text/html"},signal:AbortSignal.timeout(12000)});
    if(!r.ok)throw new Error(c.name+" returned HTTP "+r.status);
    return parsePage(await r.text(),c);
   }));
+  const pages=settled.filter(x=>x.status==="fulfilled").map(x=>x.value);
+  const failed=settled.filter(x=>x.status==="rejected").map(x=>String(x.reason&&x.reason.message||"A category could not be loaded."));
+  if(!pages.length)throw new Error(failed.join("; ")||"No LIC category pages could be loaded.");
   const merged=new Map();
   for(const page of pages)for(const p of page.products){
    const old=merged.get(p.uin);
@@ -44,6 +47,6 @@ module.exports=async function handler(req,res){
   }
   const products=[...merged.values()].sort((a,b)=>a.name.localeCompare(b.name));
   if(!products.length)throw new Error("No products parsed from LIC category pages.");
-  return res.status(200).json({fetchedAt:new Date().toISOString(),sourceUrl:LIC+"/web/guest/products",partial:pages.some(p=>!p.products.length),sourcePages:pages.map(p=>({category:p.category,lastUpdated:p.lastUpdated,sourceUrl:p.sourceUrl,count:p.products.length})),products});
+  return res.status(200).json({fetchedAt:new Date().toISOString(),sourceUrl:LIC+"/web/guest/products",partial:failed.length>0||pages.some(p=>!p.products.length),warnings:failed,sourcePages:pages.map(p=>({category:p.category,lastUpdated:p.lastUpdated,sourceUrl:p.sourceUrl,count:p.products.length})),products});
  }catch(e){return res.status(502).json({error:"Could not read the official LIC catalogue.",detail:String(e.message||e)});}
 };
