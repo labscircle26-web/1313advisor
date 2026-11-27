@@ -377,7 +377,7 @@ footer{background:#102943;color:#edf2f7;font-size:.95rem;line-height:1.65;paddin
       <div class="direct">
         <p>Phone: <a data-tel data-cfg="phoneShow" href="#">+91 XXXXX XXXXX</a></p>
         <p>WhatsApp: <a data-wa="Hello, I’d like to talk about LIC plans." data-cfg="phoneShow" href="#">+91 XXXXX XXXXX</a></p>
-        <p>Email: <a data-mail data-cfg="email" href="#">you@example.com</a></p>
+        <p>Email: <a data-mail data-cfg="email" href="#"></a></p>
         <p>Based in <span data-cfg="city">Your City</span></p>
       </div>
     </div>
@@ -439,6 +439,7 @@ const leadName=document.querySelector("#lead [data-cfg='name']");
 if(leadName && !CONFIG.name) leadName.textContent="your personal LIC advisor";
 if (!CONFIG.name && !CONFIG.about && !CONFIG.agentCode && !CONFIG.city) document.getElementById("about").hidden = true;
 if (!CONFIG.phone) {
+  const sticky=document.querySelector(".fab"); if(sticky) sticky.hidden=true;
   const form=document.querySelector("#contact .form");
   if(form) form.hidden=true;
   const contactIntro=document.querySelector("#contact .intro");
@@ -528,8 +529,8 @@ Object.assign(DICT.pa,{
  "My LIC Services":"ਮੇਰੀਆਂ LIC ਸੇਵਾਵਾਂ","LIC Plans":"LIC ਯੋਜਨਾਵਾਂ","Compare Plan Types":"ਯੋਜਨਾਵਾਂ ਦੀ ਤੁਲਨਾ","Calculators":"ਕੈਲਕੂਲੇਟਰ","About the Advisor":"ਸਲਾਹਕਾਰ ਬਾਰੇ","Contact / Appointment":"ਸੰਪਰਕ / ਮੁਲਾਕਾਤ","Clear guidance. Personal service. Peace of mind.":"ਸਪੱਸ਼ਟ ਸਲਾਹ। ਨਿੱਜੀ ਸੇਵਾ। ਮਨ ਦੀ ਸ਼ਾਂਤੀ।","WhatsApp the Advisor":"ਸਲਾਹਕਾਰ ਨੂੰ WhatsApp ਕਰੋ","Call the Advisor":"ਸਲਾਹਕਾਰ ਨੂੰ ਕਾਲ ਕਰੋ","What would you like to do today?":"ਅੱਜ ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?","Pay a premium":"ਪ੍ਰੀਮੀਅਮ ਭਰੋ","Check policy status":"ਪਾਲਿਸੀ ਦੀ ਸਥਿਤੀ ਵੇਖੋ","Explore LIC plans":"LIC ਯੋਜਨਾਵਾਂ ਵੇਖੋ","Nominee or address change":"ਨਾਮਜ਼ਦ ਵਿਅਕਤੀ ਜਾਂ ਪਤਾ ਬਦਲੋ","Claim assistance":"ਕਲੇਮ ਲਈ ਮਦਦ","Speak to the advisor":"ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ","Explore LIC plan categories":"LIC ਯੋਜਨਾਵਾਂ ਦੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਵੇਖੋ","Compare two types of plans":"ਦੋ ਕਿਸਮਾਂ ਦੀਆਂ ਯੋਜਨਾਵਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ","Your privacy and safety":"ਤੁਹਾਡੀ ਨਿੱਜਤਾ ਅਤੇ ਸੁਰੱਖਿਆ","Preferred date for a call (optional)":"ਕਾਲ ਲਈ ਪਸੰਦੀਦਾ ਮਿਤੀ (ਵਿਕਲਪਿਕ)","Preferred time":"ਪਸੰਦੀਦਾ ਸਮਾਂ","Your question (optional)":"ਤੁਹਾਡਾ ਸਵਾਲ (ਵਿਕਲਪਿਕ)","Continue to WhatsApp":"WhatsApp ’ਤੇ ਅੱਗੇ ਵਧੋ","Home":"ਮੁੱਖ ਪੰਨਾ","Language":"ਭਾਸ਼ਾ"});
 
 const LEAD = {
- hi: "मैं {name}, आपका व्यक्तिगत LIC सलाहकार हूँ। मैं परिवारों को अपनी ज़रूरत समझने, विकल्पों की जानकारी लेने और पॉलिसी से जुड़ी सहायता पाने में मदद करता हूँ।",
- pa: "ਮੈਂ {name}, ਤੁਹਾਡਾ ਨਿੱਜੀ LIC ਸਲਾਹਕਾਰ ਹਾਂ। ਮੈਂ ਪਰਿਵਾਰਾਂ ਨੂੰ ਆਪਣੀ ਲੋੜ ਸਮਝਣ, ਯੋਜਨਾਵਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਲੈਣ ਅਤੇ ਪਾਲਿਸੀ ਨਾਲ ਜੁੜੀ ਮਦਦ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਸਹਾਇਤਾ ਕਰਦਾ ਹਾਂ।"
+ hi: "यह वेबसाइट आपको LIC योजनाओं को समझने, विकल्पों की जानकारी लेने और पॉलिसी से जुड़ी सहायता पाने में मदद करने के लिए है।",
+ pa: "ਇਹ ਵੈੱਬਸਾਈਟ ਤੁਹਾਨੂੰ LIC ਯੋਜਨਾਵਾਂ ਸਮਝਣ, ਵਿਕਲਪਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਲੈਣ ਅਤੇ ਪਾਲਿਸੀ ਨਾਲ ਜੁੜੀ ਮਦਦ ਲੈਣ ਵਿੱਚ ਸਹਾਇਤਾ ਲਈ ਹੈ।"
 };
 const leaf = [...document.querySelectorAll("h1,h2,h3,summary,label,button,p,li,a,small,span")]
   .filter(el => !el.children.length && !el.hasAttribute("data-cfg") && el.textContent.trim());
@@ -538,7 +539,7 @@ const lead = document.getElementById("lead"), leadEn = lead.innerHTML;
 function setLang(l) {
   document.documentElement.lang = l;
   leaf.forEach(el => { el.textContent = (l !== "en" && DICT[l][el.dataset.en]) || el.dataset.en; });
-  lead.innerHTML = l === "en" ? leadEn : LEAD[l].replace("{name}", CONFIG.name);
+  lead.innerHTML = l === "en" ? leadEn : LEAD[l];
   try { localStorage.setItem("lang", l); } catch (e) {}
 }
 const langSel = document.getElementById("lang");
