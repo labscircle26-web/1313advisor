@@ -429,9 +429,21 @@ const CONFIG = {
 
 document.querySelectorAll("[data-cfg]").forEach(el => {
   const value = CONFIG[el.dataset.cfg] || ""; el.textContent = value;
-  if (!value) { const row = el.closest("li, p, .footer-agent-code, .footer-city"); if(row) row.hidden = true; }
+  if (!value) {
+    const row = el.closest(".agent-code-row, .city-row, .footer-agent-code, .footer-city");
+    if (row) row.hidden = true;
+    if (el.closest(".direct") && el.tagName === "A") { const p = el.closest("p"); if (p) p.hidden = true; }
+  }
 });
+const leadName=document.querySelector("#lead [data-cfg='name']");
+if(leadName && !CONFIG.name) leadName.textContent="your personal LIC advisor";
 if (!CONFIG.name && !CONFIG.about && !CONFIG.agentCode && !CONFIG.city) document.getElementById("about").hidden = true;
+if (!CONFIG.phone) {
+  const form=document.querySelector("#contact .form");
+  if(form) form.hidden=true;
+  const contactIntro=document.querySelector("#contact .intro");
+  if(contactIntro) contactIntro.textContent="The advisor’s phone and WhatsApp details have not been added yet. Please check back after the contact profile is completed.";
+}
 const wa = t => CONFIG.phone ? "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(t) : "#contact";
 document.querySelectorAll("[data-wa]").forEach(a => { if(!CONFIG.phone){a.hidden=true;return;} a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener noreferrer";});
 document.querySelectorAll("[data-tel]").forEach(a => { if(!CONFIG.phone){a.hidden=true;return;} a.href="tel:+"+CONFIG.phone;});
