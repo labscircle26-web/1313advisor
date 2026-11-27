@@ -48,9 +48,12 @@ button,a,select,input,textarea{touch-action:manipulation}
 /* Header */
 header{position:sticky;top:0;z-index:20;background:rgba(255,254,250,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(24,42,65,.08)}
 .bar{max-width:1160px;margin:0 auto;min-height:76px;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.bar>.site-nav{max-width:none;margin:0;padding:0;display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.bar>.site-nav{max-width:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:7px;flex:0 0 auto}
 .bar>.site-nav a.nav-cta{margin-left:0}
 .bar>.site-nav .header-tools{margin-left:4px}
+.bar>.site-nav a.nav-about{background:#f1eee7;color:var(--navy);padding-inline:14px}
+.bar>.site-nav a.nav-about:hover{background:#e8e2d6}
+.bar>.site-search{margin-left:12px}
 .site-search{position:relative;flex:0 1 245px;min-width:190px;margin-left:auto}
 .site-search form{display:flex;align-items:center;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
 .site-search input{width:100%;min-width:0;height:38px;min-height:38px;padding:7px 10px;border:0;background:transparent;font:500 .84rem var(--body);outline:none;box-shadow:none}
@@ -201,7 +204,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
  html{scroll-padding-top:128px}
  .wrap{padding-inline:21px}
  .bar{min-height:68px;padding:10px 21px;flex-wrap:wrap;gap:9px}
- .bar>.site-nav{order:3;flex:1 0 100%;width:100%;justify-content:flex-end;gap:4px}
+ .bar>.site-nav{order:3;flex:1 0 100%;width:100%;margin-left:0;justify-content:flex-end;gap:4px}
  .site-search{order:2;flex:0 1 220px;min-width:145px;margin-left:auto}
  .site-search form{height:38px}
  .site-search input{height:36px;min-height:36px;font-size:.78rem}
@@ -212,6 +215,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
  .site-nav a{min-width:0;min-height:37px;padding:7px 5px;font-size:.76rem;text-align:center;white-space:nowrap}
  .site-nav a.nav-cta{margin-left:0;flex:1 1 auto;padding-inline:5px;font-size:.73rem}
  .bar>.site-nav .header-tools{margin-left:0;flex:0 0 auto}
+ .bar>.site-nav a.nav-about{padding-inline:8px}
  .header-tools label{display:none}
  .lang{min-height:37px;padding:6px 27px 6px 9px;font-size:.8rem}
  .hero{padding:52px 0 58px}
@@ -293,6 +297,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
  .site-nav a{min-height:38px;padding:7px 3px;font-size:.74rem;white-space:nowrap}
  .site-nav a.nav-cta{margin-left:0;flex:1 1 auto;font-size:.70rem;padding-inline:3px}
  .bar>.site-nav .header-tools{margin-left:0}
+ .bar>.site-nav a.nav-about{padding-inline:7px;font-size:.72rem}
  .hero{padding:42px 0 48px}
  .hero .wrap{grid-template-columns:1fr;gap:0}
  .hero h1{max-width:15ch;font-size:clamp(2.35rem,9.7vw,3.15rem);line-height:1.08}
@@ -334,6 +339,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
     <a class="brand" href="#top"><img class="brand-logo" src="/assets/1313-lic-advisor.webp" alt="1313 LIC Advisor logo" width="48" height="48"><span class="brand-copy"><b>LIC Advisor</b><small>Personal insurance services</small></span></a>
     <nav class="site-nav" aria-label="Main navigation">
       <a class="nav-cta" href="#contact">Contact Advisor / Agent</a>
+      <a class="nav-about" href="#about">About</a>
       <div class="header-tools">
         <label for="lang">Language</label>
         <select class="lang" id="lang" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
