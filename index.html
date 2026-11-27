@@ -396,32 +396,39 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
     <p style="margin-top:1.2rem"><a class="btn btn-blue" href="https://licindia.in/web/guest/products" target="_blank" rel="noopener noreferrer">Browse LIC’s official product catalogue ↗</a></p>
   </div>
 </section>
-<section class="alt" id="cover-calculator">
+
+<section class="alt" id="calculator">
   <div class="wrap">
-    <div class="est" id="estimator">
-      <h2>How much cover does your family need?</h2>
-      <p class="sub">Move the sliders for a quick starting figure.</p>
+    <h2>Planning calculator</h2>
+    <div class="est calculator-panel" id="estimator">
       <div class="field">
-        <label for="inc"><span>Your yearly income</span> <output id="incO"></output></label>
-        <input id="inc" type="range" min="200000" max="5000000" step="50000" value="600000">
+        <label for="calcType">Choose calculator</label>
+        <select id="calcType">
+          <option value="cover">Life cover needed</option>
+          <option value="child">Child’s future cost</option>
+          <option value="retirement">Retirement fund</option>
+        </select>
       </div>
-      <div class="field">
-        <label for="loan"><span>Loans you still owe</span> <output id="loanO"></output></label>
-        <input id="loan" type="range" min="0" max="10000000" step="100000" value="0">
+      <div data-calc-group="cover">
+        <div class="field"><label for="inc"><span>Your yearly income</span><output id="incO"></output></label><input id="inc" type="range" min="200000" max="5000000" step="50000" value="600000"></div>
+        <div class="field"><label for="loan"><span>Loans you still owe</span><output id="loanO"></output></label><input id="loan" type="range" min="0" max="10000000" step="100000" value="0"></div>
+        <div class="field"><label for="have"><span>Life cover you already have</span><output id="haveO"></output></label><input id="have" type="range" min="0" max="10000000" step="100000" value="0"></div>
       </div>
-      <div class="field">
-        <label for="have"><span>Life cover you already have</span> <output id="haveO"></output></label>
-        <input id="have" type="range" min="0" max="10000000" step="100000" value="0">
+      <div data-calc-group="child" hidden>
+        <div class="field"><label for="chC"><span>Cost today</span><output id="chCO"></output></label><input id="chC" type="range" min="200000" max="5000000" step="100000" value="1000000"></div>
+        <div class="field"><label for="chY"><span>Years to go</span><output id="chYO"></output></label><input id="chY" type="range" min="1" max="25" value="15"></div>
       </div>
-      <div class="result" aria-live="polite">
-        <small>Suggested life cover</small>
-        <strong id="need">–</strong>
+      <div data-calc-group="retirement" hidden>
+        <div class="field"><label for="rtE"><span>Monthly expenses today</span><output id="rtEO"></output></label><input id="rtE" type="range" min="10000" max="200000" step="5000" value="40000"></div>
+        <div class="field"><label for="rtY"><span>Years to retirement</span><output id="rtYO"></output></label><input id="rtY" type="range" min="5" max="35" value="25"></div>
       </div>
-      <a class="btn btn-blue" id="estWa" href="#contact">Review this with me on WhatsApp</a>
-      <p class="fine">A rough guide using the common rule of 10 times yearly income, plus loans, minus existing cover. Your actual need depends on your family, goals and budget.</p>
+      <div class="result" aria-live="polite"><small id="calcResultLabel">Suggested life cover</small><strong id="calcResult">–</strong><small id="calcResultDetail"></small></div>
+      <a class="btn btn-blue" id="calcWa" href="#contact">Review this with me on WhatsApp</a>
+      <p class="fine" id="calcNote">A rough guide using 10 times yearly income, plus loans, minus existing cover. Your actual need depends on your family, goals and budget.</p>
     </div>
   </div>
 </section>
+
 
 <section id="compare" class="alt">
   <div class="wrap">
@@ -451,26 +458,6 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
   </div>
 </section>
 
-<section class="alt" id="tools">
-  <div class="wrap">
-    <h2>More ways to plan</h2>
-    <div class="tools" style="margin-top:2rem">
-      <div class="tool"><h3>Your child’s future</h3>
-        <div class="field"><label for="chC"><span>Cost today</span> <output id="chCO"></output></label><input id="chC" type="range" min="200000" max="5000000" step="100000" value="1000000"></div>
-        <div class="field"><label for="chY"><span>Years to go</span> <output id="chYO"></output></label><input id="chY" data-u="y" type="range" min="1" max="25" value="15"></div>
-        <div class="result" id="chR" aria-live="polite"></div>
-        <a class="btn btn-blue" id="chB" href="#contact">Review this with me on WhatsApp</a>
-      </div>
-      <div class="tool"><h3>Retirement income</h3>
-        <div class="field"><label for="rtE"><span>Monthly expenses today</span> <output id="rtEO"></output></label><input id="rtE" type="range" min="10000" max="200000" step="5000" value="40000"></div>
-        <div class="field"><label for="rtY"><span>Years to retirement</span> <output id="rtYO"></output></label><input id="rtY" data-u="y" type="range" min="5" max="35" value="25"></div>
-        <div class="result" id="rtR" aria-live="polite"></div>
-        <a class="btn btn-blue" id="rtB" href="#contact">Review this with me on WhatsApp</a>
-      </div>
-    </div>
-    <p class="fine">Illustrative only. Assumes 6% yearly inflation. Not a quote, a return or a guarantee.</p>
-  </div>
-</section>
 
 <section id="process">
   <div class="wrap">
@@ -588,19 +575,46 @@ const inr = n => {
   if (n >= 1e5) return "₹" + +(n / 1e5).toFixed(2) + (currentLang === "hi" ? " लाख" : currentLang === "pa" ? " ਲੱਖ" : " lakh");
   return "₹" + n.toLocaleString("en-IN");
 };
-const ids = ["inc", "loan", "have"].map(i => document.getElementById(i));
-function calc() {
-  const [inc, loan, have] = ids.map(e => +e.value);
-  ids.forEach(e => { document.getElementById(e.id + "O").textContent = inr(+e.value); });
-  const need = Math.max(0, inc * 10 + loan - have);
-  document.getElementById("need").textContent = need ? inr(need) : tr("You may already be covered");
-  const msg = "Hello, I used the cover calculator on your website. Yearly income: " + inr(inc) +
-    ", loans: " + inr(loan) + ", existing cover: " + inr(have) + ". Suggested cover: " + inr(need) + ". Can we discuss?";
-  const link = document.getElementById("estWa");
-  link.href = wa(msg); link.target = "_blank"; link.rel = "noopener";
+
+const calcType=document.getElementById("calcType");
+const calcInputs=["inc","loan","have","chC","chY","rtE","rtY"].map(id=>document.getElementById(id));
+function calc(){
+ const type=calcType.value;
+ document.querySelectorAll("[data-calc-group]").forEach(group=>group.hidden=group.dataset.calcGroup!==type);
+ let value="",label="",detail="",note="",message="";
+ const read=id=>+document.getElementById(id).value;
+ const show=(id,v)=>{document.getElementById(id+"O").textContent=id.endsWith("Y")||id==="chY"||id==="rtY"?v+" "+tr("years"):inr(v);};
+ if(type==="cover"){
+  const inc=read("inc"),loan=read("loan"),have=read("have");
+  ["inc","loan","have"].forEach(id=>show(id,read(id)));
+  const need=Math.max(0,inc*10+loan-have);
+  value=need?inr(need):tr("You may already be covered");label="Suggested life cover";
+  detail="Based on 10 times yearly income, plus loans, minus existing cover.";
+  note="A rough guide only. Your actual need depends on your family, goals and budget.";
+  message="Hello, I used the life-cover calculator. Yearly income: "+inr(inc)+", loans: "+inr(loan)+", existing cover: "+inr(have)+". Suggested cover: "+inr(need)+". Can we discuss?";
+ }else if(type==="child"){
+  const cost=read("chC"),yrs=read("chY");show("chC",cost);show("chY",yrs);
+  const future=Math.round(cost*1.06**yrs),annual=Math.round(future/yrs);
+  value=inr(future);label="Estimated future cost";
+  detail="Set aside about "+inr(annual)+" a year, before any returns.";
+  note="Illustrative only. Assumes 6% yearly inflation; not a quote or guarantee.";
+  message="Hello, I used the child-future calculator. Cost today: "+inr(cost)+", years to go: "+yrs+", estimated future cost: "+inr(future)+". Can we discuss?";
+ }else{
+  const exp=read("rtE"),yrs=read("rtY");show("rtE",exp);show("rtY",yrs);
+  const monthly=Math.round(exp*1.06**yrs),fund=monthly*12*25;
+  value=inr(fund);label="Estimated retirement fund";
+  detail="Estimated monthly expenses then: about "+inr(monthly)+".";
+  note="Illustrative only. Assumes 6% yearly inflation and a 25-times annual-expense fund target. Not a quote or guarantee.";
+  message="Hello, I used the retirement calculator. Monthly expenses today: "+inr(exp)+", years to retirement: "+yrs+", estimated fund: "+inr(fund)+". Can we discuss?";
+ }
+ document.getElementById("calcResultLabel").textContent=label;
+ document.getElementById("calcResult").textContent=value;
+ document.getElementById("calcResultDetail").textContent=detail;
+ document.getElementById("calcNote").textContent=note;
+ const link=document.getElementById("calcWa");link.href=wa(message);link.target="_blank";link.rel="noopener";
 }
-ids.forEach(e => e.addEventListener("input", calc));
-calc();
+calcType.addEventListener("change",calc);
+calcInputs.forEach(input=>input.addEventListener("input",calc));
 
 document.getElementById("leadForm").addEventListener("submit", e => {
   e.preventDefault();
