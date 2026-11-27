@@ -11,9 +11,6 @@
 <meta property="og:description" content="Independent LIC agent guidance, policy service help and simple planning tools.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17365D">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0f1b33; --muted:#4a566e; --blue:#12306b; --blue-deep:#0b1f4a;
@@ -144,7 +141,6 @@ header{background:#123052;box-shadow:0 2px 8px rgba(12,35,61,.14)}.bar{max-width
 .brand{font-size:1.45rem;line-height:1.15}.brand small{display:block;color:#e1e9f1;font:600 .72rem/1.4 Arial,sans-serif;letter-spacing:.02em}.brand b{color:#f0c66f}
 .header-tools{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.header-tools label{color:#fff;font-size:.9rem;font-weight:700}
 .lang{min-height:48px;padding:.55rem .75rem;background:#fff;color:#152b43;border:2px solid #dce5ef;border-radius:7px;font-size:.95rem}
-.text-size-btn{min-width:48px;min-height:48px;border:2px solid #c8d7e8;border-radius:7px;background:#fff;color:#123052;font-size:1.05rem;font-weight:800;cursor:pointer}
 .site-nav{max-width:1160px;margin:0 auto;padding:0 1.35rem 1rem;display:flex;gap:.45rem;flex-wrap:wrap}.site-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.55rem .85rem;border-radius:6px;color:#fff;text-decoration:none;font-size:1rem;font-weight:700}.site-nav a:hover,.site-nav a:focus-visible{background:#25496f;color:#fff}.site-nav a.nav-cta{background:#f0c66f;color:#172d45}
 .btn{min-height:54px;padding:.85rem 1.25rem;border-radius:7px;font-size:1.05rem;line-height:1.25}.btn-gold{background:#f0c66f;color:#172d45}.btn-blue{background:#173e6d;color:#fff}.btn-line{border:2px solid #d5e0ec;color:#fff}
 .hero{background:#17365d;padding:3rem 0 3.3rem}.hero .wrap{gap:2rem}.hero h1{max-width:17ch}.hero p.lead{font-size:1.18rem;line-height:1.7}.promise{font-size:1rem;color:#edf3f9}
@@ -170,6 +166,74 @@ footer{background:#102943;color:#edf2f7;font-size:.95rem;line-height:1.65;paddin
 @media(max-width:650px){html{scroll-padding-top:180px}.bar{align-items:flex-start;gap:.8rem}.header-tools{width:100%;justify-content:flex-start}.site-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;padding-bottom:.8rem}.site-nav a{background:#1d4169;justify-content:flex-start;padding:.65rem .75rem}.site-nav a.nav-cta{justify-content:center}.hero{padding:2.3rem 0}.plans,.service-grid,.compare-controls{grid-template-columns:1fr}section{padding:2.7rem 0}.fab{width:100%;border-radius:0}.form{padding:1.1rem}.compare-table th,.compare-table td{padding:.6rem;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* Final responsive refinements */
+html{scroll-padding-top:120px}
+img{max-width:100%;height:auto}
+button,a,select,input,textarea{touch-action:manipulation}
+.site-nav a{transition:background-color .15s ease,color .15s ease}
+#compareOutput{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.compare-table{min-width:570px}
+@media(max-width:760px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+ html{scroll-padding-top:145px}
+ .bar{min-height:68px;padding:.55rem 1rem;flex-wrap:nowrap;align-items:center;gap:.6rem}
+ .brand{font-size:1.2rem;white-space:nowrap}
+ .brand small{font-size:.63rem;white-space:normal}
+ .header-tools{width:auto;flex:0 0 auto;justify-content:flex-end;gap:.35rem}
+ .header-tools label{font-size:.78rem}
+ .lang{max-width:120px;min-height:44px;padding:.4rem .5rem;font-size:.88rem}
+ .site-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;padding:0 .8rem .65rem}
+ .site-nav a{min-width:0;min-height:44px;padding:.5rem .3rem;justify-content:center;text-align:center;font-size:.84rem;line-height:1.2;overflow-wrap:anywhere}
+ .site-nav a.nav-cta{justify-content:center}
+ .wrap{padding-left:1rem;padding-right:1rem}
+ .hero{padding:2rem 0}
+ .hero .wrap{gap:1.35rem}
+ .hero h1{font-size:clamp(2rem,8vw,2.6rem);max-width:18ch}
+ .hero p.lead{font-size:1.05rem;margin:.85rem 0 1.15rem}
+ .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+ .cta-row .btn{min-width:0;padding:.8rem .55rem;font-size:.94rem}
+ .promise{margin:1rem 0 0;font-size:.94rem}
+ .est{padding:1rem;border-radius:8px}
+ .est h2{font-size:1.35rem}
+ .field{margin-bottom:.85rem}
+ .field label{gap:.5rem;align-items:flex-start;font-size:.93rem}
+ .field output{white-space:nowrap}
+ section{padding:2.45rem 0}
+ .intro{margin:.7rem 0 1.25rem;font-size:1rem}
+ .service-grid{grid-template-columns:1fr;gap:.7rem}
+ .service-card{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:.7rem;padding:.95rem;align-items:start}
+ .service-symbol{grid-column:1;grid-row:1 / span 3;align-self:center;font-size:1.35rem;margin:0}
+ .service-card h3{grid-column:2;font-size:1.08rem}
+ .service-card p{grid-column:2;margin:.1rem 0 .45rem;font-size:.94rem;line-height:1.5}
+ .service-card a{grid-column:2;min-height:44px;font-size:.94rem}
+ .plans,.why,.steps,.tools{grid-template-columns:1fr;gap:.8rem}
+ .plan{padding:1rem}
+ .plan h3{font-size:1.1rem}
+ .plan p{font-size:.95rem;line-height:1.55}
+ .why div,.steps li,.tool{padding:1rem}
+ .about{grid-template-columns:1fr;gap:1rem;text-align:left}
+ .photo{width:150px;height:150px;margin:0 auto;font-size:2.5rem}
+ .compare-controls{grid-template-columns:1fr;gap:.6rem}
+ .compare-panel{padding:.9rem}
+ .compare-table th,.compare-table td{font-size:.88rem;padding:.55rem}
+ .contact .wrap{grid-template-columns:1fr;gap:1.25rem}
+ .form{padding:1rem}
+ .form .field{margin-bottom:.8rem}
+ input[type=text],input[type=tel],input[type=date],select,textarea{font-size:16px}
+ .fab{width:100%;left:0;right:0;transform:none;border-radius:0;min-height:60px}
+ .fab a{min-height:60px;padding:.7rem .45rem;font-size:.96rem}
+ footer{padding-bottom:1.2rem}
+}
+@media(max-width:360px){
+ .brand{font-size:1.08rem}
+ .brand small{font-size:.58rem}
+ .header-tools label{display:none}
+ .lang{max-width:108px}
+ .site-nav a{font-size:.78rem}
+ .cta-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.site-nav a{transition:none}}
+
 </style>
 </head>
 <body>
@@ -177,15 +241,13 @@ footer{background:#102943;color:#edf2f7;font-size:.95rem;line-height:1.65;paddin
 <header>
   <div class="bar">
     <a class="brand" href="#top">1313 <b>Advisor</b><small>Personal LIC insurance services</small></a>
-    <div class="header-tools" aria-label="Display settings">
+    <div class="header-tools">
       <label for="lang">Language</label>
       <select class="lang" id="lang" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
-      <button class="text-size-btn" id="fontDown" type="button" aria-label="Decrease text size">A−</button>
-      <button class="text-size-btn" id="fontUp" type="button" aria-label="Increase text size">A+</button>
     </div>
   </div>
   <nav class="site-nav" aria-label="Main navigation">
-    <a href="#top">Home</a><a href="#services">My LIC Services</a><a href="#plans">LIC Plans</a><a href="#compare">Compare Plan Types</a><a href="#tools">Calculators</a><a href="#about">About the Advisor</a><a class="nav-cta" href="#contact">Contact / Appointment</a>
+    <a href="#services">Services</a><a href="#plans">LIC Plans</a><a href="#compare">Compare</a><a href="#tools">Calculators</a><a href="#about">Advisor</a><a class="nav-cta" href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -588,7 +650,7 @@ bind(["rtE", "rtY"], "rtR", "rtB", (exp, yrs) => {
     "Hello, I used the retirement planner. Expenses today " + inr(exp) + "/month, " + yrs + " years to retire, fund needed about " + inr(corpus) + ". Can we discuss?"];
 });
 
-/* Category comparison and text-size controls */
+/* Category comparison */
 const PLAN_GUIDE={
  term:{name:"Term insurance",purpose:"Mainly family protection",benefit:"Death benefit as defined by the policy. Some term products may have no maturity benefit; verify the exact product.",timing:"During the selected policy term",consider:"Dependants, loans and the need for life cover"},
  savings:{name:"Savings / endowment",purpose:"Life cover plus a savings-oriented structure",benefit:"Maturity and death benefits as written in the product brochure; bonuses may be non-guaranteed where applicable.",timing:"Usually at maturity or on an insured event, per policy terms",consider:"Long-term goals, premium affordability and surrender conditions"},
@@ -605,11 +667,6 @@ function renderPlanComparison(){
 document.getElementById("compareA").addEventListener("change",renderPlanComparison);
 document.getElementById("compareB").addEventListener("change",renderPlanComparison);
 renderPlanComparison();
-let currentFont=19;
-function setFontSize(n){currentFont=Math.max(17,Math.min(24,n));document.documentElement.style.setProperty("--base-size",currentFont+"px");try{localStorage.setItem("1313-font-size",String(currentFont));}catch(e){}}
-document.getElementById("fontDown").addEventListener("click",()=>setFontSize(currentFont-1));
-document.getElementById("fontUp").addEventListener("click",()=>setFontSize(currentFont+1));
-try{const saved=Number(localStorage.getItem("1313-font-size"));if(saved>=17&&saved<=24)setFontSize(saved);}catch(e){}
 
 try { const sv = localStorage.getItem("lang"); if (sv && DICT[sv]) { langSel.value = sv; setLang(sv); } } catch (e) {}
 </script>
