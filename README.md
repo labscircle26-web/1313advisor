@@ -1,6 +1,6 @@
 # 1313 Advisor
 
-A simple, senior-friendly, one-page website for an independent LIC insurance agent. It uses plain HTML, CSS and JavaScript; there is no build step.
+A lightweight, responsive website for an independent LIC insurance agent. Public pages use plain HTML, CSS and JavaScript; Vercel serverless functions fetch current LIC catalogue pages and selected plan brochures on demand.
 
 ## Before publishing
 
@@ -26,11 +26,19 @@ The configured site address is `https://1313advisor.vercel.app/`. Connect this r
 
 - Large readable text, clear navigation and A-/A+ text-size controls.
 - English, Hindi and Punjabi selector for key navigation and headings.
-- Quick links to LIC's official premium-payment, policy-status and products pages.
+- Quick links to LIC's official premium-payment and policy-status services.
+- In-site LIC plan explorer that reads live product categories and fetches the selected plan's latest official documents.
 - General LIC plan-category information and a broad category comparison (not policy quotes).
 - Cover, child-cost and retirement planning calculators. Estimates are educational only.
 - Call/WhatsApp contact actions and an appointment-preference enquiry.
 - Privacy and safety notes. The enquiry form opens WhatsApp; the visitor must press Send in WhatsApp.
+
+## LIC plan explorer
+
+- `/api/lic-catalog` reads LIC's current product-category pages for term, endowment, whole life, money back, pension, unit-linked and micro insurance plans.
+- `/api/lic-plan?path=...` accepts only an LIC product-page path, fetches that page on demand and reads the latest linked sales brochure PDF with `pdf-parse` where available.
+- Age limits, policy term, premium-paying term, sum assured and benefit notes are shown only when extracted from the current LIC document. Unavailable fields are not guessed.
+- The catalogue has a short server-side cache; selected plan details are fetched without caching. This feature does not need a database because it reads LIC's published sources at request time.
 
 ## Important content and compliance checks
 

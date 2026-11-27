@@ -1,0 +1,9 @@
+{
+  "name": "1313-lic-advisor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent LIC agent website with live official LIC plan explorer",
+  "dependencies": {
+    "pdf-parse": "1.1.1"
+  }
+}
