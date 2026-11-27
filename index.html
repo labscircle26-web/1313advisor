@@ -364,7 +364,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
     <div class="hero-copy">
       <span class="eyebrow">PERSONAL LIC ADVISOR / AGENT</span>
       <h1>Your LIC advisor / agent. Here to help.</h1>
-      <p class="lead" id="lead">I’m <span data-cfg="name">your personal LIC advisor / agent</span>. Get clear guidance on LIC plans, understand your options and receive help with your existing policy.</p>
+      <p class="lead" id="lead">Explore LIC plans, understand your options and find guidance for your family’s insurance needs.</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-wa="Hello, I would like to speak with the LIC advisor / agent." href="/advisor.html">WhatsApp the Advisor / Agent</a>
         <a class="btn btn-line" href="/plans.html">Explore LIC Plans</a>
@@ -743,14 +743,11 @@ function setLang(lang) {
       : tr("Advisor / Agent portrait");
   }
   const name = (CONFIG.name || "").trim();
-  let leadText;
-  if (currentLang === "hi") {
-    leadText = name ? name + " आपके LIC सलाहकार / एजेंट हैं। LIC योजनाओं के विकल्प समझें और अपनी मौजूदा पॉलिसी के लिए सहायता पाएँ।" : "मैं आपका व्यक्तिगत LIC सलाहकार / एजेंट हूँ। LIC योजनाओं के विकल्प समझें और अपनी मौजूदा पॉलिसी के लिए सहायता पाएँ।";
-  } else if (currentLang === "pa") {
-    leadText = name ? name + " ਤੁਹਾਡੇ LIC ਸਲਾਹਕਾਰ / ਏਜੰਟ ਹਨ। LIC ਯੋਜਨਾਵਾਂ ਦੇ ਵਿਕਲਪ ਸਮਝੋ ਅਤੇ ਆਪਣੀ ਮੌਜੂਦਾ ਪਾਲਿਸੀ ਲਈ ਮਦਦ ਲਵੋ।" : "ਮੈਂ ਤੁਹਾਡਾ ਨਿੱਜੀ LIC ਸਲਾਹਕਾਰ / ਏਜੰਟ ਹਾਂ। LIC ਯੋਜਨਾਵਾਂ ਦੇ ਵਿਕਲਪ ਸਮਝੋ ਅਤੇ ਆਪਣੀ ਮੌਜੂਦਾ ਪਾਲਿਸੀ ਲਈ ਮਦਦ ਲਵੋ।";
-  } else {
-    leadText = name ? "I’m " + name + ", your personal LIC advisor / agent. Get clear guidance on LIC plans, understand your options and receive help with your existing policy." : "I’m your personal LIC advisor / agent. Get clear guidance on LIC plans, understand your options and receive help with your existing policy.";
-  }
+  const leadText = currentLang === "hi"
+    ? "LIC योजनाओं के विकल्प समझें और अपने परिवार की बीमा आवश्यकताओं के लिए जानकारी पाएँ।"
+    : currentLang === "pa"
+      ? "LIC ਯੋਜਨਾਵਾਂ ਦੇ ਵਿਕਲਪ ਸਮਝੋ ਅਤੇ ਆਪਣੇ ਪਰਿਵਾਰ ਦੀਆਂ ਬੀਮਾ ਲੋੜਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਲਵੋ।"
+      : "Explore LIC plans, understand your options and find guidance for your family’s insurance needs.";
   document.getElementById("lead").textContent = leadText;
   const languageNames = {en:"English",pa:"ਪੰਜਾਬੀ",hi:"हिन्दी"};
   langSel.textContent = languageNames[currentLang];
