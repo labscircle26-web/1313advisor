@@ -117,14 +117,31 @@ function applyLanguage(next){
  if(selectedDetails)renderDetails(selectedDetails);
 }
 async function loadCatalog(refresh){
- $("catalogStatus").textContent=tr("loadingCatalog");$("planGrid").innerHTML='<div class="state"><span class="spinner"></span>'+tr("loadingCatalog")+'</div>';
+ const cacheKey="lic-catalog-v1";
+ if(!refresh&&!products.length){
+  try{
+   const saved=JSON.parse(localStorage.getItem(cacheKey)||"null");
+   if(saved&&saved.data&&Date.now()-saved.savedAt<7*24*60*60*1000&&Array.isArray(saved.data.products)){
+    catalogData=saved.data;products=saved.data.products;catalogError=false;
+    renderFilters();renderPlans();
+    $("catalogStatus").textContent=tr("loadingCatalog");
+    $("catalogDate").textContent=(saved.data.sourcePages||[]).map(x=>x.lastUpdated).filter(Boolean).slice(0,3).join(" · ");
+   }
+  }catch(e){}
+ }
+ if(!products.length){$("catalogStatus").textContent=tr("loadingCatalog");$("planGrid").innerHTML='<div class="state"><span class="spinner"></span>'+tr("loadingCatalog")+'</div>';}
  try{
   const r=await fetch("/api/lic-catalog"+(refresh?"?refresh=1":""),{cache:"no-store"});if(!r.ok)throw new Error("catalog");const d=await r.json();catalogData=d;catalogError=false;products=d.products||[];
+  try{localStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),data:d}));}catch(e){}
   const checked=new Date(d.fetchedAt).toLocaleString(lang==="en"?"en-IN":lang==="hi"?"hi-IN":"pa-IN");
   $("catalogStatus").textContent=(d.partial?tr("catalogPartial")+" · ":"")+tr("checkedAt")+": "+checked;
   $("catalogDate").textContent=(d.sourcePages||[]).map(x=>x.lastUpdated).filter(Boolean).slice(0,3).join(" · ");
   renderFilters();renderPlans();
- }catch(e){catalogError=true;catalogData=null;$("catalogStatus").textContent=tr("catalogError");$("planGrid").innerHTML='<div class="state error" style="grid-column:1/-1"><strong>'+tr("catalogError")+'</strong><button class="quiet" id="retryCatalog" type="button">'+tr("tryAgain")+'</button></div>';$("retryCatalog").onclick=()=>loadCatalog(true);}
+ }catch(e){
+  catalogError=true;
+  if(products.length){$("catalogStatus").textContent=tr("catalogError");renderPlans();}
+  else{$("catalogData");catalogData=null;$("catalogStatus").textContent=tr("catalogError");$("planGrid").innerHTML='<div class="state error" style="grid-column:1/-1"><strong>'+tr("catalogError")+'</strong><button class="quiet" id="retryCatalog" type="button">'+tr("tryAgain")+'</button></div>'; $("retryCatalog").onclick=()=>loadCatalog(true);}
+ }
 }
 $("lang").addEventListener("change",e=>applyLanguage(e.target.value));$("search").addEventListener("input",renderPlans);
 $("refresh").addEventListener("click",()=>loadCatalog(true));$("backToList").addEventListener("click",closeModal);
