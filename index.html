@@ -160,7 +160,7 @@ footer{background:#102943;color:#edf2f7;font-size:.95rem;line-height:1.65;paddin
 .note-panel{background:#fff8e8;border:1px solid #e5cf9f;border-left:5px solid #c99532;border-radius:7px;padding:1rem 1.1rem;color:#3b3427}
 .compare-controls{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.compare-table{width:100%;border-collapse:collapse;margin-top:1rem;background:#fff}.compare-table th,.compare-table td{padding:.85rem;border:1px solid #cdd7e2;text-align:left;vertical-align:top}.compare-table th{background:#edf2f7;color:#153454}.compare-table td:first-child{font-weight:800;width:27%}
 .check-consent{display:flex;gap:.7rem;align-items:flex-start;font-weight:400!important;line-height:1.5}.check-consent input{width:22px;height:22px;flex:0 0 22px;margin-top:.15rem;accent-color:#173e6d}.privacy-copy{font-size:.98rem;color:#45566b}
-.fab{display:flex;position:fixed;left:50%;right:auto;bottom:0;transform:translateX(-50%);width:min(520px,100%);z-index:35;box-shadow:0 -3px 16px rgba(15,35,58,.2);border:1px solid #cbd5e1;border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden;background:#fff}
+.fab{display:none;position:fixed;left:50%;right:auto;bottom:0;transform:translateX(-50%);width:min(520px,100%);z-index:35;box-shadow:0 -3px 16px rgba(15,35,58,.2);border:1px solid #cbd5e1;border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden;background:#fff}
 .fab a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:.8rem 1rem;padding-bottom:calc(.8rem + env(safe-area-inset-bottom,0px));font-size:1.05rem}.fab a:first-child{background:#173e6d!important}
 @media(max-width:900px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap{grid-template-columns:1fr}}
 @media(max-width:650px){html{scroll-padding-top:180px}.bar{align-items:flex-start;gap:.8rem}.header-tools{width:100%;justify-content:flex-start}.site-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;padding-bottom:.8rem}.site-nav a{background:#1d4169;justify-content:flex-start;padding:.65rem .75rem}.site-nav a.nav-cta{justify-content:center}.hero{padding:2.3rem 0}.plans,.service-grid,.compare-controls{grid-template-columns:1fr}section{padding:2.7rem 0}.fab{width:100%;border-radius:0}.form{padding:1.1rem}.compare-table th,.compare-table td{padding:.6rem;font-size:.9rem}}
@@ -174,7 +174,7 @@ button,a,select,input,textarea{touch-action:manipulation}
 #compareOutput{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .compare-table{min-width:570px}
 @media(max-width:760px){
- body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+ body{padding-bottom:0;overflow-x:hidden}.has-contact-actions{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  html{scroll-padding-top:145px}
  .bar{min-height:68px;padding:.55rem 1rem;flex-wrap:nowrap;align-items:center;gap:.6rem}
  .brand{font-size:1.2rem;white-space:nowrap}
@@ -220,7 +220,7 @@ button,a,select,input,textarea{touch-action:manipulation}
  .form{padding:1rem}
  .form .field{margin-bottom:.8rem}
  input[type=text],input[type=tel],input[type=date],select,textarea{font-size:16px}
- .fab{width:100%;left:0;right:0;transform:none;border-radius:0;min-height:60px}
+ .fab{display:flex;width:100%;left:0;right:0;transform:none;border-radius:0;min-height:60px}
  .fab a{min-height:60px;padding:.7rem .45rem;font-size:.96rem}
  footer{padding-bottom:1.2rem}
 }
@@ -506,6 +506,8 @@ if (!CONFIG.phone) {
   if(form) form.hidden=true;
   const contactIntro=document.querySelector("#contact .intro");
   if(contactIntro) contactIntro.textContent="The advisor’s phone and WhatsApp details have not been added yet. Please check back after the contact profile is completed.";
+} else {
+  document.body.classList.add("has-contact-actions");
 }
 const wa = t => CONFIG.phone ? "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(t) : "#contact";
 document.querySelectorAll("[data-wa]").forEach(a => { if(!CONFIG.phone){a.hidden=true;return;} a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener noreferrer";});
