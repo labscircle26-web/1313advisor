@@ -1,15 +1,16 @@
 const LIC = "https://licindia.in";
+const LIVE_LIC = "https://web.licindia.in";
 const ALLOWED = new Set(["licindia.in","www.licindia.in","web.licindia.in"]);
 const CATEGORY_PAGES = [
- {key:"endowment",name:"Endowment Plans",path:"/web/guest/endowment-plans"},
- {key:"whole",name:"Whole Life Plans",path:"/web/guest/whole-life-plans"},
- {key:"moneyback",name:"Money Back Plans",path:"/web/guest/money-back-plans"},
- {key:"term",name:"Term Assurance Plans",path:"/web/guest/term-assurance-plans"},
- {key:"pension",name:"Pension Plans",path:"/web/guest/pension-plan"},
- {key:"unit",name:"Unit Linked Plans",path:"/web/guest/unit-linked-plans"},
- {key:"micro",name:"Micro Insurance Plans",path:"/web/guest/micro-insurance-plans"},
- {key:"health",name:"Health Insurance Plans",path:"/web/guest/health-insurance-plans"},
- {key:"gift",name:"GIFT City Plans",path:"/en/web/guest/gift-city-plans",base:"https://web.licindia.in"}
+ {key:"endowment",name:"Endowment Plans",path:"/en/web/guest/endowment-plans",base:LIVE_LIC},
+ {key:"whole",name:"Whole Life Plans",path:"/en/web/guest/whole-life-plans",base:LIVE_LIC},
+ {key:"moneyback",name:"Money Back Plans",path:"/en/web/guest/money-back-plans",base:LIVE_LIC},
+ {key:"term",name:"Term Assurance Plans",path:"/en/web/guest/term-assurance-plans",base:LIVE_LIC},
+ {key:"pension",name:"Pension Plans",path:"/en/web/guest/pension-plan",base:LIVE_LIC},
+ {key:"unit",name:"Unit Linked Plans",path:"/en/web/guest/unit-linked-plans",base:LIVE_LIC},
+ {key:"micro",name:"Micro Insurance Plans",path:"/en/web/guest/micro-insurance-plans",base:LIVE_LIC},
+ {key:"health",name:"Health Insurance Plans",path:"/en/web/guest/health-insurance-plans",base:LIVE_LIC},
+ {key:"gift",name:"GIFT City Plans",path:"/en/web/guest/gift-city-plans",base:LIVE_LIC}
 ];
 function decode(s){return String(s||"").replace(/&amp;/gi,"&").replace(/&nbsp;/gi," ").replace(/&quot;/gi,'"').replace(/&#39;|&#x27;/gi,"'").replace(/&rsquo;/gi,"’").replace(/&ndash;/gi,"–").replace(/&mdash;/gi,"—").replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n)));}
 function textOf(s){return decode(String(s||"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim());}
@@ -30,14 +31,14 @@ function parsePage(html,cat){
    products.push({id:uin.replace(/[^A-Za-z0-9]/g,"")+"-"+planNo,name,planNo,uin,category:cat.name,categoryKey:cat.key,productPath:u.href,productUrl:u.href});
   }catch{}
  }
- return {category:cat.name,key:cat.key,lastUpdated:textOf(updated),sourceUrl:LIC+cat.path,products};
+ return {category:cat.name,key:cat.key,lastUpdated:textOf(updated),sourceUrl:new URL(cat.path,cat.base||LIC).href,products};
 }
 module.exports=async function handler(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"Method not allowed"});}
  res.setHeader("Cache-Control",req.query&&req.query.refresh==="1"?"no-store":"public, s-maxage=300, stale-while-revalidate=1800");
  try{
   const settled=await Promise.allSettled(CATEGORY_PAGES.map(async c=>{
-   const r=await fetch(LIC+c.path,{headers:{"User-Agent":"Mozilla/5.0 (compatible; 1313LICAdvisor/1.0; +https://1313advisor.vercel.app)","Accept":"text/html"},signal:AbortSignal.timeout(12000)});
+   const r=await fetch(new URL(c.path,c.base||LIC).href,{headers:{"User-Agent":"Mozilla/5.0 (compatible; 1313LICAdvisor/1.0; +https://1313advisor.vercel.app)","Accept":"text/html"},signal:AbortSignal.timeout(12000)});
    if(!r.ok)throw new Error(c.name+" returned HTTP "+r.status);
    return parsePage(await r.text(),c);
   }));
