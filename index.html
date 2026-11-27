@@ -69,8 +69,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,254,250,.94);backdro
 .brand small{display:block;margin-top:5px;color:#788294;font-size:.68rem;font-weight:560;letter-spacing:.045em}
 .header-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
 .header-tools label{display:inline-block;color:var(--muted);font-size:.78rem;font-weight:650;white-space:nowrap}
-.lang{width:auto;min-height:40px;padding:7px 32px 7px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:600 .86rem var(--body)}
-.lang option{color:#000}
+.lang{width:auto;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:600 .86rem var(--body);cursor:pointer;white-space:nowrap}
+.lang:hover{background:#f7f5f0;border-color:#d5c6a5}
 .site-nav{max-width:1160px;margin:0 auto;padding:0 28px 12px;display:flex;align-items:center;gap:7px}
 .site-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border-radius:8px;color:#596579;text-decoration:none;font-size:.87rem;font-weight:620;transition:background .18s,color .18s}
 .site-nav a:hover,.site-nav a:focus-visible{background:#f0eee8;color:var(--ink)}
@@ -219,7 +219,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
  .bar>.site-nav .header-tools{margin-left:0;flex:0 0 auto}
  .bar>.site-nav a.nav-about{padding-inline:8px}
  .header-tools label{display:none}
- .lang{min-height:37px;padding:6px 27px 6px 9px;font-size:.8rem}
+ .lang{min-height:37px;padding:6px 9px;font-size:.8rem}
  .hero{padding:52px 0 58px}
  .hero .wrap{grid-template-columns:1fr;gap:32px}
  .hero h1{max-width:14ch;font-size:clamp(2.55rem,10vw,3.5rem)}
@@ -253,7 +253,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
  .site-nav{padding-inline:0}
  .site-nav a{font-size:.70rem}
  .site-nav a.nav-cta{font-size:.66rem;padding-inline:2px}
- .lang{padding:6px 19px 6px 6px;font-size:.72rem;min-width:0;max-width:82px}
+ .lang{padding:6px 8px;font-size:.72rem;min-width:0;max-width:82px}
  .hero{padding:42px 0 48px}
  .hero h1{font-size:clamp(2.35rem,11vw,3rem)}
  .hero .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -344,7 +344,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="#about">About</a>
       <div class="header-tools">
-        <select class="lang" id="lang" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
+        <button class="lang" id="lang" type="button" aria-label="Language: English. Click to change language">English</button>
       </div>
     </nav>
     <div class="site-search">
@@ -753,13 +753,18 @@ function setLang(lang) {
     leadText = name ? "I’m " + name + ", your personal LIC advisor / agent. Get clear guidance on LIC plans, understand your options and receive help with your existing policy." : "I’m your personal LIC advisor / agent. Get clear guidance on LIC plans, understand your options and receive help with your existing policy.";
   }
   document.getElementById("lead").textContent = leadText;
-  langSel.value = currentLang;
-  try { localStorage.setItem("lang",currentLang); } catch(e) {}
+  const languageNames = {en:"English",pa:"ਪੰਜਾਬੀ",hi:"हिन्दी"};
+  langSel.textContent = languageNames[currentLang];
+  langSel.setAttribute("aria-label","Language: " + languageNames[currentLang] + ". Click to change language");
   if (typeof calc === "function") calc();
   localizedRefreshers.forEach(refresh => refresh());
   if (typeof renderPlanComparison === "function") renderPlanComparison();
 }
-langSel.addEventListener("change",() => setLang(langSel.value));
+langSel.addEventListener("click",() => {
+  const cycle = ["en","pa","hi"];
+  const next = cycle[(cycle.indexOf(currentLang) + 1) % cycle.length];
+  setLang(next);
+});
 /* Site search: find homepage sections and offer the LIC plans catalogue */
 const siteSearchForm=document.getElementById("siteSearchForm");
 const siteSearchInput=document.getElementById("siteSearchInput");
@@ -860,7 +865,7 @@ document.getElementById("compareA").addEventListener("change",renderPlanComparis
 document.getElementById("compareB").addEventListener("change",renderPlanComparison);
 renderPlanComparison();
 
-try { const sv = localStorage.getItem("lang"); if (sv && DICT[sv]) setLang(sv); } catch (e) {}
+setLang("en");
 </script>
 </body>
 </html>
