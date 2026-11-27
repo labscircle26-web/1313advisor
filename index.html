@@ -437,21 +437,6 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 </section>
 
 
-<section id="about">
-  <div class="wrap about">
-    <div class="photo"><span id="ini"></span><img id="photo" src="photo.jpg" alt="" onerror="this.remove()"></div>
-    <div>
-      <h2>Meet your advisor / agent</h2>
-      <p id="aboutText" style="margin-top:1rem"></p>
-      <ul class="facts">
-        <li class="agent-code-row">LIC agent code: <span data-cfg="agentCode"></span></li>
-        <li class="city-row">Based in <span data-cfg="city"></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-
 <section id="process">
   <div class="wrap">
     <h2>From first call to policy in three steps</h2>
@@ -803,10 +788,6 @@ siteSearchInput.addEventListener("keydown",event=>{
 
 
 /* ---------- about, reviews, search data ---------- */
-document.getElementById("aboutText").textContent = CONFIG.about;
-if(!CONFIG.about) document.getElementById("aboutText").hidden=true;
-document.getElementById("ini").textContent = (CONFIG.name || "1313").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-document.getElementById("photo").alt = CONFIG.name ? (currentLang === "hi" ? CONFIG.name + " की तस्वीर" : currentLang === "pa" ? CONFIG.name + " ਦੀ ਤਸਵੀਰ" : "Photo of " + CONFIG.name) : tr("Advisor / Agent portrait");
 if (CONFIG.reviews.length) {
   const box = document.getElementById("revList");
   CONFIG.reviews.forEach(r => {
