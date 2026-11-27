@@ -180,6 +180,7 @@ details p{max-width:720px;margin:8px 0 4px;color:var(--muted);font-size:.91rem;l
 .contact h2{color:#fff}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
 .contact .intro{color:#d5deea}
+.agent-profile{margin:0 0 24px;padding:21px;border:1px solid rgba(232,211,166,.42);border-radius:15px;background:rgba(255,255,255,.08);box-shadow:0 12px 30px rgba(0,0,0,.1)}.agent-profile-head{display:flex;align-items:center;gap:13px;margin-bottom:15px}.agent-monogram{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid #d7b36a;border-radius:50%;color:#f0d69e;font-size:1.05rem;font-weight:800;letter-spacing:.04em}.agent-profile h3{margin:0;color:#fff;font-size:1.2rem}.agent-profile .agent-role{margin:2px 0 0;color:#d5deea;font-size:.78rem}.agent-credentials{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 15px}.agent-credential{padding:9px 11px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(0,0,0,.12)}.agent-credential small{display:block;color:#d5deea;font-size:.69rem}.agent-credential strong{display:block;margin-top:2px;color:#fff;font-size:.87rem}.agent-profile .agent-bio{margin:0;color:#e3e9f1;font-size:.88rem;line-height:1.7}.agent-profile .agent-highlights{margin:10px 0 0;padding-left:18px;color:#f0d69e;font-size:.82rem;line-height:1.7}
 .direct{margin-top:26px}
 .direct p{margin:0 0 10px;color:#d5deea;font-size:.92rem}
 .direct a{color:#fff;font-weight:650;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4)}
@@ -495,6 +496,18 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
+      <section class="agent-profile" aria-label="Agent profile">
+        <div class="agent-profile-head">
+          <div class="agent-monogram" aria-hidden="true">MD</div>
+          <div><h3>MR. Dhillon</h3><p class="agent-role">LIC Insurance Advisor / Agent</p></div>
+        </div>
+        <div class="agent-credentials">
+          <div class="agent-credential"><small>Agency Code</small><strong>To be provided</strong></div>
+          <div class="agent-credential"><small>Branch Code</small><strong>To be provided</strong></div>
+        </div>
+        <p class="agent-bio">With over 25 years of experience in LIC insurance, MR. Dhillon helps individuals and families understand life insurance options and plan for their financial needs.</p>
+        <ul class="agent-highlights"><li>Over 25 years of LIC experience</li><li>Multiple-time MDRT qualifier</li></ul>
+      </section>
       <h2>Let’s talk about your family’s plan</h2>
       <div class="direct">
         <p>Phone: <a data-tel data-cfg="phoneShow" href="#">+91 XXXXX XXXXX</a></p>
