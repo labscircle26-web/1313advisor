@@ -434,20 +434,6 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 </section>
 
 
-<section id="compare" class="alt">
-  <div class="wrap">
-    <span class="section-kicker">A simple guide</span><h2>Compare two types of plans</h2>
-    <div class="compare-panel">
-      <div class="compare-controls">
-        <div class="field"><label for="compareA">First plan type</label><select id="compareA"><option value="term">Term insurance</option><option value="savings">Savings / endowment</option><option value="moneyback">Money-back</option><option value="child">Child-focused</option><option value="pension">Pension / annuity</option></select></div>
-        <div class="field"><label for="compareB">Second plan type</label><select id="compareB"><option value="savings">Savings / endowment</option><option value="term">Term insurance</option><option value="moneyback">Money-back</option><option value="child">Child-focused</option><option value="pension">Pension / annuity</option></select></div>
-      </div>
-      <div id="compareOutput" aria-live="polite"></div>
-      <p class="fine">Exact policy benefits, premiums and eligibility can only be confirmed using current official LIC product documents and an appropriate illustration.</p>
-    </div>
-  </div>
-</section>
-
 <section id="about">
   <div class="wrap about">
     <div class="photo"><span id="ini"></span><img id="photo" src="photo.jpg" alt="" onerror="this.remove()"></div>
@@ -860,23 +846,6 @@ bind(["rtE", "rtY"], "rtR", "rtB", (exp, yrs) => {
     "Hello, I used the retirement planner. Expenses today " + inr(exp) + "/month, " + yrs + " years to retire, fund needed about " + inr(corpus) + ". Can we discuss?"];
 });
 
-/* Category comparison */
-const PLAN_GUIDE={
- term:{name:"Term insurance",purpose:"Mainly family protection",benefit:"Death benefit as defined by the policy. Some term products may have no maturity benefit; verify the exact product.",timing:"During the selected policy term",consider:"Dependants, loans and the need for life cover"},
- savings:{name:"Savings / endowment",purpose:"Life cover plus a savings-oriented structure",benefit:"Maturity and death benefits as written in the product brochure; bonuses may be non-guaranteed where applicable.",timing:"Usually at maturity or on an insured event, per policy terms",consider:"Long-term goals, premium affordability and surrender conditions"},
- moneyback:{name:"Money-back",purpose:"Life cover with scheduled survival benefits in some products",benefit:"Payments on specified policy dates, plus other benefits as stated in the brochure.",timing:"At scheduled intervals under the selected plan",consider:"Whether planned payout dates fit your cash-flow needs"},
- child:{name:"Child-focused",purpose:"Planning for a child's future milestones",benefit:"Benefits depend on who is insured, the proposer benefit and the specific product terms.",timing:"At dates or events specified in the policy",consider:"Child's age, goal date and what happens if the proposer dies"},
- pension:{name:"Pension / annuity",purpose:"Retirement income planning",benefit:"Annuity payments depend on the selected option, purchase price and insurer's quoted rates.",timing:"As specified by the annuity option",consider:"Income needs, start date, payment option and return-of-purchase-price conditions"}
-};
-function renderPlanComparison(){
- const a=document.getElementById("compareA"),b=document.getElementById("compareB"),out=document.getElementById("compareOutput");if(!a||!b||!out)return;
- const x=PLAN_GUIDE[a.value],y=PLAN_GUIDE[b.value],rows=[["Main purpose","purpose"],["Benefits to check","benefit"],["When benefits may be paid","timing"],["Questions to consider","consider"]];
- const safe=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- out.innerHTML='<table class="compare-table"><thead><tr><th>What to compare</th><th>'+safe(tr(x.name))+'</th><th>'+safe(tr(y.name))+'</th></tr></thead><tbody>'+rows.map(([label,key])=>'<tr><td>'+safe(tr(label))+'</td><td>'+safe(tr(x[key]))+'</td><td>'+safe(tr(y[key]))+'</td></tr>').join('')+'</tbody></table>';
-}
-document.getElementById("compareA").addEventListener("change",renderPlanComparison);
-document.getElementById("compareB").addEventListener("change",renderPlanComparison);
-renderPlanComparison();
 
 setLang("en");
 </script>
