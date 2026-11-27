@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1313 LIC Advisor – Life insurance guidance for your family</title>
-<meta name="description" content="1313 LIC Advisor helps families choose the right LIC life insurance plan: term, endowment, money-back, pension and child plans. Talk to an advisor on call or WhatsApp.">
+<title>1313 Advisor | Personal LIC Insurance Guidance</title>
+<meta name="description" content="Independent LIC agent guidance for families. Explore plan categories, get help with existing policies and contact your personal advisor.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
 <link rel="canonical" href="https://1313advisor.vercel.app/">
-<meta property="og:title" content="1313 LIC Advisor">
-<meta property="og:description" content="Plain-language LIC life insurance guidance for your family. Free calculators, call or WhatsApp.">
+<meta property="og:title" content="1313 Advisor | Personal LIC Insurance Services">
+<meta property="og:description" content="Independent LIC agent guidance, policy service help and simple planning tools.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17365D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -432,7 +432,7 @@ document.querySelectorAll("[data-cfg]").forEach(el => {
   if (!value) {
     const row = el.closest(".agent-code-row, .city-row, .footer-agent-code, .footer-city");
     if (row) row.hidden = true;
-    if (el.closest(".direct") && el.tagName === "A") { const p = el.closest("p"); if (p) p.hidden = true; }
+    if (el.closest(".direct") && (el.tagName === "A" || el.dataset.cfg === "city")) { const p = el.closest("p"); if (p) p.hidden = true; }
   }
 });
 const leadName=document.querySelector("#lead [data-cfg='name']");
