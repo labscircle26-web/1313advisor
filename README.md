@@ -35,7 +35,7 @@ The configured site address is `https://1313advisor.vercel.app/`. Connect this r
 
 ## LIC plan explorer
 
-- `/api/lic-catalog` reads LIC's current product-category pages for term, endowment, whole life, money back, pension, unit-linked and micro insurance plans.
+- `/api/lic-catalog` reads LIC's current product-category pages for term, endowment, whole life, money back, pension, unit-linked, micro insurance, health insurance and GIFT City plans.
 - `/api/lic-plan?path=...` accepts only an LIC product-page path, fetches that page on demand and reads the latest linked sales brochure PDF with `pdf-parse` where available.
 - Age limits, policy term, premium-paying term, sum assured and benefit notes are shown only when extracted from the current LIC document. Unavailable fields are not guessed.
 - The catalogue has a short server-side cache; selected plan details are fetched without caching. This feature does not need a database because it reads LIC's published sources at request time.
