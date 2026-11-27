@@ -1,27 +1,44 @@
-# 1313 LIC Advisor
+# 1313 Advisor
 
-A one-page website for an LIC insurance advisor. Plain HTML, CSS and JavaScript: no build step.
+A simple, senior-friendly, one-page website for an independent LIC insurance agent. It uses plain HTML, CSS and JavaScript; there is no build step.
 
-## Before you publish
+## Before publishing
 
-Open `index.html` and edit the `CONFIG` block near the bottom with your own name, WhatsApp number (country code + digits, e.g. `919876543210`), email, city, LIC agent code and IRDAI licence number. Everything on the page updates from there.
+Edit the `CONFIG` block near the bottom of `index.html`:
 
-## Put it online with GitHub Pages
+- `name`: agent's full name.
+- `phone`: WhatsApp and phone number, digits only with country code (for India, e.g. `919876543210`).
+- `phoneShow`: human-readable phone number (only needed for any visible phone display).
+- `email`: contact email, if used.
+- `city`: service location.
+- `agentCode`: actual LIC agent code.
+- `about`: short, factual introduction.
+- Add a genuine, permission-approved square portrait as `photo.jpg`.
+- Add only authentic customer reviews, with permission.
 
-1. Add `index.html` and `README.md` to the repo and push to `main`.
-2. In the repo, go to Settings → Pages.
-3. Under "Build and deployment", choose "Deploy from a branch", then branch `main` and folder `/ (root)`.
-4. After a minute the site is live at `https://labscircle26-web.github.io/1313advisor/`.
+Contact links and the About section remain hidden where the required real details are blank. Do not publish placeholder details or an invented registration/licence number.
 
-## Compliance note
+## Hosting
 
-The footer disclaimers (independent agent site, "insurance is the subject matter of solicitation", read the brochure) are there on purpose. Keep them, and don't add return or bonus figures unless they come from LIC’s current official brochures.
+The configured site address is `https://1313advisor.vercel.app/`. Connect this repository to Vercel and deploy the `main` branch. Update the canonical URL, `robots.txt` and `sitemap.xml` together if the domain changes.
 
-## Other settings in the `CONFIG` block
+## Website features
 
-- `about`: your short personal introduction for the About section.
-- Add your portrait as `photo.jpg` in the same folder (square works best). Without it, your initials are shown.
-- `reviews`: add only real reviews the customer has agreed to share. The section stays hidden while the list is empty.
-- `formEndpoint`: optional. Create a free form at formspree.io, paste its URL here, and every enquiry also arrives in your email.
-- `siteUrl`: change it if you use your own domain. Also update the URL in `robots.txt`, `sitemap.xml` and the `canonical` tag in `index.html`.
-- Hindi and Punjabi cover the main headings, hero, calculators and contact form. Longer paragraphs are still in English.
+- Large readable text, clear navigation and A-/A+ text-size controls.
+- English, Hindi and Punjabi selector for key navigation and headings.
+- Quick links to LIC's official premium-payment, policy-status and products pages.
+- General LIC plan-category information and a broad category comparison (not policy quotes).
+- Cover, child-cost and retirement planning calculators. Estimates are educational only.
+- Call/WhatsApp contact actions and an appointment-preference enquiry.
+- Privacy and safety notes. The enquiry form opens WhatsApp; the visitor must press Send in WhatsApp.
+
+## Important content and compliance checks
+
+- This is an independent agent website, not the official LIC website.
+- Keep the independent-agent and insurance-solicitation disclosures in the footer.
+- Verify product names, eligibility, features, premiums, benefit illustrations and brochure links against current official LIC documents before publishing product-specific content.
+- Clearly distinguish guaranteed and non-guaranteed benefits. Never promise returns or claim an illustrative calculator is a policy quotation.
+- Do not request policy numbers, passwords, OTPs, Aadhaar/PAN details, bank information, medical records or identity documents through this website or ordinary WhatsApp enquiries.
+- Use genuine advisor credentials only. An LIC agent code is shown as the credential field; no personal IRDAI licence number is asserted.
+- Obtain appropriate consent before contacting an enquiry and use customer information only for the stated purpose.
+
