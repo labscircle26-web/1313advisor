@@ -292,8 +292,6 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 .hero h1{max-width:17ch;font-size:clamp(2.65rem,5.2vw,4rem);line-height:1.06}
 .hero p.lead{max-width:650px}
 .hero .promise{display:none}
-#cover-calculator .est{max-width:760px;margin:0 auto}
-#cover-calculator{scroll-margin-top:125px}
 @media(max-width:900px){
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
 }
@@ -310,7 +308,6 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
  .hero p.lead{margin:15px 0 23px;font-size:.98rem;line-height:1.65}
  .hero .cta-row{display:grid;grid-template-columns:1fr;max-width:360px;gap:9px}
  .hero .cta-row .btn{width:100%;min-height:48px;padding:12px 14px;font-size:.9rem}
- #cover-calculator .est{max-width:none}
 }
 @media(max-width:520px){
  .hero{padding:35px 0 40px}
@@ -389,41 +386,6 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 </section>
 
 
-<section class="alt" id="calculator">
-  <div class="wrap">
-    <h2>Planning calculator</h2>
-    <div class="est calculator-panel" id="estimator">
-      <div class="field">
-        <label for="calcType">Choose calculator</label>
-        <select id="calcType">
-          <option value="cover">Life cover needed</option>
-          <option value="child">Child’s future cost</option>
-          <option value="retirement">Retirement fund</option>
-        </select>
-      </div>
-      <div data-calc-group="cover">
-        <div class="field"><label for="inc"><span>Your yearly income</span><output id="incO"></output></label><input id="inc" type="range" min="200000" max="5000000" step="50000" value="600000"></div>
-        <div class="field"><label for="loan"><span>Loans you still owe</span><output id="loanO"></output></label><input id="loan" type="range" min="0" max="10000000" step="100000" value="0"></div>
-        <div class="field"><label for="have"><span>Life cover you already have</span><output id="haveO"></output></label><input id="have" type="range" min="0" max="10000000" step="100000" value="0"></div>
-      </div>
-      <div data-calc-group="child" hidden>
-        <div class="field"><label for="chC"><span>Cost today</span><output id="chCO"></output></label><input id="chC" type="range" min="200000" max="5000000" step="100000" value="1000000"></div>
-        <div class="field"><label for="chY"><span>Years to go</span><output id="chYO"></output></label><input id="chY" type="range" min="1" max="25" value="15"></div>
-      </div>
-      <div data-calc-group="retirement" hidden>
-        <div class="field"><label for="rtE"><span>Monthly expenses today</span><output id="rtEO"></output></label><input id="rtE" type="range" min="10000" max="200000" step="5000" value="40000"></div>
-        <div class="field"><label for="rtY"><span>Years to retirement</span><output id="rtYO"></output></label><input id="rtY" type="range" min="5" max="35" value="25"></div>
-      </div>
-      <div class="result" aria-live="polite"><small id="calcResultLabel">Suggested life cover</small><strong id="calcResult">–</strong><small id="calcResultDetail"></small></div>
-      <a class="btn btn-blue" id="calcWa" href="/advisor.html">Review this with me on WhatsApp</a>
-      <p class="fine" id="calcNote">A rough guide using 10 times yearly income, plus loans, minus existing cover. Your actual need depends on your family, goals and budget.</p>
-    </div>
-  </div>
-</section>
-
-
-
-
 <section class="rev" id="reviews" hidden>
   <div class="wrap"><h2>What families say</h2><div class="why" id="revList" style="margin-top:2rem"></div></div>
 </section>
@@ -482,7 +444,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
   <p><strong>1313 LIC Advisor</strong> · <span data-cfg="name"></span> <span class="footer-agent-code">· LIC agent code <span data-cfg="agentCode"></span></span> <span class="footer-city">· <span data-cfg="city"></span></span></p>
   <p><strong>Independent agent website:</strong> This website is operated by an individual LIC agent and is not the official website of Life Insurance Corporation of India (LIC). Official information and transactions are available at <a href="https://licindia.in" target="_blank" rel="noopener noreferrer">licindia.in ↗</a>.</p>
   <p>Insurance is the subject matter of solicitation. Product availability, eligibility, premiums, benefits, exclusions and policy conditions are governed by the current official LIC brochure and policy document. Guaranteed and non-guaranteed benefits must be clearly distinguished. Read all product documents before making a decision.</p>
-  <p>Calculators and comparisons on this website are general educational estimates only. They are not a premium quotation, policy illustration, investment return, tax advice or guarantee of benefits.</p>
+  <p>Comparisons on this website are general educational guidance only. They are not a premium quotation, policy illustration, investment return, tax advice or guarantee of benefits.</p>
   <p><a href="#privacy">Privacy and safety</a> · <a href="https://licindia.in/web/guest/products" target="_blank" rel="noopener noreferrer">Official LIC products</a></p>
   <p>© <span id="yr"></span> 1313 LIC Advisor</p>
 </div></footer>
@@ -529,52 +491,6 @@ document.querySelectorAll("[data-mail]").forEach(a => { if(!CONFIG.email){a.hidd
 document.getElementById("yr").textContent = new Date().getFullYear();
 const d=new Date(),localToday=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 document.getElementById("apptDate").min=localToday;
-
-const inr = n => {
-  if (n >= 1e7) return "₹" + +(n / 1e7).toFixed(2) + (currentLang === "hi" ? " करोड़" : currentLang === "pa" ? " ਕਰੋੜ" : " crore");
-  if (n >= 1e5) return "₹" + +(n / 1e5).toFixed(2) + (currentLang === "hi" ? " लाख" : currentLang === "pa" ? " ਲੱਖ" : " lakh");
-  return "₹" + n.toLocaleString("en-IN");
-};
-
-const calcType=document.getElementById("calcType");
-const calcInputs=["inc","loan","have","chC","chY","rtE","rtY"].map(id=>document.getElementById(id));
-function calc(){
- const type=calcType.value;
- document.querySelectorAll("[data-calc-group]").forEach(group=>group.hidden=group.dataset.calcGroup!==type);
- let value="",label="",detail="",note="",message="";
- const read=id=>+document.getElementById(id).value;
- const show=(id,v)=>{document.getElementById(id+"O").textContent=id.endsWith("Y")||id==="chY"||id==="rtY"?v+" "+tr("years"):inr(v);};
- if(type==="cover"){
-  const inc=read("inc"),loan=read("loan"),have=read("have");
-  ["inc","loan","have"].forEach(id=>show(id,read(id)));
-  const need=Math.max(0,inc*10+loan-have);
-  value=need?inr(need):tr("You may already be covered");label="Suggested life cover";
-  detail="Based on 10 times yearly income, plus loans, minus existing cover.";
-  note="A rough guide only. Your actual need depends on your family, goals and budget.";
-  message="Hello, I used the life-cover calculator. Yearly income: "+inr(inc)+", loans: "+inr(loan)+", existing cover: "+inr(have)+". Suggested cover: "+inr(need)+". Can we discuss?";
- }else if(type==="child"){
-  const cost=read("chC"),yrs=read("chY");show("chC",cost);show("chY",yrs);
-  const future=Math.round(cost*1.06**yrs),annual=Math.round(future/yrs);
-  value=inr(future);label="Estimated future cost";
-  detail="Set aside about "+inr(annual)+" a year, before any returns.";
-  note="Illustrative only. Assumes 6% yearly inflation; not a quote or guarantee.";
-  message="Hello, I used the child-future calculator. Cost today: "+inr(cost)+", years to go: "+yrs+", estimated future cost: "+inr(future)+". Can we discuss?";
- }else{
-  const exp=read("rtE"),yrs=read("rtY");show("rtE",exp);show("rtY",yrs);
-  const monthly=Math.round(exp*1.06**yrs),fund=monthly*12*25;
-  value=inr(fund);label="Estimated retirement fund";
-  detail="Estimated monthly expenses then: about "+inr(monthly)+".";
-  note="Illustrative only. Assumes 6% yearly inflation and a 25-times annual-expense fund target. Not a quote or guarantee.";
-  message="Hello, I used the retirement calculator. Monthly expenses today: "+inr(exp)+", years to retirement: "+yrs+", estimated fund: "+inr(fund)+". Can we discuss?";
- }
- document.getElementById("calcResultLabel").textContent=label;
- document.getElementById("calcResult").textContent=value;
- document.getElementById("calcResultDetail").textContent=detail;
- document.getElementById("calcNote").textContent=note;
- const link=document.getElementById("calcWa");link.href=wa(message);link.target="_blank";link.rel="noopener";
-}
-calcType.addEventListener("change",calc);
-calcInputs.forEach(input=>input.addEventListener("input",calc));
 
 document.getElementById("leadForm").addEventListener("submit", e => {
   e.preventDefault();
