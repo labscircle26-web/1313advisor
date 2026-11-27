@@ -51,7 +51,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,254,250,.94);backdro
 .brand{color:var(--ink);text-decoration:none;font-size:1.26rem;font-weight:780;letter-spacing:-.045em;line-height:1.08;white-space:nowrap}
 .brand b{color:var(--gold-deep);font-weight:780}
 .brand small{display:block;margin-top:5px;color:#788294;font-size:.68rem;font-weight:560;letter-spacing:.045em}
-.header-tools{display:flex;align-items:center;gap:10px}
+.header-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
 .header-tools label{color:var(--muted);font-size:.78rem;font-weight:650}
 .lang{width:auto;min-height:40px;padding:7px 32px 7px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:600 .86rem var(--body)}
 .lang option{color:#000}
@@ -305,13 +305,13 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 <header>
   <div class="bar">
     <a class="brand" href="#top"><img class="brand-logo" src="/assets/1313-lic-advisor.webp" alt="1313 LIC Advisor logo" width="48" height="48"><span class="brand-copy"><b>LIC Advisor</b><small>Personal insurance services</small></span></a>
+  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/plans.html">Plans</a><a href="#about">Advisor / Agent</a><a class="nav-cta" href="#contact">Contact</a>
     <div class="header-tools">
       <label for="lang">Language</label>
       <select class="lang" id="lang" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
     </div>
-  </div>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="#services">Services</a><a href="/plans.html">Plans</a><a href="#about">Advisor / Agent</a><a class="nav-cta" href="#contact">Contact</a>
   </nav>
 </header>
 
