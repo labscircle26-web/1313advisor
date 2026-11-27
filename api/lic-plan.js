@@ -46,7 +46,7 @@ async function parsePdf(url){
 }
 module.exports=async function handler(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"Method not allowed"});}
- res.setHeader("Cache-Control","no-store");
+ res.setHeader("Cache-Control","public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
  try{
   const raw=String((req.query&&req.query.path)||"");
   let url;try{url=new URL(raw,"https://licindia.in");}catch{return res.status(400).json({error:"A valid LIC product path is required."});}
