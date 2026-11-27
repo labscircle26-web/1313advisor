@@ -248,6 +248,40 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Mobile landing-page hierarchy */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:0}
+.hero-copy{max-width:760px}
+.hero .eyebrow{display:inline-flex;margin-bottom:18px}
+.hero h1{max-width:17ch;font-size:clamp(2.65rem,5.2vw,4rem);line-height:1.06}
+.hero p.lead{max-width:650px}
+.hero .promise{display:none}
+#cover-calculator .est{max-width:760px;margin:0 auto}
+#cover-calculator{scroll-margin-top:125px}
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .bar{min-height:64px}
+ .site-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:0 12px 9px}
+ .site-nav a{min-height:38px;padding:7px 3px;font-size:.78rem}
+ .site-nav a.nav-cta{margin-left:0}
+ .hero{padding:42px 0 48px}
+ .hero .wrap{grid-template-columns:1fr;gap:0}
+ .hero h1{max-width:15ch;font-size:clamp(2.35rem,9.7vw,3.15rem);line-height:1.08}
+ .hero p.lead{margin:15px 0 23px;font-size:.98rem;line-height:1.65}
+ .hero .cta-row{display:grid;grid-template-columns:1fr;max-width:360px;gap:9px}
+ .hero .cta-row .btn{width:100%;min-height:48px;padding:12px 14px;font-size:.9rem}
+ #cover-calculator .est{max-width:none}
+}
+@media(max-width:520px){
+ .hero{padding:35px 0 40px}
+ .hero .eyebrow{margin-bottom:14px;font-size:.66rem}
+ .hero h1{font-size:clamp(2.2rem,9.3vw,2.85rem)}
+ .hero p.lead{font-size:.93rem}
+ .site-nav a{font-size:.72rem}
+}
+
 </style>
 </head>
 <body>
@@ -261,48 +295,21 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
     </div>
   </div>
   <nav class="site-nav" aria-label="Main navigation">
-    <a href="#services">Services</a><a href="#plans">LIC Plans</a><a href="#compare">Compare</a><a href="#tools">Calculators</a><a href="#about">Advisor</a><a class="nav-cta" href="#contact">Contact</a>
+    <a href="#services">Services</a><a href="#plans">Plans</a><a href="#about">Advisor</a><a class="nav-cta" href="#contact">Contact</a>
   </nav>
 </header>
 
 <main id="top">
 <div class="hero">
   <div class="wrap">
-    <div>
-      <h1>Clear guidance. Personal service. Peace of mind.</h1>
-      <p class="lead" id="lead">I’m <span data-cfg="name">your personal LIC advisor</span>. I help families understand their options, ask questions and get support with their LIC policies.</p>
+    <div class="hero-copy">
+      <span class="eyebrow">PERSONAL LIC ADVISOR</span>
+      <h1>Your LIC advisor. Here to help.</h1>
+      <p class="lead" id="lead">I’m <span data-cfg="name">your personal LIC advisor</span>. Get clear guidance on LIC plans, understand your options and receive help with your existing policy.</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-wa="Hello, I would like to speak with the LIC advisor." href="#contact">WhatsApp the Advisor</a>
-        <a class="btn btn-line" data-tel href="#contact">Call the Advisor</a>
+        <a class="btn btn-line" href="#plans">Explore LIC Plans</a>
       </div>
-      <ul class="promise">
-        <li>Simple explanations before you make a decision</li>
-        <li>Time to ask questions and understand the details</li>
-        <li>Help with policy servicing and claim paperwork</li>
-      </ul>
-    </div>
-
-    <div class="est" id="estimator">
-      <h2>How much cover does your family need?</h2>
-      <p class="sub">Move the sliders for a quick starting figure.</p>
-      <div class="field">
-        <label for="inc"><span>Your yearly income</span> <output id="incO"></output></label>
-        <input id="inc" type="range" min="200000" max="5000000" step="50000" value="600000">
-      </div>
-      <div class="field">
-        <label for="loan"><span>Loans you still owe</span> <output id="loanO"></output></label>
-        <input id="loan" type="range" min="0" max="10000000" step="100000" value="0">
-      </div>
-      <div class="field">
-        <label for="have"><span>Life cover you already have</span> <output id="haveO"></output></label>
-        <input id="have" type="range" min="0" max="10000000" step="100000" value="0">
-      </div>
-      <div class="result" aria-live="polite">
-        <small>Suggested life cover</small>
-        <strong id="need">–</strong>
-      </div>
-      <a class="btn btn-blue" id="estWa" href="#contact">Review this with me on WhatsApp</a>
-      <p class="fine">A rough guide using the common rule of 10 times yearly income, plus loans, minus existing cover. Your actual need depends on your family, goals and budget.</p>
     </div>
   </div>
 </div>
@@ -338,6 +345,33 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
     <p style="margin-top:1.2rem"><a class="btn btn-blue" href="https://licindia.in/web/guest/products" target="_blank" rel="noopener noreferrer">Browse LIC’s official product catalogue ↗</a></p>
   </div>
 </section>
+<section class="alt" id="cover-calculator">
+  <div class="wrap">
+    <div class="est" id="estimator">
+      <h2>How much cover does your family need?</h2>
+      <p class="sub">Move the sliders for a quick starting figure.</p>
+      <div class="field">
+        <label for="inc"><span>Your yearly income</span> <output id="incO"></output></label>
+        <input id="inc" type="range" min="200000" max="5000000" step="50000" value="600000">
+      </div>
+      <div class="field">
+        <label for="loan"><span>Loans you still owe</span> <output id="loanO"></output></label>
+        <input id="loan" type="range" min="0" max="10000000" step="100000" value="0">
+      </div>
+      <div class="field">
+        <label for="have"><span>Life cover you already have</span> <output id="haveO"></output></label>
+        <input id="have" type="range" min="0" max="10000000" step="100000" value="0">
+      </div>
+      <div class="result" aria-live="polite">
+        <small>Suggested life cover</small>
+        <strong id="need">–</strong>
+      </div>
+      <a class="btn btn-blue" id="estWa" href="#contact">Review this with me on WhatsApp</a>
+      <p class="fine">A rough guide using the common rule of 10 times yearly income, plus loans, minus existing cover. Your actual need depends on your family, goals and budget.</p>
+    </div>
+  </div>
+</section>
+
 <section id="compare" class="alt">
   <div class="wrap">
     <span class="section-kicker">A simple guide</span><h2>Compare two types of plans</h2>
@@ -600,6 +634,17 @@ Object.assign(DICT.hi,{
  "My LIC Services":"मेरी LIC सेवाएँ","LIC Plans":"LIC योजनाएँ","Compare Plan Types":"योजनाओं की तुलना करें","Calculators":"कैलकुलेटर","About the Advisor":"सलाहकार के बारे में","Contact / Appointment":"संपर्क / अपॉइंटमेंट","Clear guidance. Personal service. Peace of mind.":"साफ़ सलाह। व्यक्तिगत सेवा। मन की शांति।","WhatsApp the Advisor":"सलाहकार को WhatsApp करें","Call the Advisor":"सलाहकार को कॉल करें","What would you like to do today?":"आज आप क्या करना चाहते हैं?","Pay a premium":"प्रीमियम जमा करें","Check policy status":"पॉलिसी की स्थिति देखें","Explore LIC plans":"LIC योजनाएँ देखें","Nominee or address change":"नॉमिनी या पता बदलें","Claim assistance":"क्लेम में सहायता","Speak to the advisor":"सलाहकार से बात करें","Explore LIC plan categories":"LIC योजना श्रेणियाँ देखें","Compare two types of plans":"दो प्रकार की योजनाओं की तुलना करें","Your privacy and safety":"आपकी गोपनीयता और सुरक्षा","Preferred date for a call (optional)":"कॉल के लिए पसंदीदा तारीख (वैकल्पिक)","Preferred time":"पसंदीदा समय","Your question (optional)":"आपका सवाल (वैकल्पिक)","Continue to WhatsApp":"WhatsApp पर आगे बढ़ें","Home":"होम","Language":"भाषा"});
 Object.assign(DICT.pa,{
  "My LIC Services":"ਮੇਰੀਆਂ LIC ਸੇਵਾਵਾਂ","LIC Plans":"LIC ਯੋਜਨਾਵਾਂ","Compare Plan Types":"ਯੋਜਨਾਵਾਂ ਦੀ ਤੁਲਨਾ","Calculators":"ਕੈਲਕੂਲੇਟਰ","About the Advisor":"ਸਲਾਹਕਾਰ ਬਾਰੇ","Contact / Appointment":"ਸੰਪਰਕ / ਮੁਲਾਕਾਤ","Clear guidance. Personal service. Peace of mind.":"ਸਪੱਸ਼ਟ ਸਲਾਹ। ਨਿੱਜੀ ਸੇਵਾ। ਮਨ ਦੀ ਸ਼ਾਂਤੀ।","WhatsApp the Advisor":"ਸਲਾਹਕਾਰ ਨੂੰ WhatsApp ਕਰੋ","Call the Advisor":"ਸਲਾਹਕਾਰ ਨੂੰ ਕਾਲ ਕਰੋ","What would you like to do today?":"ਅੱਜ ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?","Pay a premium":"ਪ੍ਰੀਮੀਅਮ ਭਰੋ","Check policy status":"ਪਾਲਿਸੀ ਦੀ ਸਥਿਤੀ ਵੇਖੋ","Explore LIC plans":"LIC ਯੋਜਨਾਵਾਂ ਵੇਖੋ","Nominee or address change":"ਨਾਮਜ਼ਦ ਵਿਅਕਤੀ ਜਾਂ ਪਤਾ ਬਦਲੋ","Claim assistance":"ਕਲੇਮ ਲਈ ਮਦਦ","Speak to the advisor":"ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ","Explore LIC plan categories":"LIC ਯੋਜਨਾਵਾਂ ਦੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਵੇਖੋ","Compare two types of plans":"ਦੋ ਕਿਸਮਾਂ ਦੀਆਂ ਯੋਜਨਾਵਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ","Your privacy and safety":"ਤੁਹਾਡੀ ਨਿੱਜਤਾ ਅਤੇ ਸੁਰੱਖਿਆ","Preferred date for a call (optional)":"ਕਾਲ ਲਈ ਪਸੰਦੀਦਾ ਮਿਤੀ (ਵਿਕਲਪਿਕ)","Preferred time":"ਪਸੰਦੀਦਾ ਸਮਾਂ","Your question (optional)":"ਤੁਹਾਡਾ ਸਵਾਲ (ਵਿਕਲਪਿਕ)","Continue to WhatsApp":"WhatsApp ’ਤੇ ਅੱਗੇ ਵਧੋ","Home":"ਮੁੱਖ ਪੰਨਾ","Language":"ਭਾਸ਼ਾ"});
+
+Object.assign(DICT.hi,{
+ "PERSONAL LIC ADVISOR":"व्यक्तिगत LIC सलाहकार",
+ "Your LIC advisor. Here to help.":"आपका LIC सलाहकार, आपकी मदद के लिए।",
+ "Explore LIC Plans":"LIC योजनाएँ देखें"
+});
+Object.assign(DICT.pa,{
+ "PERSONAL LIC ADVISOR":"ਨਿੱਜੀ LIC ਸਲਾਹਕਾਰ",
+ "Your LIC advisor. Here to help.":"ਤੁਹਾਡਾ LIC ਸਲਾਹਕਾਰ, ਤੁਹਾਡੀ ਮਦਦ ਲਈ।",
+ "Explore LIC Plans":"LIC ਯੋਜਨਾਵਾਂ ਵੇਖੋ"
+});
 
 const LEAD = {
  hi: "यह वेबसाइट आपको LIC योजनाओं को समझने, विकल्पों की जानकारी लेने और पॉलिसी से जुड़ी सहायता पाने में मदद करने के लिए है।",
