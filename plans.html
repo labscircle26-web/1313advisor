@@ -144,71 +144,174 @@ async function sharePlanPdf(id){
     if(btn){ btn.disabled = false; btn.textContent = original || tr("sharePdf"); }
   }
 }
+async function loadPdfLogo(){
+  return new Promise(resolve=>{
+    const image=new Image();
+    image.onload=()=>{
+      try{
+        const canvas=document.createElement("canvas");
+        canvas.width=image.naturalWidth||image.width;
+        canvas.height=image.naturalHeight||image.height;
+        const context=canvas.getContext("2d");
+        if(!context){resolve("");return;}
+        context.drawImage(image,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/png"));
+      }catch(error){resolve("");}
+    };
+    image.onerror=()=>resolve("");
+    image.src="/assets/1313-lic-advisor.webp";
+  });
+}
 async function generateAndSharePdf(plan, data){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const margin = 16;
-  let y = 18;
   const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
   const maxW = pageW - margin * 2;
-  function addText(text, size, style, color){
-    doc.setFont("helvetica", style || "normal");
-    doc.setFontSize(size || 11);
-    if(color) doc.setTextColor(...color); else doc.setTextColor(30, 40, 55);
-    const lines = doc.splitTextToSize(String(text || ""), maxW);
-    if(y + lines.length * (size * 0.45) > 275){ doc.addPage(); y = 18; }
-    doc.text(lines, margin, y);
-    y += lines.length * (size * 0.45) + 3;
+  const contentBottom = pageH - 24;
+  const logo = await loadPdfLogo();
+  let y = 36;
+
+  function drawPageHeader(){
+    doc.setFillColor(255,254,250);
+    doc.rect(0,0,pageW,28,"F");
+    if(logo){
+      doc.addImage(logo,"PNG",margin,5,16,16);
+    }else{
+      doc.setFillColor(20,44,77);
+      doc.roundedRect(margin,5,16,16,2,2,"F");
+      doc.setTextColor(255,255,255);
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(7);
+      doc.text("1313",margin+8,14.5,{align:"center"});
+    }
+    doc.setTextColor(167,126,52);
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(14);
+    doc.text("LIC Advisor",margin+21,12);
+    doc.setTextColor(120,130,148);
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(8);
+    doc.text("Personal insurance services",margin+21,18);
+    doc.setTextColor(100,112,132);
+    doc.setFontSize(7);
+    doc.text("LIC PLAN INFORMATION",pageW-margin,12,{align:"right"});
+    doc.setDrawColor(229,231,235);
+    doc.setLineWidth(0.35);
+    doc.line(0,28,pageW,28);
+    doc.setDrawColor(215,179,106);
+    doc.setLineWidth(0.65);
+    doc.line(margin,28,margin+25,28);
   }
-  doc.setFillColor(20, 44, 77);
-  doc.rect(0, 0, pageW, 28, "F");
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(14);
-  doc.text("1313 LIC Advisor", margin, 12);
+
+  function nextPage(){
+    doc.addPage();
+    drawPageHeader();
+    y=36;
+  }
+
+  function addText(text,size,style,color,gap){
+    const fontSize=size||10;
+    const lineHeight=Math.max(4.2,fontSize*0.48);
+    doc.setFont("helvetica",style||"normal");
+    doc.setFontSize(fontSize);
+    if(color)doc.setTextColor(...color);else doc.setTextColor(30,40,55);
+    const lines=doc.splitTextToSize(String(text||""),maxW);
+    lines.forEach(line=>{
+      if(y+lineHeight>contentBottom)nextPage();
+      doc.setFont("helvetica",style||"normal");
+      doc.setFontSize(fontSize);
+      if(color)doc.setTextColor(...color);else doc.setTextColor(30,40,55);
+      doc.text(line,margin,y);
+      y+=lineHeight;
+    });
+    y+=gap===undefined?2.5:gap;
+  }
+
+  function addSectionTitle(title){
+    if(y+11>contentBottom)nextPage();
+    doc.setFillColor(245,243,238);
+    doc.roundedRect(margin,y-4,maxW,9,1.5,1.5,"F");
+    doc.setFillColor(215,179,106);
+    doc.rect(margin,y-4,1.2,9,"F");
+    doc.setTextColor(20,44,77);
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(10.5);
+    doc.text(title,margin+4,y+2);
+    y+=11;
+  }
+
+  drawPageHeader();
+  addText(plan.name||"LIC Plan",17,"bold",[20,44,77],1);
+  addText((plan.categories||[plan.category||""]).join(" · "),10,"normal",[100,110,125],1);
+  doc.setFillColor(248,243,232);
+  doc.roundedRect(margin,y-1,maxW,12,2,2,"F");
+  doc.setTextColor(73,83,101);
+  doc.setFont("helvetica","bold");
   doc.setFontSize(9);
-  doc.setFont("helvetica", "normal");
-  doc.text("Personal LIC Insurance Guidance  •  Independent Agent", margin, 19);
-  y = 38;
-  addText(plan.name || "LIC Plan", 16, "bold", [20, 44, 77]);
-  addText((plan.categories || [plan.category || ""]).join(" · "), 10, "normal", [100, 110, 125]);
-  addText("Plan No: " + (plan.planNo || "—") + "   |   UIN: " + (plan.uin || "—"), 10, "normal", [60, 70, 85]);
-  y += 4;
-  const facts = (data && data.facts) || {};
+  doc.text("Plan No: "+(plan.planNo||"—"),margin+4,y+6.5);
+  doc.setFont("helvetica","normal");
+  doc.text("UIN: "+(plan.uin||"—"),pageW-margin-4,y+6.5,{align:"right"});
+  y+=18;
+
+  const facts=(data&&data.facts)||{};
   if(Object.keys(facts).length){
-    addText("At a Glance", 12, "bold", [20, 44, 77]);
-    const items = [["Entry Age", facts.entryAge],["Maturity Age", facts.maturityAge],["Policy Term", facts.policyTerm],["Premium Paying Term", facts.premiumPayingTerm],["Basic Sum Assured", facts.sumAssured]].filter(x => x[1]);
-    items.forEach(([label, val]) => { addText(label + ":  " + val, 10); });
-    y += 3;
+    addSectionTitle("At a Glance");
+    const items=[["Entry Age",facts.entryAge],["Maturity Age",facts.maturityAge],["Policy Term",facts.policyTerm],["Premium Paying Term",facts.premiumPayingTerm],["Basic Sum Assured",facts.sumAssured]].filter(item=>item[1]);
+    items.forEach(([label,value])=>addText(label+":  "+value,9.5,"normal",[45,56,73],1));
+    y+=2;
   }
-  const features = (data && data.features) || [];
+
+  const features=(data&&data.features)||[];
   if(features.length){
-    addText("Key Features", 12, "bold", [20, 44, 77]);
-    features.slice(0, 6).forEach(f => addText("• " + f, 10));
-    y += 3;
+    addSectionTitle("Key Features");
+    features.slice(0,6).forEach(feature=>addText("•  "+feature,9.5,"normal",[45,56,73],1));
+    y+=2;
   }
-  const benefits = (data && data.benefits) || {};
-  const benefitList = [["Death Benefit", benefits.deathBenefit],["Maturity Benefit", benefits.maturityBenefit],["Survival Benefit", benefits.survivalBenefit]].filter(x => x[1]);
+
+  const benefits=(data&&data.benefits)||{};
+  const benefitList=[["Death Benefit",benefits.deathBenefit],["Maturity Benefit",benefits.maturityBenefit],["Survival Benefit",benefits.survivalBenefit]].filter(item=>item[1]);
   if(benefitList.length){
-    addText("Benefits", 12, "bold", [20, 44, 77]);
-    benefitList.forEach(([label, text]) => { addText(label, 10, "bold"); addText(text, 9); y += 1; });
+    addSectionTitle("Benefits");
+    benefitList.forEach(([label,text])=>{
+      addText(label,9.5,"bold",[20,44,77],0.5);
+      addText(text,9,"normal",[45,56,73],2);
+    });
   }
-  y = Math.max(y + 8, 250);
-  doc.setDrawColor(200, 190, 160);
-  doc.line(margin, y, pageW - margin, y);
-  y += 6;
-  addText("Information based on official LIC documents. This is for general guidance only and is not a premium quotation or personal recommendation. Always verify with the latest official brochure and policy document.", 8, "normal", [100, 100, 110]);
-  addText("Generated by 1313 LIC Advisor  •  " + (window.location.origin || "1313advisor.vercel.app"), 8, "normal", [120, 120, 130]);
-  const fileName = (plan.name || "LIC-Plan").replace(/[^a-zA-Z0-9]+/g, "-").slice(0, 40) + ".pdf";
-  const blob = doc.output("blob");
-  if(navigator.share && navigator.canShare){
+
+  y+=3;
+  if(y+20>contentBottom)nextPage();
+  doc.setDrawColor(215,179,106);
+  doc.setLineWidth(0.45);
+  doc.line(margin,y,pageW-margin,y);
+  y+=6;
+  addText("Information based on official LIC documents. This is for general guidance only and is not a premium quotation or personal recommendation. Always verify with the latest official brochure and policy document.",8,"normal",[100,100,110],2);
+  addText("1313 LIC Advisor is an independent agent website and is not the official LIC website.",8,"normal",[120,120,130],2);
+
+  const totalPages=doc.getNumberOfPages();
+  for(let page=1;page<=totalPages;page++){
+    doc.setPage(page);
+    doc.setDrawColor(229,231,235);
+    doc.setLineWidth(0.35);
+    doc.line(margin,pageH-18,pageW-margin,pageH-18);
+    doc.setTextColor(105,116,135);
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(7.5);
+    doc.text("1313 LIC Advisor  ·  Personal insurance services",margin,pageH-10);
+    doc.text("Page "+page+" of "+totalPages,pageW-margin,pageH-10,{align:"right"});
+  }
+
+  const fileName=(plan.name||"LIC-Plan").replace(/[^a-zA-Z0-9]+/g,"-").slice(0,40)+".pdf";
+  const blob=doc.output("blob");
+  if(navigator.share&&navigator.canShare){
     try{
-      const file = new File([blob], fileName, { type: "application/pdf" });
-      if(navigator.canShare({ files: [file] })){
-        await navigator.share({ files: [file], title: plan.name, text: plan.name + " – LIC Plan summary from 1313 LIC Advisor" });
+      const file=new File([blob],fileName,{type:"application/pdf"});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:plan.name,text:plan.name+" – LIC Plan summary from 1313 LIC Advisor"});
         return;
       }
-    }catch(e){}
+    }catch(error){}
   }
   doc.save(fileName);
 }
