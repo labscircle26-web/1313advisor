@@ -87,7 +87,7 @@ footer{text-align:center;color:#798393;font-size:.77rem;padding:22px;border-top:
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="/about.html">About</a>
       
-    <div class="site-chrome-tools"><button class="site-chrome-lang" id="siteLang" type="button" data-language="en" aria-label="Language: English. Click to change language" onclick="window.change1313Language()">English</button></div></nav>
+    <div class="site-chrome-tools"><button class="site-chrome-lang" id="siteLang" type="button" data-language="en" aria-label="Language: English. Click to change language" >English</button></div></nav>
   </div>
 </header>
 <main>
@@ -225,6 +225,7 @@ footer{text-align:center;color:#798393;font-size:.77rem;padding:22px;border-top:
   let saved = "en";
   try { saved = localStorage.getItem("lang") || "en"; } catch (error) {}
   apply(saved);
+  button.addEventListener("click", window.change1313Language);
 })();
 </script>
 </body>
