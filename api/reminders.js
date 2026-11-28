@@ -44,8 +44,11 @@ module.exports = async function handler(req, res) {
   if (!/^91[6-9]\d{9}$/.test(phone)) {
     return res.status(400).json({ error: "Enter a valid 10-digit Indian mobile number." });
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate) ||
-      new Date(dueDate + "T00:00:00Z").toISOString().slice(0, 10) !== dueDate) {
+  const parsedDueDate = /^\d{4}-\d{2}-\d{2}$/.test(dueDate)
+    ? new Date(dueDate + "T00:00:00Z")
+    : new Date(NaN);
+  if (Number.isNaN(parsedDueDate.getTime()) ||
+      parsedDueDate.toISOString().slice(0, 10) !== dueDate) {
     return res.status(400).json({ error: "Choose a valid premium due date." });
   }
 
@@ -95,7 +98,8 @@ module.exports = async function handler(req, res) {
     const messagingReady = Boolean(
       process.env.WHATSAPP_ACCESS_TOKEN &&
       process.env.WHATSAPP_PHONE_NUMBER_ID &&
-      process.env.WHATSAPP_TEMPLATE_NAME
+      process.env.WHATSAPP_TEMPLATE_NAME &&
+      process.env.CRON_SECRET
     );
 
     return res.status(201).json({

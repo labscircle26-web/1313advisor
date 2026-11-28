@@ -94,8 +94,8 @@ module.exports = async function handler(req, res) {
       "   (status = 'active' AND next_attempt_at <= NOW())" +
       "   OR (status = 'processing' AND processing_at < NOW() - INTERVAL '30 minutes')" +
       " )" +
-      " ORDER BY due_date ASC" +
-      " FOR UPDATE SKIP LOCKED LIMIT 30" +
+      " ORDER BY due_date ASC LIMIT 30" +
+      " FOR UPDATE SKIP LOCKED" +
       ")" +
       " UPDATE lic_premium_reminders AS r" +
       " SET status = 'processing', processing_at = NOW(), attempt_count = r.attempt_count + 1" +
