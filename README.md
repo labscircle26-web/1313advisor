@@ -55,7 +55,7 @@ The configured site address is `https://1313advisor.vercel.app/`. Connect this r
 
 - Customers can request one WhatsApp reminder 3 or 7 days before a due date at `/reminders.html`.
 - The API creates the Neon table and indexes on first use. It uses `DATABASE_URL`, with common Neon/Vercel URL variable fallbacks.
-- Only name, Indian mobile number, due date, reminder choice, consent text and a random cancellation token are stored. No policy number, KYC, bank details, password or OTP is requested.
+- Only name, Indian mobile number, due date, reminder choice, consent text, a one-way hashed network address and a random cancellation token are stored. No raw IP address, policy number, KYC, bank details, password or OTP is requested.
 - A daily Vercel Cron runs at 09:00 India time. Unsent reminders are retried up to three times. Old rows are deleted 30 days after the due date.
 - Cancellation deletes the reminder immediately through the private cancellation link at `/reminder-cancel.html`.
 - Automatic sending stays disabled until the required WhatsApp Business Platform settings are added and the approved template matches the five body parameters in `api/cron-reminders.js`.

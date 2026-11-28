@@ -67,6 +67,21 @@ module.exports = async function handler(req, res) {
 
   try {
     const db = await ensureSchema();
+    const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+    const clientIp = forwarded || String(req.socket && req.socket.remoteAddress || "unknown");
+    const requestHash = crypto.createHmac(
+      "sha256",
+      process.env.RATE_LIMIT_SALT || process.env.CRON_SECRET || "1313-reminder-abuse-protection"
+    ).update(clientIp).digest("hex");
+    const recentRequests = await db.query(
+      "SELECT COUNT(*)::int AS total FROM lic_premium_reminders " +
+      "WHERE request_hash = $1 AND created_at > NOW() - INTERVAL '24 hours'",
+      [requestHash]
+    );
+    if (recentRequests.rows[0].total >= 8) {
+      return res.status(429).json({ error: "Too many reminder requests from this connection. Please try again tomorrow." });
+    }
+
     const active = await db.query(
       "SELECT COUNT(*)::int AS total FROM lic_premium_reminders " +
       "WHERE phone_e164 = $1 AND status IN ('active','processing')",
@@ -88,9 +103,9 @@ module.exports = async function handler(req, res) {
     const token = crypto.randomBytes(32).toString("hex");
     await db.query(
       "INSERT INTO lic_premium_reminders " +
-      "(customer_name, phone_e164, due_date, reminder_days, consent_text, unsubscribe_token) " +
-      "VALUES ($1, $2, $3, $4, $5, $6)",
-      [customerName, phone, dueDate, reminderDays, CONSENT_TEXT, token]
+      "(customer_name, phone_e164, due_date, reminder_days, consent_text, unsubscribe_token, request_hash) " +
+      "VALUES ($1, $2, $3, $4, $5, $6, $7)",
+      [customerName, phone, dueDate, reminderDays, CONSENT_TEXT, token, requestHash]
     );
 
     const siteUrl = String(process.env.SITE_URL || "https://1313advisor.vercel.app").replace(/\/+$/, "");
@@ -111,6 +126,9 @@ module.exports = async function handler(req, res) {
         : "Your request has been saved. Automatic WhatsApp delivery is not active yet; the service still needs WhatsApp Business credentials and an approved template."
     });
   } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({ error: "A reminder for this number and due date already exists." });
+    }
     console.error("Reminder request failed:", error.message);
     const code = error.code === "DATABASE_NOT_CONFIGURED" ? 503 : 500;
     return res.status(code).json({
