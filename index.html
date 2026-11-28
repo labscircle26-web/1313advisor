@@ -641,6 +641,7 @@ window.change1313Language = function() {
   const current = langSel.dataset.language || currentLang || "en";
   setLang(cycle[(cycle.indexOf(current) + 1) % cycle.length]);
 };
+langSel.addEventListener("click", window.change1313Language);
 /* Site search: find homepage sections and offer the LIC plans catalogue */
 const siteSearchForm=document.getElementById("siteSearchForm");
 const siteSearchInput=document.getElementById("siteSearchInput");
@@ -723,7 +724,6 @@ bind(["rtE", "rtY"], "rtR", "rtB", (exp, yrs) => {
 let savedHomeLanguage = "en";
 try { savedHomeLanguage = localStorage.getItem("lang") || "en"; } catch (error) {}
 setLang(savedHomeLanguage);
-langSel.addEventListener("click", window.change1313Language);
 </script>
 </body>
 </html>
