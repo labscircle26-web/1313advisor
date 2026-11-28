@@ -351,7 +351,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="/about.html">About</a>
       <div class="header-tools">
-        <button class="lang" id="lang" type="button" data-language="en" aria-label="Language: English. Click to change language" onclick="window.change1313Language()">English</button>
+        <button class="lang" id="lang" type="button" data-language="en" aria-label="Language: English. Click to change language" >English</button>
       </div>
     </nav>
     <div class="site-search">
@@ -723,6 +723,7 @@ bind(["rtE", "rtY"], "rtR", "rtB", (exp, yrs) => {
 let savedHomeLanguage = "en";
 try { savedHomeLanguage = localStorage.getItem("lang") || "en"; } catch (error) {}
 setLang(savedHomeLanguage);
+langSel.addEventListener("click", window.change1313Language);
 </script>
 </body>
 </html>
