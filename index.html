@@ -630,6 +630,7 @@ function setLang(lang) {
   const languageNames = {en:"English",pa:"ਪੰਜਾਬੀ",hi:"हिन्दी"};
   langSel.textContent = languageNames[currentLang];
   langSel.setAttribute("aria-label","Language: " + languageNames[currentLang] + ". Click to change language");
+  try { localStorage.setItem("lang", currentLang); } catch (error) {}
   if (typeof calc === "function") calc();
   localizedRefreshers.forEach(refresh => refresh());
   if (typeof renderPlanComparison === "function") renderPlanComparison();
@@ -718,7 +719,9 @@ bind(["rtE", "rtY"], "rtR", "rtB", (exp, yrs) => {
 });
 
 
-setLang("en");
+let savedHomeLanguage = "en";
+try { savedHomeLanguage = localStorage.getItem("lang") || "en"; } catch (error) {}
+setLang(savedHomeLanguage);
 </script>
 </body>
 </html>
