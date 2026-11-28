@@ -87,7 +87,7 @@ footer{padding:24px 0;background:#101f34;color:#c2ccda;font-size:.77rem;line-hei
       <a class="nav-cta" href="/advisor.html">Contact Advisor / Agent</a>
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="/about.html">About</a>
-      <div class="site-chrome-tools"><select class="site-chrome-lang" id="lang" aria-label="Choose language" onchange="applyLanguage(this.value)"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select></div>
+      <div class="site-chrome-tools"><button class="site-chrome-lang" id="lang" type="button" data-language="en" aria-label="Language: English. Click to change language">English</button></div>
     </nav>
   </div>
 </header>
@@ -167,7 +167,7 @@ function applyLanguage(next){
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=tr(el.dataset.i18nPlaceholder));
  document.querySelectorAll("[data-i18n-aria-label]").forEach(el=>el.setAttribute("aria-label",tr(el.dataset.i18nAriaLabel)));
  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.setAttribute("title",tr(el.dataset.i18nTitle)));
- $("lang").value=lang;try{localStorage.setItem("lang",lang);}catch(e){}
+ const names={en:"English",hi:"हिन्दी",pa:"ਪੰਜਾਬੀ"};$("lang").textContent=names[lang];$("lang").dataset.language=lang;$("lang").setAttribute("aria-label","Language: "+names[lang]+". Click to change language");try{localStorage.setItem("lang",lang);}catch(e){}
  renderFilters();renderPlans();
  if(catalogData){const checked=new Date(catalogData.fetchedAt).toLocaleString(lang==="en"?"en-IN":lang==="hi"?"hi-IN":"pa-IN");$("catalogStatus").textContent=(catalogData.partial?tr("catalogPartial")+" · ":"")+tr("checkedAt")+": "+checked;}else if(catalogError){$("catalogStatus").textContent=tr("catalogError");}
  if(selectedProduct){$("detailCategory").textContent=categoryLabel(categoryKey(selectedProduct));$("detailMeta").textContent=tr("planNo")+": "+selectedProduct.planNo+" · UIN: "+selectedProduct.uin+(selectedDetails&&selectedDetails.product&&selectedDetails.product.planType?" · "+tr("planType")+": "+selectedDetails.product.planType:"");}
@@ -232,5 +232,5 @@ document.addEventListener("keydown",e=>{
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  }
 });
-let saved="en";try{saved=localStorage.getItem("lang")||"en";}catch(e){}applyLanguage(saved);loadCatalog(false);
+let saved="en";try{saved=localStorage.getItem("lang")||"en";}catch(e){}applyLanguage(saved);$("lang").addEventListener("click",()=>{const cycle=["en","pa","hi"];const current=$("lang").dataset.language||"en";applyLanguage(cycle[(cycle.indexOf(current)+1)%cycle.length]);});loadCatalog(false);
 </script></body></html>
