@@ -70,7 +70,7 @@ pa:{backHome:"← ਘਰ",kicker:"ਅਧਿਕਾਰਤ LIC ਉਤਪਾਦ ਸ�
 };
 let lang="en",products=[],catalogData=null,catalogError=false,activeFilter="all",selectedProduct=null,selectedDetails=null,requestId=0;
 const $=id=>document.getElementById(id),tr=k=>(TXT[lang]&&TXT[lang][k])||TXT.en[k]||k;
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"&#39;"}[c]));}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function localizeFact(v){
  let t=String(v||"");
  if(lang==="hi")return t.replace(/\bMinimum\b|\bMin\b/g,"न्यूनतम").replace(/\bMaximum\b|\bMax\b/g,"अधिकतम").replace(/\byears?\b/gi,"वर्ष").replace(/\bRegular\b/g,"नियमित").replace(/\bLimited Premium\b/g,"सीमित प्रीमियम").replace(/\bSingle Premium\b/g,"एकल प्रीमियम");
