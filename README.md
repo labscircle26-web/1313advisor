@@ -50,3 +50,26 @@ The configured site address is `https://1313advisor.vercel.app/`. Connect this r
 - Use genuine advisor credentials only. An LIC agent code is shown as the credential field; no personal IRDAI licence number is asserted.
 - Obtain appropriate consent before contacting an enquiry and use customer information only for the stated purpose.
 
+
+## Premium due reminders
+
+- Customers can request one WhatsApp reminder 3 or 7 days before a due date at `/reminders.html`.
+- The API creates the Neon table and indexes on first use. It uses `DATABASE_URL`, with common Neon/Vercel URL variable fallbacks.
+- Only name, Indian mobile number, due date, reminder choice, consent text and a random cancellation token are stored. No policy number, KYC, bank details, password or OTP is requested.
+- A daily Vercel Cron runs at 09:00 India time. Unsent reminders are retried up to three times. Old rows are deleted 30 days after the due date.
+- Cancellation deletes the reminder immediately through the private cancellation link at `/reminder-cancel.html`.
+- Automatic sending stays disabled until the required WhatsApp Business Platform settings are added and the approved template matches the five body parameters in `api/cron-reminders.js`.
+
+### Required Vercel environment variables
+
+- `DATABASE_URL` (or `POSTGRES_URL`, `NEON_DATABASE_URL` or `POSTGRES_URL_NON_POOLING`) — Neon connection string.
+- `CRON_SECRET` — a long random secret used to authorize the scheduled endpoint.
+- `WHATSAPP_ACCESS_TOKEN` — Meta WhatsApp Cloud API token.
+- `WHATSAPP_PHONE_NUMBER_ID` — the sending WhatsApp Business phone-number ID.
+- `WHATSAPP_TEMPLATE_NAME` — approved template name.
+- `WHATSAPP_LANGUAGE_CODE` — template language, for example `en_US`.
+- `WHATSAPP_GRAPH_API_VERSION` — optional; defaults to `v27.0`.
+- `AGENT_DISPLAY_NAME` — optional; defaults to `Mr. Dhillon`.
+- `SITE_URL` — optional; defaults to `https://1313advisor.vercel.app`.
+
+The approved WhatsApp template must be a body template with five text placeholders, in this order: customer name, agent display name, premium due date, official LIC Pay Direct URL, cancellation URL. Meta template approval and credentials are required before any messages can be sent. Do not use the ordinary WhatsApp app number as an API token or phone-number ID.

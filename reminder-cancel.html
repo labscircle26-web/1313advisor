@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b45"><title>Cancel Premium Reminder | 1313 Advisor</title>
+<link rel="icon" href="/assets/1313-favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:#f7f4ee;color:#26364b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.card{width:min(100%,500px);background:#fffefa;border:1px solid #e8e1d5;border-radius:18px;padding:30px;box-shadow:0 14px 40px rgba(26,43,65,.07)}
+.brand{font-weight:800;color:#172b45}.eyebrow{margin:22px 0 8px;color:#97733c;text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800}
+h1{margin:0 0 12px;color:#172b45;font-size:1.9rem}p{color:#697589;line-height:1.6}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:#172b45;color:#fff;font:700 1rem system-ui;cursor:pointer}
+button:disabled{opacity:.6}#result{margin-top:14px;font-weight:600}a{color:#8a682f}
+</style>
+</head>
+<body><main class="card">
+<div class="brand">1313 LIC Advisor</div>
+<div class="eyebrow">Reminder preferences</div>
+<h1>Cancel this reminder?</h1>
+<p>This removes the saved reminder associated with this private link. It does not change your LIC policy or premium due date.</p>
+<button id="cancel" type="button">Cancel this reminder</button>
+<div id="result" role="status" aria-live="polite"></div>
+<p><a href="/">Return to 1313 Advisor</a></p>
+</main>
+<script>
+(function(){
+ const token=new URLSearchParams(location.search).get("token")||"";
+ const button=document.getElementById("cancel");
+ const result=document.getElementById("result");
+ if(!/^[a-f0-9]{64}$/.test(token)){
+  button.disabled=true;result.textContent="This cancellation link is invalid.";return;
+ }
+ button.addEventListener("click",async function(){
+  button.disabled=true;result.textContent="Cancelling…";
+  try{
+   const response=await fetch("/api/reminders-cancel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});
+   const payload=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(payload.error||"Could not cancel this reminder.");
+   result.textContent=payload.message||"Reminder cancelled.";
+  }catch(error){result.textContent=error.message||"Could not cancel this reminder.";button.disabled=false;}
+ });
+})();
+</script></body></html>
