@@ -218,3 +218,24 @@ body > header .lang:hover{background:#f7f5f0;border-color:#d5c6a5}
   .site-chrome-lang,
   body > header .lang{max-width:82px;min-height:36px;padding:6px 8px;font-size:.72rem}
 }
+
+/* Mobile: keep the search field beside the brand, not on a separate row */
+@media(max-width:760px){
+  body > header .site-search{
+    order:2;
+    flex:1 1 120px;
+    width:auto;
+    min-width:105px;
+    max-width:220px;
+    margin-left:auto;
+  }
+  body > header .site-search form,
+  body > header .site-search input{min-width:0}
+}
+@media(max-width:520px){
+  body > header .site-search{
+    flex-basis:100px;
+    min-width:88px;
+    max-width:210px;
+  }
+}
