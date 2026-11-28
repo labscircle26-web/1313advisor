@@ -87,7 +87,7 @@ footer{padding:24px 0;background:#101f34;color:#c2ccda;font-size:.77rem;line-hei
       <a class="nav-cta" href="/advisor.html">Contact Advisor / Agent</a>
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="/about.html">About</a>
-      <div class="site-chrome-tools"><select class="site-chrome-lang" id="lang" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select></div>
+      <div class="site-chrome-tools"><select class="site-chrome-lang" id="lang" aria-label="Choose language" onchange="applyLanguage(this.value)"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select></div>
     </nav>
   </div>
 </header>
@@ -200,7 +200,7 @@ async function loadCatalog(refresh){
   else{catalogData=null;$("catalogStatus").textContent=tr("catalogError");$("planGrid").innerHTML='<div class="state error" style="grid-column:1/-1"><strong>'+tr("catalogError")+'</strong><button class="quiet" id="retryCatalog" type="button">'+tr("tryAgain")+'</button></div>'; $("retryCatalog").onclick=()=>loadCatalog(true);}
  }
 }
-$("lang").addEventListener("change",e=>applyLanguage(e.target.value));$("search").addEventListener("input",renderPlans);
+$("search").addEventListener("input",renderPlans);
 $("refresh").addEventListener("click",()=>loadCatalog(true));$("backToList").addEventListener("click",closeModal);
 $("closeDetail").addEventListener("click",closeModal);
 $("detail").addEventListener("click",e=>{if(e.target===$("detail"))closeModal();});

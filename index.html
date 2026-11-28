@@ -351,7 +351,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="/about.html">About</a>
       <div class="header-tools">
-        <button class="lang" id="lang" type="button" aria-label="Language: English. Click to change language">English</button>
+        <button class="lang" id="lang" type="button" data-language="en" aria-label="Language: English. Click to change language" onclick="window.change1313Language()">English</button>
       </div>
     </nav>
     <div class="site-search">
@@ -630,16 +630,17 @@ function setLang(lang) {
   const languageNames = {en:"English",pa:"ਪੰਜਾਬੀ",hi:"हिन्दी"};
   langSel.textContent = languageNames[currentLang];
   langSel.setAttribute("aria-label","Language: " + languageNames[currentLang] + ". Click to change language");
+  langSel.dataset.language = currentLang;
   try { localStorage.setItem("lang", currentLang); } catch (error) {}
   if (typeof calc === "function") calc();
   localizedRefreshers.forEach(refresh => refresh());
   if (typeof renderPlanComparison === "function") renderPlanComparison();
 }
-langSel.addEventListener("click",() => {
+window.change1313Language = function() {
   const cycle = ["en","pa","hi"];
-  const next = cycle[(cycle.indexOf(currentLang) + 1) % cycle.length];
-  setLang(next);
-});
+  const current = langSel.dataset.language || currentLang || "en";
+  setLang(cycle[(cycle.indexOf(current) + 1) % cycle.length]);
+};
 /* Site search: find homepage sections and offer the LIC plans catalogue */
 const siteSearchForm=document.getElementById("siteSearchForm");
 const siteSearchInput=document.getElementById("siteSearchInput");

@@ -56,7 +56,7 @@
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="/about.html">About</a>
       
-    <div class="site-chrome-tools"><button class="site-chrome-lang" id="siteLang" type="button" data-language="en" aria-label="Language: English. Click to change language">English</button></div></nav>
+    <div class="site-chrome-tools"><button class="site-chrome-lang" id="siteLang" type="button" data-language="en" aria-label="Language: English. Click to change language" onclick="window.change1313Language()">English</button></div></nav>
   </div>
 </header>
 <section class="hero"><div class="wrap"><span class="kicker">SIDE-BY-SIDE PLAN REVIEW</span><h1>Compare two LIC plans</h1><p>Choose any two products from LIC’s current catalogue. Their available eligibility, terms and benefits will be loaded from LIC’s published information.</p></div></section>
@@ -119,11 +119,11 @@ init();
     try { localStorage.setItem("lang", code); } catch (error) {}
     button.dataset.language = code;
   }
-  button.addEventListener("click", function(){
+  window.change1313Language = function(){
     const cycle = ["en","pa","hi"];
     const current = button.dataset.language || "en";
     apply(cycle[(cycle.indexOf(current) + 1) % cycle.length]);
-  });
+  };
   let saved = "en";
   try { saved = localStorage.getItem("lang") || "en"; } catch (error) {}
   apply(saved);

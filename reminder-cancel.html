@@ -69,7 +69,7 @@ button:disabled{opacity:.6}#result{margin-top:14px;font-weight:600}a{color:#8a68
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="/about.html">About</a>
       
-    <div class="site-chrome-tools"><button class="site-chrome-lang" id="siteLang" type="button" data-language="en" aria-label="Language: English. Click to change language">English</button></div></nav>
+    <div class="site-chrome-tools"><button class="site-chrome-lang" id="siteLang" type="button" data-language="en" aria-label="Language: English. Click to change language" onclick="window.change1313Language()">English</button></div></nav>
   </div>
 </header>
 <main class="card">
@@ -138,11 +138,11 @@ button:disabled{opacity:.6}#result{margin-top:14px;font-weight:600}a{color:#8a68
     try { localStorage.setItem("lang", code); } catch (error) {}
     button.dataset.language = code;
   }
-  button.addEventListener("click", function(){
+  window.change1313Language = function(){
     const cycle = ["en","pa","hi"];
     const current = button.dataset.language || "en";
     apply(cycle[(cycle.indexOf(current) + 1) % cycle.length]);
-  });
+  };
   let saved = "en";
   try { saved = localStorage.getItem("lang") || "en"; } catch (error) {}
   apply(saved);
