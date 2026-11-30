@@ -435,7 +435,7 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
       <h2>Let’s talk about your family’s plan</h2>
       <p class="intro">Tell me what you need and choose a convenient time for a call. The advisor / agent will respond when available during working hours.</p>
       <div class="direct">
-        <p><span class="contact-pair"><a class="whatsapp-label" data-wa="Hello, I’d like to talk about LIC plans." data-cfg="phoneShow" href="#"><img class="whatsapp-icon" src="/assets/whatsapp-icon.svg" alt="" aria-hidden="true">WhatsApp</a><span class="contact-slash">/</span><a class="phone-label" data-tel data-cfg="phoneShow" href="#"><img class="phone-icon" src="/assets/phone-icon.svg" alt="" aria-hidden="true"><span>+91 XXXXX XXXXX</span></a></span></p>
+        <p><span class="contact-pair"><a class="whatsapp-label" data-wa="Hello, I’d like to talk about LIC plans." href="#"><img class="whatsapp-icon" src="/assets/whatsapp-icon.svg" alt="" aria-hidden="true">WhatsApp</a><span class="contact-slash">/</span><img class="phone-icon" src="/assets/phone-icon.svg" alt="" aria-hidden="true"><a class="phone-number" data-tel data-cfg="phoneShow" href="#">+91 XXXXX XXXXX</a></span></p>
         <p><img class="gmail-icon" src="/assets/gmail-icon.svg" alt="" aria-hidden="true"><span class="gmail-wordmark">Gmail</span> <a data-mail data-cfg="email" href="#"></a></p>
         <p>Based in <span data-cfg="city">Your City</span></p>
       </div>
@@ -485,7 +485,7 @@ const CONFIG = {
 /* ============================== */
 
 document.querySelectorAll("[data-cfg]").forEach(el => {
-  const value = CONFIG[el.dataset.cfg] || ""; el.textContent = value;
+  const value = CONFIG[el.dataset.cfg] || (el.dataset.cfg === "phoneShow" ? CONFIG.phone : "") || ""; el.textContent = value;
   if (!value) {
     const row = el.closest(".city-row, .footer-city");
     if (row) row.hidden = true;
