@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17365D">
+  <title>Insurance Calculator | Dhillon LIC Insurance</title>
+  <meta name="description" content="Estimate your family's life insurance cover requirement and open LIC's official premium calculator for policy-specific quotes.">
+  <link rel="canonical" href="https://1313advisor.vercel.app/calculator.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/dhillon-lic-insurance.svg?v=3">
+  <link rel="apple-touch-icon" href="/assets/dhillon-lic-insurance.png">
+  <link rel="stylesheet" href="/assets/site-header.css">
+  <script src="/assets/install-menu.js" defer></script>
+  <style>
+    :root{
+      --ink:#172338;--muted:#667286;--navy:#142c4d;--navy2:#1d3a5e;
+      --gold:#d7b36a;--gold-deep:#a77e34;--paper:#fffefa;--line:#e5e7eb;
+      --soft:#f5f3ee;--body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;color-scheme:light}
+    body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:var(--body);letter-spacing:-.035em;line-height:1.15}
+    a{color:var(--navy);text-underline-offset:3px}
+    button,input,select{font:inherit}
+    button,a,input,select{touch-action:manipulation}
+    [hidden]{display:none!important}
+    .page-wrap{width:min(1080px,100%);margin:0 auto;padding:0 26px}
+    .calc-hero{padding:58px 0 76px;background:linear-gradient(135deg,#f8f5ed 0%,#fffefa 55%,#f4f0e7 100%)}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;color:var(--gold-deep);font-size:.72rem;font-weight:780;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:23px;height:1px;background:var(--gold)}
+    h1{max-width:760px;margin-bottom:14px;color:var(--navy);font-size:clamp(2.3rem,5vw,3.65rem);font-weight:760}
+    .intro{max-width:720px;margin:0 0 32px;color:var(--muted);font-size:1.02rem;line-height:1.75}
+    .calc-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:20px;align-items:stretch}
+    .calc-card,.official-card{min-width:0;padding:28px;border:1px solid #e7dfd0;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(22,38,60,.07)}
+    .card-kicker{display:inline-block;margin-bottom:8px;color:var(--gold-deep);font-size:.68rem;font-weight:780;letter-spacing:.12em;text-transform:uppercase}
+    h2{margin-bottom:9px;color:var(--navy);font-size:1.55rem;font-weight:730}
+    .card-intro{margin-bottom:22px;color:var(--muted);font-size:.91rem;line-height:1.7}
+    .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .field{min-width:0}
+    .field label{display:block;margin-bottom:7px;color:#344258;font-size:.84rem;font-weight:680}
+    .field input,.field select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #d9dfe7;border-radius:9px;background:#fff;color:var(--ink);font-size:16px}
+    .field input:focus,.field select:focus{outline:3px solid rgba(215,179,106,.26);border-color:#b68c47}
+    .hint{display:block;margin-top:5px;color:#7a8493;font-size:.73rem;line-height:1.45}
+    .calc-button,.official-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border:1px solid transparent;border-radius:10px;background:var(--navy);color:#fff;font-size:.9rem;font-weight:700;text-decoration:none;text-align:center;cursor:pointer}
+    .calc-button{width:100%;margin-top:20px}
+    .calc-button:hover,.official-button:hover{background:#25476f}
+    .status{margin:12px 0 0;color:#9c3c32;font-size:.82rem;font-weight:600}
+    .results{margin-top:20px;padding:18px;border:1px solid #eadfc8;border-radius:13px;background:#fbf7ed}
+    .results-heading{margin-bottom:14px;color:#6b5836;font-size:.77rem;font-weight:760;letter-spacing:.06em;text-transform:uppercase}
+    .result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .result-stat{min-width:0;padding:13px;border:1px solid #eee4d2;border-radius:10px;background:#fff}
+    .result-stat small{display:block;margin-bottom:5px;color:#7a6b52;font-size:.73rem;line-height:1.45}
+    .result-stat strong{display:block;color:var(--navy);font-size:clamp(1.15rem,2.6vw,1.65rem);font-weight:780;letter-spacing:-.035em;line-height:1.2;overflow-wrap:anywhere}
+    .result-note{margin:13px 0 0;color:#6e6658;font-size:.77rem;line-height:1.55}
+    .formula-note{margin:16px 0 0;color:var(--muted);font-size:.78rem;line-height:1.6}
+    .official-card{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-color:#203e62;background:linear-gradient(145deg,#142c4d,#214365);color:#fff}
+    .official-card .card-kicker{color:#e8d4a8}
+    .official-card h2{color:#fff}
+    .official-card p{color:#d9e2ed;font-size:.9rem;line-height:1.75}
+    .official-card .official-button{width:100%;margin:12px 0 10px;border-color:#e8cb8e;background:#e8cb8e;color:#182c45}
+    .official-card .official-button:hover{background:#f1dcae}
+    .official-card .official-link{color:#f1dcae;font-size:.82rem;font-weight:650}
+    .official-note{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);color:#c6d2df!important;font-size:.76rem!important}
+    .disclaimer{margin:22px 0 0;padding:14px 16px;border-left:3px solid var(--gold);background:#f5f2eb;color:#626b78;font-size:.79rem;line-height:1.65}
+    footer{padding:24px 0;background:#101f34;color:#c2ccda;font-size:.78rem;line-height:1.65}
+    footer p{margin:0}
+    footer a{color:#ead7ad}
+    @media(max-width:800px){.calc-layout{grid-template-columns:1fr}.official-card{min-height:0}}
+    @media(max-width:560px){
+      .page-wrap{padding-inline:17px}.calc-hero{padding:38px 0 50px}
+      h1{font-size:clamp(2.15rem,10vw,2.8rem)}
+      .calc-card,.official-card{padding:21px;border-radius:15px}
+      .fields{grid-template-columns:1fr;gap:13px}
+      .result-grid{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header class="site-chrome-header">
+  <div class="bar site-chrome-inner">
+    <a class="brand site-chrome-brand" href="/" aria-label="Dhillon LIC Insurance home">
+      <img class="brand-logo" src="/assets/dhillon-lic-insurance.svg?v=3" alt="Dhillon LIC Insurance logo" width="48" height="48">
+      <span class="brand-copy"><b>Dhillon LIC Insurance</b><small>Personal insurance services</small></span>
+    </a>
+    <nav class="site-nav site-chrome-nav" aria-label="Main navigation">
+      <a class="nav-cta" href="/advisor.html" data-i18n="Contact Advisor / Agent">Contact Advisor / Agent</a>
+      <a class="nav-compare" href="/compare.html" data-i18n="Compare Plans">Compare Plans</a>
+      <a class="nav-about" href="/about.html" data-i18n="About">About</a>
+      <div class="app-install-menu" data-app-install>
+        <button class="app-install-trigger" type="button" aria-label="Install app" aria-haspopup="true" aria-expanded="false" aria-controls="appInstallPanel" title="Install app">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="app-install-panel" id="appInstallPanel" hidden>
+          <p class="app-install-title" data-app-text="heading">Install Dhillon LIC Insurance</p>
+          <button class="app-install-option" type="button" data-install-action="browser">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8m-4-4v4m-2-10 2-2 2 2m-2-2v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong data-app-text="browser">Install browser app</strong><small data-app-text="browserHint">Add this website as an app</small></span>
+          </button>
+          <a class="app-install-option" data-install-action="apk" href="/Dhillon-LIC.apk" download="Dhillon-LIC.apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.3 7.8 2.6m7.2 1.7 1.2-1.7M7 10a5 5 0 0 1 10 0H7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11h10v6.2a1.3 1.3 0 0 1-1.3 1.3H8.3A1.3 1.3 0 0 1 7 17.2V11Zm-2.2 1v4.6m14.4-4.6v4.6M9 18.5v2m6-2v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong data-app-text="apk">Download Android APK</strong><small data-app-text="apkHint">Tap to download · install on Android</small></span>
+          </a>
+          <button class="app-install-option" type="button" data-install-action="ios">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 12.8c0-2 1.6-2.9 1.7-3-1-1.4-2.5-1.6-3.1-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2-.8-2-3.6ZM14.4 6.8c.6-.8 1-1.9.9-2.9-1 .1-2.2.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1.1-.1 2.2-.5 2.9-1.4Z" fill="currentColor"/></svg>
+            <span><strong data-app-text="ios">iPhone / iPad</strong><small data-app-text="iosHint">Add to Home Screen</small></span>
+          </button>
+          <p class="app-install-help" hidden aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="header-tools site-chrome-tools">
+        <button class="lang site-chrome-lang" id="lang" type="button" data-language="en" aria-label="Language: English">English</button>
+      </div>
+    </nav>
+    <div class="site-search">
+      <form id="siteSearchForm" role="search">
+        <input id="siteSearchInput" type="search" placeholder="Search this site..." aria-label="Search this site" autocomplete="off">
+        <button type="submit" aria-label="Search"><span aria-hidden="true">⌕</span></button>
+      </form>
+      <div id="siteSearchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="calc-hero">
+    <div class="page-wrap">
+      <span class="eyebrow" data-i18n="LIFE COVER PLANNER">LIFE COVER PLANNER</span>
+      <h1 data-i18n="Insurance Calculator">Insurance Calculator</h1>
+      <p class="intro" data-i18n="Estimate a starting life-cover target using your income, outstanding loans, family goals and existing cover.">Estimate a starting life-cover target using your income, outstanding loans, family goals and existing cover.</p>
+
+      <div class="calc-layout">
+        <section class="calc-card" aria-labelledby="cover-title">
+          <span class="card-kicker" data-i18n="PROTECTION ESTIMATE">PROTECTION ESTIMATE</span>
+          <h2 id="cover-title" data-i18n="How much life cover may you need?">How much life cover may you need?</h2>
+          <p class="card-intro" data-i18n="Enter approximate figures in rupees. You can change the income-replacement period to suit your family's situation.">Enter approximate figures in rupees. You can change the income-replacement period to suit your family's situation.</p>
+
+          <form id="coverForm" novalidate>
+            <div class="fields">
+              <div class="field">
+                <label for="annualIncome" data-i18n="Annual household income (₹)">Annual household income (₹)</label>
+                <input id="annualIncome" name="annualIncome" type="number" min="1" step="10000" inputmode="numeric" placeholder="e.g. 900000" required>
+                <small class="hint" data-i18n="Use yearly income after tax.">Use yearly income after tax.</small>
+              </div>
+              <div class="field">
+                <label for="incomeYears" data-i18n="Income replacement period">Income replacement period</label>
+                <select id="incomeYears" name="incomeYears">
+                  <option value="5">5 years</option>
+                  <option value="10" selected>10 years</option>
+                  <option value="12">12 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20">20 years</option>
+                </select>
+                <small class="hint" data-i18n="A planning assumption, not a fixed LIC rule.">A planning assumption, not a fixed LIC rule.</small>
+              </div>
+              <div class="field">
+                <label for="loans" data-i18n="Outstanding loans (₹)">Outstanding loans (₹)</label>
+                <input id="loans" name="loans" type="number" min="0" step="10000" inputmode="numeric" placeholder="e.g. 1500000">
+              </div>
+              <div class="field">
+                <label for="familyGoals" data-i18n="Future family goals (₹)">Future family goals (₹)</label>
+                <input id="familyGoals" name="familyGoals" type="number" min="0" step="10000" inputmode="numeric" placeholder="e.g. 1000000">
+                <small class="hint" data-i18n="Education, wedding or other planned expenses.">Education, wedding or other planned expenses.</small>
+              </div>
+              <div class="field">
+                <label for="existingCover" data-i18n="Existing life cover (₹)">Existing life cover (₹)</label>
+                <input id="existingCover" name="existingCover" type="number" min="0" step="10000" inputmode="numeric" placeholder="e.g. 500000">
+              </div>
+            </div>
+            <p id="calcStatus" class="status" role="alert" hidden></p>
+            <button class="calc-button" type="submit" data-i18n="Calculate cover requirement">Calculate cover requirement</button>
+          </form>
+
+          <div id="coverResults" class="results" hidden aria-live="polite">
+            <div class="results-heading" data-i18n="Your indicative result">Your indicative result</div>
+            <div class="result-grid">
+              <div class="result-stat">
+                <small data-i18n="Total protection target">Total protection target</small>
+                <strong id="totalTarget">₹0</strong>
+              </div>
+              <div class="result-stat">
+                <small data-i18n="Additional cover gap">Additional cover gap</small>
+                <strong id="coverGap">₹0</strong>
+              </div>
+            </div>
+            <p class="result-note" data-i18n="The additional cover gap is the total target minus your existing life cover, with a minimum of zero.">The additional cover gap is the total target minus your existing life cover, with a minimum of zero.</p>
+          </div>
+          <p class="formula-note" data-i18n="Calculation: annual income × replacement years + outstanding loans + future goals − existing life cover.">Calculation: annual income × replacement years + outstanding loans + future goals − existing life cover.</p>
+        </section>
+
+        <aside class="official-card" aria-labelledby="premium-title">
+          <div>
+            <span class="card-kicker" data-i18n="OFFICIAL POLICY QUOTE">OFFICIAL POLICY QUOTE</span>
+            <h2 id="premium-title" data-i18n="Need the actual LIC premium?">Need the actual LIC premium?</h2>
+            <p data-i18n="Premiums differ by plan, entry age, policy term, premium-paying term, payment mode, underwriting and applicable taxes. Use LIC's official calculator for a policy-specific estimate.">Premiums differ by plan, entry age, policy term, premium-paying term, payment mode, underwriting and applicable taxes. Use LIC's official calculator for a policy-specific estimate.</p>
+            <a class="official-button" href="https://ebiz.licindia.in/D2CPM/#qni/basicinfo" target="_blank" rel="noopener noreferrer" data-i18n="Open LIC Premium Calculator">Open LIC Premium Calculator ↗</a>
+            <a class="official-link" href="https://www.licindia.in/" target="_blank" rel="noopener noreferrer" data-i18n="Visit LIC official website">Visit LIC official website</a>
+          </div>
+          <p class="official-note" data-i18n="The official calculator opens on LIC's website. Dhillon LIC Insurance does not collect your calculator inputs on this page.">The official calculator opens on LIC's website. Dhillon LIC Insurance does not collect your calculator inputs on this page.</p>
+        </aside>
+      </div>
+
+      <p class="disclaimer" data-i18n="This cover figure is a simple educational planning estimate only. It is not an LIC premium quotation, product illustration, underwriting decision or personal financial recommendation. Final cover and premiums depend on the selected product and LIC's terms.">This cover figure is a simple educational planning estimate only. It is not an LIC premium quotation, product illustration, underwriting decision or personal financial recommendation. Final cover and premiums depend on the selected product and LIC's terms.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="page-wrap">
+    <p data-i18n="Dhillon LIC Insurance · Personal insurance guidance">Dhillon LIC Insurance · Personal insurance guidance</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const translations = {
+    hi: {
+      "Contact Advisor / Agent":"सलाहकार / एजेंट से संपर्क करें","Compare Plans":"योजनाओं की तुलना करें","About":"परिचय",
+      "LIFE COVER PLANNER":"जीवन बीमा कवर योजना","Insurance Calculator":"बीमा कैलकुलेटर",
+      "Estimate a starting life-cover target using your income, outstanding loans, family goals and existing cover.":"अपनी आय, बकाया ऋण, पारिवारिक लक्ष्यों और मौजूदा बीमा कवर के आधार पर शुरुआती जीवन बीमा कवर का अनुमान लगाएँ।",
+      "PROTECTION ESTIMATE":"सुरक्षा का अनुमान","How much life cover may you need?":"आपको कितने जीवन बीमा कवर की आवश्यकता हो सकती है?",
+      "Enter approximate figures in rupees. You can change the income-replacement period to suit your family's situation.":"रुपयों में अनुमानित राशि भरें। आप अपने परिवार की स्थिति के अनुसार आय प्रतिस्थापन अवधि बदल सकते हैं।",
+      "Annual household income (₹)":"वार्षिक पारिवारिक आय (₹)","Use yearly income after tax.":"कर के बाद वार्षिक आय दर्ज करें।",
+      "Income replacement period":"आय प्रतिस्थापन अवधि","A planning assumption, not a fixed LIC rule.":"यह योजना बनाने का अनुमान है, LIC का निश्चित नियम नहीं।",
+      "Outstanding loans (₹)":"बकाया ऋण (₹)","Future family goals (₹)":"परिवार के भविष्य के लक्ष्य (₹)",
+      "Education, wedding or other planned expenses.":"शिक्षा, शादी या अन्य नियोजित खर्च।","Existing life cover (₹)":"मौजूदा जीवन बीमा कवर (₹)",
+      "Calculate cover requirement":"बीमा कवर की गणना करें","Your indicative result":"आपका अनुमानित परिणाम",
+      "Total protection target":"कुल सुरक्षा लक्ष्य","Additional cover gap":"अतिरिक्त कवर की कमी",
+      "The additional cover gap is the total target minus your existing life cover, with a minimum of zero.":"अतिरिक्त कवर की कमी कुल लक्ष्य में से मौजूदा जीवन बीमा घटाने के बाद की राशि है; यह शून्य से कम नहीं होगी।",
+      "Calculation: annual income × replacement years + outstanding loans + future goals − existing life cover.":"गणना: वार्षिक आय × अवधि + बकाया ऋण + भविष्य के लक्ष्य − मौजूदा जीवन बीमा कवर।",
+      "OFFICIAL POLICY QUOTE":"आधिकारिक पॉलिसी कोट","Need the actual LIC premium?":"LIC का वास्तविक प्रीमियम चाहिए?",
+      "Premiums differ by plan, entry age, policy term, premium-paying term, payment mode, underwriting and applicable taxes. Use LIC's official calculator for a policy-specific estimate.":"प्रीमियम योजना, प्रवेश आयु, पॉलिसी अवधि, प्रीमियम भुगतान अवधि, भुगतान के तरीके, अंडरराइटिंग और लागू करों के अनुसार बदलता है। पॉलिसी के अनुसार अनुमान के लिए LIC का आधिकारिक कैलकुलेटर उपयोग करें।",
+      "Open LIC Premium Calculator":"LIC प्रीमियम कैलकुलेटर खोलें ↗","Visit LIC official website":"LIC की आधिकारिक वेबसाइट देखें",
+      "The official calculator opens on LIC's website. Dhillon LIC Insurance does not collect your calculator inputs on this page.":"आधिकारिक कैलकुलेटर LIC की वेबसाइट पर खुलेगा। Dhillon LIC Insurance इस पेज पर आपकी गणना संबंधी जानकारी एकत्र नहीं करता।",
+      "This cover figure is a simple educational planning estimate only. It is not an LIC premium quotation, product illustration, underwriting decision or personal financial recommendation. Final cover and premiums depend on the selected product and LIC's terms.":"यह कवर राशि केवल शैक्षिक योजना हेतु एक साधारण अनुमान है। यह LIC का प्रीमियम कोटेशन, उत्पाद विवरण, अंडरराइटिंग निर्णय या व्यक्तिगत वित्तीय सलाह नहीं है। अंतिम कवर और प्रीमियम चुने गए उत्पाद तथा LIC की शर्तों पर निर्भर करेंगे।",
+      "Dhillon LIC Insurance · Personal insurance guidance":"Dhillon LIC Insurance · व्यक्तिगत बीमा मार्गदर्शन",
+      "Enter annual household income to calculate an estimate.":"अनुमान की गणना के लिए वार्षिक पारिवारिक आय दर्ज करें।"
+    },
+    pa: {
+      "Contact Advisor / Agent":"ਸਲਾਹਕਾਰ / ਏਜੰਟ ਨਾਲ ਸੰਪਰਕ ਕਰੋ","Compare Plans":"ਯੋਜਨਾਵਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ","About":"ਜਾਣ-ਪਛਾਣ",
+      "LIFE COVER PLANNER":"ਜੀਵਨ ਬੀਮਾ ਕਵਰ ਯੋਜਨਾ","Insurance Calculator":"ਬੀਮਾ ਕੈਲਕੁਲੇਟਰ",
+      "Estimate a starting life-cover target using your income, outstanding loans, family goals and existing cover.":"ਆਪਣੀ ਆਮਦਨ, ਬਕਾਇਆ ਕਰਜ਼ਿਆਂ, ਪਰਿਵਾਰਕ ਟੀਚਿਆਂ ਅਤੇ ਮੌਜੂਦਾ ਕਵਰ ਦੇ ਆਧਾਰ ’ਤੇ ਜੀਵਨ ਬੀਮੇ ਦੇ ਕਵਰ ਦਾ ਸ਼ੁਰੂਆਤੀ ਅੰਦਾਜ਼ਾ ਲਵੋ।",
+      "PROTECTION ESTIMATE":"ਸੁਰੱਖਿਆ ਦਾ ਅੰਦਾਜ਼ਾ","How much life cover may you need?":"ਤੁਹਾਨੂੰ ਕਿੰਨੇ ਜੀਵਨ ਬੀਮਾ ਕਵਰ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ?",
+      "Enter approximate figures in rupees. You can change the income-replacement period to suit your family's situation.":"ਰੁਪਏ ਵਿੱਚ ਅੰਦਾਜ਼ਨ ਰਕਮ ਭਰੋ। ਤੁਸੀਂ ਆਪਣੇ ਪਰਿਵਾਰ ਦੀ ਸਥਿਤੀ ਮੁਤਾਬਕ ਆਮਦਨ ਬਦਲਣ ਦੀ ਮਿਆਦ ਚੁਣ ਸਕਦੇ ਹੋ।",
+      "Annual household income (₹)":"ਸਾਲਾਨਾ ਪਰਿਵਾਰਕ ਆਮਦਨ (₹)","Use yearly income after tax.":"ਟੈਕਸ ਤੋਂ ਬਾਅਦ ਦੀ ਸਾਲਾਨਾ ਆਮਦਨ ਲਿਖੋ।",
+      "Income replacement period":"ਆਮਦਨ ਬਦਲਣ ਦੀ ਮਿਆਦ","A planning assumption, not a fixed LIC rule.":"ਇਹ ਯੋਜਨਾ ਲਈ ਅੰਦਾਜ਼ਾ ਹੈ, LIC ਦਾ ਪੱਕਾ ਨਿਯਮ ਨਹੀਂ।",
+      "Outstanding loans (₹)":"ਬਕਾਇਆ ਕਰਜ਼ੇ (₹)","Future family goals (₹)":"ਪਰਿਵਾਰ ਦੇ ਭਵਿੱਖੀ ਟੀਚੇ (₹)",
+      "Education, wedding or other planned expenses.":"ਪੜ੍ਹਾਈ, ਵਿਆਹ ਜਾਂ ਹੋਰ ਯੋਜਨਾਬੱਧ ਖਰਚੇ।","Existing life cover (₹)":"ਮੌਜੂਦਾ ਜੀਵਨ ਬੀਮਾ ਕਵਰ (₹)",
+      "Calculate cover requirement":"ਕਵਰ ਦੀ ਲੋੜ ਗਿਣੋ","Your indicative result":"ਤੁਹਾਡਾ ਅੰਦਾਜ਼ਨ ਨਤੀਜਾ",
+      "Total protection target":"ਕੁੱਲ ਸੁਰੱਖਿਆ ਟੀਚਾ","Additional cover gap":"ਵਾਧੂ ਕਵਰ ਦੀ ਘਾਟ",
+      "The additional cover gap is the total target minus your existing life cover, with a minimum of zero.":"ਵਾਧੂ ਕਵਰ ਦੀ ਘਾਟ ਕੁੱਲ ਟੀਚੇ ਵਿੱਚੋਂ ਮੌਜੂਦਾ ਜੀਵਨ ਬੀਮਾ ਘਟਾਉਣ ਤੋਂ ਬਾਅਦ ਦੀ ਰਕਮ ਹੈ; ਇਹ ਸਿਫ਼ਰ ਤੋਂ ਘੱਟ ਨਹੀਂ ਹੋਵੇਗੀ।",
+      "Calculation: annual income × replacement years + outstanding loans + future goals − existing life cover.":"ਗਣਨਾ: ਸਾਲਾਨਾ ਆਮਦਨ × ਮਿਆਦ + ਬਕਾਇਆ ਕਰਜ਼ੇ + ਭਵਿੱਖੀ ਟੀਚੇ − ਮੌਜੂਦਾ ਜੀਵਨ ਬੀਮਾ ਕਵਰ।",
+      "OFFICIAL POLICY QUOTE":"ਅਧਿਕਾਰਤ ਪਾਲਿਸੀ ਕੋਟ","Need the actual LIC premium?":"LIC ਦਾ ਅਸਲ ਪ੍ਰੀਮੀਅਮ ਚਾਹੀਦਾ ਹੈ?",
+      "Premiums differ by plan, entry age, policy term, premium-paying term, payment mode, underwriting and applicable taxes. Use LIC's official calculator for a policy-specific estimate.":"ਪ੍ਰੀਮੀਅਮ ਯੋਜਨਾ, ਦਾਖ਼ਲਾ ਉਮਰ, ਪਾਲਿਸੀ ਮਿਆਦ, ਪ੍ਰੀਮੀਅਮ ਭੁਗਤਾਨ ਮਿਆਦ, ਭੁਗਤਾਨ ਤਰੀਕੇ, ਅੰਡਰਰਾਈਟਿੰਗ ਅਤੇ ਲਾਗੂ ਟੈਕਸਾਂ ਮੁਤਾਬਕ ਬਦਲਦਾ ਹੈ। ਪਾਲਿਸੀ ਮੁਤਾਬਕ ਅੰਦਾਜ਼ੇ ਲਈ LIC ਦਾ ਅਧਿਕਾਰਤ ਕੈਲਕੁਲੇਟਰ ਵਰਤੋ।",
+      "Open LIC Premium Calculator":"LIC ਪ੍ਰੀਮੀਅਮ ਕੈਲਕੁਲੇਟਰ ਖੋਲ੍ਹੋ ↗","Visit LIC official website":"LIC ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ਵੇਖੋ",
+      "The official calculator opens on LIC's website. Dhillon LIC Insurance does not collect your calculator inputs on this page.":"ਅਧਿਕਾਰਤ ਕੈਲਕੁਲੇਟਰ LIC ਦੀ ਵੈੱਬਸਾਈਟ ’ਤੇ ਖੁੱਲ੍ਹੇਗਾ। Dhillon LIC Insurance ਇਸ ਪੇਜ ’ਤੇ ਤੁਹਾਡੀ ਗਿਣਤੀ ਵਾਲੀ ਜਾਣਕਾਰੀ ਇਕੱਠੀ ਨਹੀਂ ਕਰਦਾ।",
+      "This cover figure is a simple educational planning estimate only. It is not an LIC premium quotation, product illustration, underwriting decision or personal financial recommendation. Final cover and premiums depend on the selected product and LIC's terms.":"ਇਹ ਕਵਰ ਰਕਮ ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਅਤੇ ਯੋਜਨਾ ਲਈ ਇੱਕ ਸਧਾਰਨ ਅੰਦਾਜ਼ਾ ਹੈ। ਇਹ LIC ਦਾ ਪ੍ਰੀਮੀਅਮ ਕੋਟੇਸ਼ਨ, ਉਤਪਾਦ ਵੇਰਵਾ, ਅੰਡਰਰਾਈਟਿੰਗ ਫੈਸਲਾ ਜਾਂ ਨਿੱਜੀ ਵਿੱਤੀ ਸਲਾਹ ਨਹੀਂ ਹੈ। ਅੰਤਿਮ ਕਵਰ ਅਤੇ ਪ੍ਰੀਮੀਅਮ ਚੁਣੇ ਉਤਪਾਦ ਅਤੇ LIC ਦੀਆਂ ਸ਼ਰਤਾਂ ’ਤੇ ਨਿਰਭਰ ਕਰਦੇ ਹਨ।",
+      "Dhillon LIC Insurance · Personal insurance guidance":"Dhillon LIC Insurance · ਨਿੱਜੀ ਬੀਮਾ ਮਾਰਗਦਰਸ਼ਨ",
+      "Enter annual household income to calculate an estimate.":"ਅੰਦਾਜ਼ਾ ਲਗਾਉਣ ਲਈ ਸਾਲਾਨਾ ਪਰਿਵਾਰਕ ਆਮਦਨ ਦਰਜ ਕਰੋ।"
+    }
+  };
+  const languageButton = document.getElementById("lang");
+  const supported = ["en","pa","hi"];
+  function applyLanguage(language) {
+    const lang = supported.includes(language) ? language : "en";
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(node => {
+      const key = node.getAttribute("data-i18n");
+      node.textContent = (translations[lang] && translations[lang][key]) || key;
+    });
+    const names = {en:"English",pa:"ਪੰਜਾਬੀ",hi:"हिन्दी"};
+    languageButton.textContent = names[lang];
+    languageButton.dataset.language = lang;
+    languageButton.setAttribute("aria-label","Language: " + names[lang]);
+    try { localStorage.setItem("lang",lang); } catch (error) {}
+    if (lang === "en") document.getElementById("calcStatus").textContent = "Enter annual household income to calculate an estimate.";
+    else document.getElementById("calcStatus").textContent = translations[lang]["Enter annual household income to calculate an estimate."];
+  }
+  languageButton.addEventListener("click", () => {
+    const current = languageButton.dataset.language || "en";
+    applyLanguage(supported[(supported.indexOf(current)+1)%supported.length]);
+  });
+  let savedLanguage = "en";
+  try { savedLanguage = localStorage.getItem("lang") || "en"; } catch (error) {}
+  applyLanguage(savedLanguage);
+
+  const form = document.getElementById("coverForm");
+  const status = document.getElementById("calcStatus");
+  const results = document.getElementById("coverResults");
+  const money = amount => new Intl.NumberFormat("en-IN",{
+    style:"currency",currency:"INR",maximumFractionDigits:0
+  }).format(amount);
+  const readAmount = id => {
+    const raw = document.getElementById(id).value.trim();
+    if (!raw) return 0;
+    const value = Number(raw);
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+  };
+  function calculateCover() {
+    const income = readAmount("annualIncome");
+    if (income <= 0) {
+      status.hidden = false;
+      status.textContent = (translations[document.documentElement.lang] || {})["Enter annual household income to calculate an estimate."] || "Enter annual household income to calculate an estimate.";
+      results.hidden = true;
+      document.getElementById("annualIncome").focus();
+      return false;
+    }
+    const years = Number(document.getElementById("incomeYears").value);
+    const loans = readAmount("loans");
+    const goals = readAmount("familyGoals");
+    const existing = readAmount("existingCover");
+    const target = income * years + loans + goals;
+    const gap = Math.max(0,target-existing);
+    document.getElementById("totalTarget").textContent = money(target);
+    document.getElementById("coverGap").textContent = money(gap);
+    status.hidden = true;
+    results.hidden = false;
+    return true;
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    calculateCover();
+  });
+  form.querySelectorAll("input,select").forEach(field => {
+    field.addEventListener("input", () => {
+      if (!results.hidden) calculateCover();
+    });
+    field.addEventListener("change", () => {
+      if (!results.hidden) calculateCover();
+    });
+  });
+
+  const searchForm = document.getElementById("siteSearchForm");
+  const searchInput = document.getElementById("siteSearchInput");
+  const searchResults = document.getElementById("siteSearchResults");
+  searchForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const query = searchInput.value.trim();
+    if (query) window.location.href = "/plans.html?q=" + encodeURIComponent(query);
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".site-search")) searchResults.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>
