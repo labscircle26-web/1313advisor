@@ -17,15 +17,9 @@
   "icons": [
     {
       "src": "/assets/dhillon-lic-insurance.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/dhillon-lic-insurance.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "maskable"
+      "purpose": "any"
     },
     {
       "src": "/assets/dhillon-lic-insurance.png",
