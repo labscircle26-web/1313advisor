@@ -24,12 +24,21 @@ h2{margin:0;color:#fff;font-size:1.55rem;line-height:1.2}.role{margin:5px 0 0;co
 .lic-brand{display:flex;align-items:center;gap:13px;margin:0 0 22px;padding:13px 15px;border:1px solid #ffffff35;border-radius:12px;background:#fff}.lic-brand img{display:block;width:112px;height:52px;object-fit:contain}.lic-brand span{color:#33445b;font-size:.78rem;font-weight:650;line-height:1.4}
 .branch-location{display:flex;align-items:center;gap:9px;margin:0 0 18px;color:#f3ead8;font-size:.93rem;font-weight:600}.branch-location span{padding:4px 9px;border:1px solid rgba(215,179,106,.55);border-radius:6px;color:#f0d69e;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(215,179,106,.08)}
 .bio{color:#e3e9f1;line-height:1.8}.highlights{padding-left:20px;color:#f0d69e;line-height:1.9}
-.note{margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#f7f5f0;color:#596579;font-size:.9rem}
+.profile-contact{margin-top:26px;padding:17px 18px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.06)}
+.profile-contact-title{margin:0 0 5px;color:#f0d69e;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.profile-contact-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0}
+.profile-contact-row+.profile-contact-row{border-top:1px solid rgba(255,255,255,.14)}
+.profile-contact-label{display:inline-flex;align-items:center;gap:8px;min-width:132px}
+.profile-contact .gmail-wordmark{color:#f2f4f7}
+.profile-contact a{color:#f0d69e;font-weight:650;text-decoration:none;overflow-wrap:anywhere}
+.profile-contact a:hover{text-decoration:underline}
+.profile-contact-pending{color:#d5deea;font-size:.84rem;text-align:right}
+.profile-contact .contact-slash{color:#d5deea}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:700}
 .primary{background:var(--navy);color:#fff}.secondary{border:1px solid #d8c59d;color:#765a2b;background:#f8f3e8}
 footer{padding:24px;text-align:center;color:var(--muted);font-size:.8rem}
-@media(max-width:520px){main{margin:36px auto 52px}.profile{padding:22px}.actions{display:grid}.btn{width:100%}}
+@media(max-width:520px){main{margin:36px auto 52px}.profile{padding:22px}.profile-contact-row{align-items:flex-start;flex-direction:column;gap:5px}.profile-contact-pending{text-align:left}.actions{display:grid}.btn{width:100%}}
   </style>
   <link rel="stylesheet" href="/assets/site-header.css">
 </head>
@@ -59,8 +68,18 @@ footer{padding:24px;text-align:center;color:var(--muted);font-size:.8rem}
 
 <p class="bio">With over 25 years of experience in LIC insurance, Mr. G.S Dhillon helps individuals and families understand life insurance options and plan for their financial needs.</p>
 <ul class="highlights"><li>Over 25 years of LIC experience</li><li>Multiple-time MDRT qualifier</li></ul>
+<div class="profile-contact" aria-label="Contact information">
+  <div class="profile-contact-title">Contact Information</div>
+  <div class="profile-contact-row">
+    <span class="profile-contact-label"><img class="gmail-icon" src="/assets/gmail-icon.svg" alt="" aria-hidden="true"><span class="gmail-wordmark">Gmail</span></span>
+    <a href="mailto:gsdhillon082@gmail.com">gsdhillon082@gmail.com</a>
+  </div>
+  <div class="profile-contact-row">
+    <span class="profile-contact-label"><span class="contact-pair"><span class="whatsapp-label"><img class="whatsapp-icon" src="/assets/whatsapp-icon.svg" alt="" aria-hidden="true">WhatsApp</span><span class="contact-slash">/</span><span class="phone-label"><span class="phone-word">Phone</span><img class="phone-icon" src="/assets/phone-icon.svg" alt="Phone"></span></span></span>
+    <span class="profile-contact-pending">Contact number not added yet</span>
+  </div>
+</div>
 </section>
-<div class="note"><img class="gmail-icon" src="/assets/gmail-icon.svg" alt="" aria-hidden="true"><span class="gmail-wordmark">Gmail</span> <a href="mailto:gsdhillon082@gmail.com">gsdhillon082@gmail.com</a><br><span class="contact-pair"><span class="whatsapp-label"><img class="whatsapp-icon" src="/assets/whatsapp-icon.svg" alt="" aria-hidden="true">WhatsApp</span><span class="contact-slash">/</span><span class="phone-label"><span class="phone-word">Phone</span><img class="phone-icon" src="/assets/phone-icon.svg" alt="Phone"></span></span><br>Contact number for WhatsApp and calls has not yet been added.</div>
 <div class="actions"><a class="btn primary" href="/">Back to Home</a><a class="btn secondary" href="/plans.html">Explore LIC Plans</a></div>
 </main>
 <footer>Dhillon LIC Insurance · Independent agent website, not the official LIC website.</footer>
