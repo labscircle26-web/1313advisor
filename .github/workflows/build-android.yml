@@ -49,6 +49,14 @@ jobs:
       - name: Prepare APK release file
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Dhillon-LIC.apk
 
+      - name: Export APK for direct site bundling
+        uses: actions/upload-artifact@v4
+        with:
+          name: dhillon-lic-apk
+          path: Dhillon-LIC.apk
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Remove previous APK asset names
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
