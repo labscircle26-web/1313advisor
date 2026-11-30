@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "Dhillon LIC Insurance",
+  "short_name": "Dhillon LIC",
+  "description": "Personal LIC insurance guidance and policy services.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fffefa",
+  "theme_color": "#142c4d",
+  "lang": "en-IN",
+  "categories": [
+    "business",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "/assets/dhillon-lic-insurance.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/dhillon-lic-insurance.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/dhillon-lic-insurance.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
