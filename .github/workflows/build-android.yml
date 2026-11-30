@@ -1,0 +1,59 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - ".github/workflows/build-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build signed debug APK
+        run: gradle -p android --no-daemon assembleDebug
+
+      - name: Prepare APK release file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Dhillon-LIC-Insurance.apk
+
+      - name: Publish Android APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          target_commitish: ${{ github.sha }}
+          name: Dhillon LIC Insurance for Android
+          body: |
+            Installable Android package for Dhillon LIC Insurance.
+
+            This is a debug-key-signed APK for direct installation outside Google Play. Android may ask you to allow installation from your browser or file manager.
+          files: Dhillon-LIC-Insurance.apk
+          overwrite_files: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
