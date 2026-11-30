@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17365D">
-  <title>Insurance Calculator | Dhillon LIC Insurance</title>
-  <meta name="description" content="Estimate your family's life insurance cover requirement and open LIC's official premium calculator for policy-specific quotes.">
+  <title>Premium Calculator | Dhillon LIC Insurance</title>
+  <meta name="description" content="Get a simple estimate of how much life insurance your family may need. Check an LIC policy's premium on LIC's official website.">
   <link rel="canonical" href="https://1313advisor.vercel.app/calculator.html">
   <link rel="icon" type="image/svg+xml" href="/assets/dhillon-lic-insurance.svg?v=3">
   <link rel="apple-touch-icon" href="/assets/dhillon-lic-insurance.png">
@@ -75,6 +75,35 @@
       .fields{grid-template-columns:1fr;gap:13px}
       .result-grid{grid-template-columns:1fr}
     }
+    /* Larger, clearer controls for visitors who prefer easy-to-read pages. */
+    body{font-size:18px;line-height:1.7}
+    .page-wrap{width:min(1120px,100%)}
+    .eyebrow{font-size:.82rem;letter-spacing:.08em}
+    h1{font-size:clamp(2.5rem,5vw,3.9rem);line-height:1.12}
+    .intro{font-size:1.16rem;line-height:1.75}
+    .calc-card,.official-card{padding:32px}
+    .card-kicker{font-size:.78rem;letter-spacing:.08em}
+    h2{font-size:1.8rem;line-height:1.25}
+    .card-intro{font-size:1.05rem;line-height:1.7}
+    .fields{gap:20px}
+    .field label{font-size:1rem;line-height:1.45}
+    .field input,.field select{min-height:58px;padding:13px 14px;font-size:18px;border-radius:10px}
+    .hint{font-size:.88rem;line-height:1.55;color:#596579}
+    .calc-button,.official-button{min-height:58px;padding:14px 20px;font-size:1.05rem}
+    .status{font-size:.95rem}
+    .results{padding:22px}
+    .results-heading{font-size:.9rem}
+    .result-stat small{font-size:.86rem}
+    .result-stat strong{font-size:clamp(1.35rem,2.8vw,1.8rem)}
+    .result-note,.formula-note,.disclaimer{font-size:.9rem;line-height:1.7}
+    .official-card p{font-size:1rem;line-height:1.75}
+    .official-card .official-link{font-size:.92rem}
+    .official-note{font-size:.88rem!important}
+    @media(max-width:560px){
+      .calc-card,.official-card{padding:23px}
+      .fields{gap:17px}
+      .field input,.field select{min-height:60px}
+    }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
@@ -127,25 +156,25 @@
 <main>
   <section class="calc-hero">
     <div class="page-wrap">
-      <span class="eyebrow" data-i18n="LIFE COVER PLANNER">LIFE COVER PLANNER</span>
-      <h1 data-i18n="Insurance Calculator">Insurance Calculator</h1>
-      <p class="intro" data-i18n="Estimate a starting life-cover target using your income, outstanding loans, family goals and existing cover.">Estimate a starting life-cover target using your income, outstanding loans, family goals and existing cover.</p>
+      <span class="eyebrow" data-i18n="A SIMPLE COVER ESTIMATE">A SIMPLE COVER ESTIMATE</span>
+      <h1 data-i18n="Premium Calculator">Premium Calculator</h1>
+      <p class="intro" data-i18n="First, work out roughly how much life insurance your family may need. Then check a policy price on LIC’s official website.">First, work out roughly how much life insurance your family may need. Then check a policy price on LIC’s official website.</p>
 
       <div class="calc-layout">
         <section class="calc-card" aria-labelledby="cover-title">
-          <span class="card-kicker" data-i18n="PROTECTION ESTIMATE">PROTECTION ESTIMATE</span>
-          <h2 id="cover-title" data-i18n="How much life cover may you need?">How much life cover may you need?</h2>
-          <p class="card-intro" data-i18n="Enter approximate figures in rupees. You can change the income-replacement period to suit your family's situation.">Enter approximate figures in rupees. You can change the income-replacement period to suit your family's situation.</p>
+          <span class="card-kicker" data-i18n="STEP 1 · YOUR FAMILY’S COVER">STEP 1 · YOUR FAMILY’S COVER</span>
+          <h2 id="cover-title" data-i18n="How much life insurance might your family need?">How much life insurance might your family need?</h2>
+          <p class="card-intro" data-i18n="Enter the amounts you know. You can leave a box empty if it does not apply to you.">Enter the amounts you know. You can leave a box empty if it does not apply to you.</p>
 
           <form id="coverForm" novalidate>
             <div class="fields">
               <div class="field">
-                <label for="annualIncome" data-i18n="Annual household income (₹)">Annual household income (₹)</label>
-                <input id="annualIncome" name="annualIncome" type="number" min="1" step="10000" inputmode="numeric" placeholder="e.g. 900000" required>
-                <small class="hint" data-i18n="Use yearly income after tax.">Use yearly income after tax.</small>
+                <label for="annualIncome" data-i18n="How much does your family earn in one year? (₹)">How much does your family earn in one year? (₹)</label>
+                <input id="annualIncome" name="annualIncome" type="number" min="1" step="10000" inputmode="numeric" placeholder="Enter amount in rupees" required>
+                <small class="hint" data-i18n="Include salary, business income or pension after tax.">Include salary, business income or pension after tax.</small>
               </div>
               <div class="field">
-                <label for="incomeYears" data-i18n="Income replacement period">Income replacement period</label>
+                <label for="incomeYears" data-i18n="For how many years should this money support your family?">For how many years should this money support your family?</label>
                 <select id="incomeYears" name="incomeYears">
                   <option value="5">5 years</option>
                   <option value="10" selected>10 years</option>
@@ -153,56 +182,56 @@
                   <option value="15">15 years</option>
                   <option value="20">20 years</option>
                 </select>
-                <small class="hint" data-i18n="A planning assumption, not a fixed LIC rule.">A planning assumption, not a fixed LIC rule.</small>
+                <small class="hint" data-i18n="Choose how many years your family may need this support.">Choose how many years your family may need this support.</small>
               </div>
               <div class="field">
-                <label for="loans" data-i18n="Outstanding loans (₹)">Outstanding loans (₹)</label>
-                <input id="loans" name="loans" type="number" min="0" step="10000" inputmode="numeric" placeholder="e.g. 1500000">
+                <label for="loans" data-i18n="How much loan money do you still need to pay? (₹)">How much loan money do you still need to pay? (₹)</label>
+                <input id="loans" name="loans" type="number" min="0" step="10000" inputmode="numeric" placeholder="Enter amount in rupees">\n                <small class="hint" data-i18n="Add what is left on your home, car or other loans. Leave blank if you have none.">Add what is left on your home, car or other loans. Leave blank if you have none.</small>
               </div>
               <div class="field">
-                <label for="familyGoals" data-i18n="Future family goals (₹)">Future family goals (₹)</label>
-                <input id="familyGoals" name="familyGoals" type="number" min="0" step="10000" inputmode="numeric" placeholder="e.g. 1000000">
-                <small class="hint" data-i18n="Education, wedding or other planned expenses.">Education, wedding or other planned expenses.</small>
+                <label for="familyGoals" data-i18n="Money needed for future family expenses (₹)">Money needed for future family expenses (₹)</label>
+                <input id="familyGoals" name="familyGoals" type="number" min="0" step="10000" inputmode="numeric" placeholder="Enter amount in rupees">
+                <small class="hint" data-i18n="For example: education, a wedding or other big expenses.">For example: education, a wedding or other big expenses.</small>
               </div>
               <div class="field">
-                <label for="existingCover" data-i18n="Existing life cover (₹)">Existing life cover (₹)</label>
-                <input id="existingCover" name="existingCover" type="number" min="0" step="10000" inputmode="numeric" placeholder="e.g. 500000">
+                <label for="existingCover" data-i18n="How much life insurance do you already have? (₹)">How much life insurance do you already have? (₹)</label>
+                <input id="existingCover" name="existingCover" type="number" min="0" step="10000" inputmode="numeric" placeholder="Enter amount in rupees">\n                <small class="hint" data-i18n="Add the life insurance amount from your current policies. Leave blank if you have none.">Add the life insurance amount from your current policies. Leave blank if you have none.</small>
               </div>
             </div>
             <p id="calcStatus" class="status" role="alert" hidden></p>
-            <button class="calc-button" type="submit" data-i18n="Calculate cover requirement">Calculate cover requirement</button>
+            <button class="calc-button" type="submit" data-i18n="Show my estimate">Show my estimate</button>
           </form>
 
           <div id="coverResults" class="results" hidden aria-live="polite">
-            <div class="results-heading" data-i18n="Your indicative result">Your indicative result</div>
+            <div class="results-heading" data-i18n="Your estimate">Your estimate</div>
             <div class="result-grid">
               <div class="result-stat">
-                <small data-i18n="Total protection target">Total protection target</small>
+                <small data-i18n="Total life cover to aim for">Total life cover to aim for</small>
                 <strong id="totalTarget">₹0</strong>
               </div>
               <div class="result-stat">
-                <small data-i18n="Additional cover gap">Additional cover gap</small>
+                <small data-i18n="Extra cover your family may need">Extra cover your family may need</small>
                 <strong id="coverGap">₹0</strong>
               </div>
             </div>
-            <p class="result-note" data-i18n="The additional cover gap is the total target minus your existing life cover, with a minimum of zero.">The additional cover gap is the total target minus your existing life cover, with a minimum of zero.</p>
+            <p class="result-note" data-i18n="This is the amount left after subtracting the life insurance you already have.">This is the amount left after subtracting the life insurance you already have.</p>
           </div>
-          <p class="formula-note" data-i18n="Calculation: annual income × replacement years + outstanding loans + future goals − existing life cover.">Calculation: annual income × replacement years + outstanding loans + future goals − existing life cover.</p>
+          <p class="formula-note" data-i18n="How we work it out: yearly income × number of years + loans + future expenses − life insurance you already have.">How we work it out: yearly income × number of years + loans + future expenses − life insurance you already have.</p>
         </section>
 
         <aside class="official-card" aria-labelledby="premium-title">
           <div>
-            <span class="card-kicker" data-i18n="OFFICIAL POLICY QUOTE">OFFICIAL POLICY QUOTE</span>
-            <h2 id="premium-title" data-i18n="Need the actual LIC premium?">Need the actual LIC premium?</h2>
-            <p data-i18n="Premiums differ by plan, entry age, policy term, premium-paying term, payment mode, underwriting and applicable taxes. Use LIC's official calculator for a policy-specific estimate.">Premiums differ by plan, entry age, policy term, premium-paying term, payment mode, underwriting and applicable taxes. Use LIC's official calculator for a policy-specific estimate.</p>
-            <a class="official-button" href="https://ebiz.licindia.in/D2CPM/#qni/basicinfo" target="_blank" rel="noopener noreferrer" data-i18n="Open LIC Premium Calculator">Open LIC Premium Calculator ↗</a>
-            <a class="official-link" href="https://www.licindia.in/" target="_blank" rel="noopener noreferrer" data-i18n="Visit LIC official website">Visit LIC official website</a>
+            <span class="card-kicker" data-i18n="STEP 2 · CHECK THE LIC PREMIUM">STEP 2 · CHECK THE LIC PREMIUM</span>
+            <h2 id="premium-title" data-i18n="Want to know what an LIC policy may cost?">Want to know what an LIC policy may cost?</h2>
+            <p data-i18n="The price depends on your age, the LIC plan you choose, how long the policy runs and how you pay. Check the estimate on LIC's official website.">Premiums differ by plan, entry age, policy term, premium-paying term, payment mode, underwriting and applicable taxes. Use LIC's official calculator for a policy-specific estimate.</p>
+            <a class="official-button" href="https://ebiz.licindia.in/D2CPM/#qni/basicinfo" target="_blank" rel="noopener noreferrer" data-i18n="Check premium on LIC website">Check premium on LIC website ↗</a>
+            <a class="official-link" href="https://www.licindia.in/" target="_blank" rel="noopener noreferrer" data-i18n="Visit LIC website">Visit LIC website</a>
           </div>
-          <p class="official-note" data-i18n="The official calculator opens on LIC's website. Dhillon LIC Insurance does not collect your calculator inputs on this page.">The official calculator opens on LIC's website. Dhillon LIC Insurance does not collect your calculator inputs on this page.</p>
+          <p class="official-note" data-i18n="You will leave this website and open LIC's official website. Enter your details there, not here.">The official calculator opens on LIC's website. Dhillon LIC Insurance does not collect your calculator inputs on this page.</p>
         </aside>
       </div>
 
-      <p class="disclaimer" data-i18n="This cover figure is a simple educational planning estimate only. It is not an LIC premium quotation, product illustration, underwriting decision or personal financial recommendation. Final cover and premiums depend on the selected product and LIC's terms.">This cover figure is a simple educational planning estimate only. It is not an LIC premium quotation, product illustration, underwriting decision or personal financial recommendation. Final cover and premiums depend on the selected product and LIC's terms.</p>
+      <p class="disclaimer" data-i18n="This is only a rough guide to the life insurance your family may need. It does not calculate an LIC policy's price. For the actual premium, use LIC's official calculator or ask your LIC advisor.">This cover figure is a simple educational planning estimate only. It is not an LIC premium quotation, product illustration, underwriting decision or personal financial recommendation. Final cover and premiums depend on the selected product and LIC's terms.</p>
     </div>
   </section>
 </main>
@@ -237,7 +266,7 @@
       "The official calculator opens on LIC's website. Dhillon LIC Insurance does not collect your calculator inputs on this page.":"आधिकारिक कैलकुलेटर LIC की वेबसाइट पर खुलेगा। Dhillon LIC Insurance इस पेज पर आपकी गणना संबंधी जानकारी एकत्र नहीं करता।",
       "This cover figure is a simple educational planning estimate only. It is not an LIC premium quotation, product illustration, underwriting decision or personal financial recommendation. Final cover and premiums depend on the selected product and LIC's terms.":"यह कवर राशि केवल शैक्षिक योजना हेतु एक साधारण अनुमान है। यह LIC का प्रीमियम कोटेशन, उत्पाद विवरण, अंडरराइटिंग निर्णय या व्यक्तिगत वित्तीय सलाह नहीं है। अंतिम कवर और प्रीमियम चुने गए उत्पाद तथा LIC की शर्तों पर निर्भर करेंगे।",
       "Dhillon LIC Insurance · Personal insurance guidance":"Dhillon LIC Insurance · व्यक्तिगत बीमा मार्गदर्शन",
-      "Enter annual household income to calculate an estimate.":"अनुमान की गणना के लिए वार्षिक पारिवारिक आय दर्ज करें।"
+      "Please enter how much your family earns in one year.":"अनुमान की गणना के लिए वार्षिक पारिवारिक आय दर्ज करें।"
     },
     pa: {
       "Contact Advisor / Agent":"ਸਲਾਹਕਾਰ / ਏਜੰਟ ਨਾਲ ਸੰਪਰਕ ਕਰੋ","Compare Plans":"ਯੋਜਨਾਵਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ","About":"ਜਾਣ-ਪਛਾਣ",
@@ -262,6 +291,70 @@
       "Enter annual household income to calculate an estimate.":"ਅੰਦਾਜ਼ਾ ਲਗਾਉਣ ਲਈ ਸਾਲਾਨਾ ਪਰਿਵਾਰਕ ਆਮਦਨ ਦਰਜ ਕਰੋ।"
     }
   };
+  Object.assign(translations.hi, {
+    "A SIMPLE COVER ESTIMATE":"कवर का आसान अनुमान",
+    "Premium Calculator":"प्रीमियम कैलकुलेटर",
+    "STEP 1 · YOUR FAMILY’S COVER":"चरण 1 · आपके परिवार का बीमा कवर",
+    "First, work out roughly how much life insurance your family may need. Then check a policy price on LIC’s official website.":"पहले जानें कि आपके परिवार को लगभग कितना जीवन बीमा चाहिए। फिर LIC की आधिकारिक वेबसाइट पर पॉलिसी का प्रीमियम देखें।",
+    "How much life insurance might your family need?":"आपके परिवार को कितना जीवन बीमा चाहिए?",
+    "Enter the amounts you know. You can leave a box empty if it does not apply to you.":"जो रकम आपको पता है, उसे भरें। जो बात लागू नहीं होती, उसे खाली छोड़ दें।",
+    "How much does your family earn in one year? (₹)":"आपका परिवार एक साल में कितना कमाता है? (₹)",
+    "Include salary, business income or pension after tax.":"टैक्स के बाद वेतन, कारोबार की कमाई या पेंशन जोड़ें।",
+    "For how many years should this money support your family?":"आपका परिवार कितने साल तक इस आमदनी पर निर्भर रहेगा?",
+    "Choose how many years your family may need this support.":"चुनें कि आपके परिवार को कितने साल तक इस मदद की ज़रूरत हो सकती है।",
+    "How much loan money do you still need to pay? (₹)":"आपका कितना कर्ज़ अभी बाकी है? (₹)",
+    "Money needed for future family expenses (₹)":"परिवार के आने वाले खर्चों के लिए कितने पैसे चाहिए? (₹)",
+    "For example: education, a wedding or other big expenses.":"जैसे पढ़ाई, शादी या दूसरे बड़े खर्चे।",
+    "How much life insurance do you already have? (₹)":"आपके पास पहले से कितना जीवन बीमा है? (₹)",
+    "Show my estimate":"मेरा अनुमान दिखाएँ",
+    "Your estimate":"आपका अनुमान",
+    "Total life cover to aim for":"कुल जीवन बीमा कवर का लक्ष्य",
+    "Extra cover your family may need":"आपके परिवार को और कितना बीमा चाहिए",
+    "This is the amount left after subtracting the life insurance you already have.":"यह रकम मौजूदा जीवन बीमा घटाने के बाद बचती है।",
+    "How we work it out: yearly income × number of years + loans + future expenses − life insurance you already have.":"हिसाब: सालाना कमाई × सालों की संख्या + कर्ज़ + भविष्य के खर्च − मौजूदा जीवन बीमा।",
+    "STEP 2 · CHECK THE LIC PREMIUM":"चरण 2 · LIC का प्रीमियम देखें",
+    "Want to know what an LIC policy may cost?":"LIC पॉलिसी का प्रीमियम कितना होगा, जानना चाहते हैं?",
+    "The price depends on your age, the LIC plan you choose, how long the policy runs and how you pay. Check the estimate on LIC's official website.":"प्रीमियम आपकी उम्र, चुनी हुई LIC योजना, पॉलिसी की अवधि और भुगतान के तरीके पर निर्भर करता है। इसका अनुमान LIC की आधिकारिक वेबसाइट पर देखें।",
+    "Check premium on LIC website":"LIC वेबसाइट पर प्रीमियम देखें",
+    "Visit LIC website":"LIC की वेबसाइट देखें",
+    "You will leave this website and open LIC's official website. Enter your details there, not here.":"आप यह वेबसाइट छोड़कर LIC की आधिकारिक वेबसाइट पर जाएँगे। अपनी जानकारी वहीं भरें।",
+    "This is only a rough guide to the life insurance your family may need. It does not calculate an LIC policy's price. For the actual premium, use LIC's official calculator or ask your LIC advisor.":"यह केवल आपके परिवार को कितने जीवन बीमा की ज़रूरत हो सकती है, उसका मोटा अनुमान है। यह LIC पॉलिसी का प्रीमियम नहीं निकालता। असली प्रीमियम के लिए LIC का आधिकारिक कैलकुलेटर इस्तेमाल करें या अपने LIC सलाहकार से पूछें।",
+    "Please enter how much your family earns in one year.":"कृपया अपने परिवार की एक साल की कमाई भरें।",
+    "Add what is left on your home, car or other loans. Leave blank if you have none.":"घर, कार या दूसरे कर्ज़ की बाकी रकम जोड़ें। कर्ज़ नहीं है तो खाली छोड़ दें।",
+    "Add the life insurance amount from your current policies. Leave blank if you have none.":"अपनी मौजूदा पॉलिसियों का जीवन बीमा जोड़ें। पॉलिसी नहीं है तो खाली छोड़ दें।"
+  });
+  Object.assign(translations.pa, {
+    "A SIMPLE COVER ESTIMATE":"ਕਵਰ ਦਾ ਸੌਖਾ ਅੰਦਾਜ਼ਾ",
+    "Premium Calculator":"ਪ੍ਰੀਮੀਅਮ ਕੈਲਕੁਲੇਟਰ",
+    "STEP 1 · YOUR FAMILY’S COVER":"ਕਦਮ 1 · ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦਾ ਬੀਮਾ ਕਵਰ",
+    "First, work out roughly how much life insurance your family may need. Then check a policy price on LIC’s official website.":"ਪਹਿਲਾਂ ਜਾਣੋ ਕਿ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਲਗਭਗ ਕਿੰਨੇ ਜੀਵਨ ਬੀਮੇ ਦੀ ਲੋੜ ਹੈ। ਫਿਰ LIC ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ’ਤੇ ਪਾਲਿਸੀ ਦਾ ਪ੍ਰੀਮੀਅਮ ਵੇਖੋ।",
+    "How much life insurance might your family need?":"ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਕਿੰਨੇ ਜੀਵਨ ਬੀਮੇ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ?",
+    "Enter the amounts you know. You can leave a box empty if it does not apply to you.":"ਜਿਹੜੀਆਂ ਰਕਮਾਂ ਤੁਹਾਨੂੰ ਪਤਾ ਹਨ, ਉਹ ਭਰੋ। ਜਿਹੜੀ ਗੱਲ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦੀ, ਉਸਨੂੰ ਖਾਲੀ ਛੱਡ ਦਿਓ।",
+    "How much does your family earn in one year? (₹)":"ਤੁਹਾਡਾ ਪਰਿਵਾਰ ਇੱਕ ਸਾਲ ਵਿੱਚ ਕਿੰਨੀ ਕਮਾਈ ਕਰਦਾ ਹੈ? (₹)",
+    "Include salary, business income or pension after tax.":"ਟੈਕਸ ਤੋਂ ਬਾਅਦ ਤਨਖਾਹ, ਕਾਰੋਬਾਰ ਦੀ ਕਮਾਈ ਜਾਂ ਪੈਨਸ਼ਨ ਜੋੜੋ।",
+    "For how many years should this money support your family?":"ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਇਹ ਆਮਦਨ ਕਿੰਨੇ ਸਾਲਾਂ ਤੱਕ ਚਾਹੀਦੀ ਹੋ ਸਕਦੀ ਹੈ?",
+    "Choose how many years your family may need this support.":"ਚੁਣੋ ਕਿ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਕਿੰਨੇ ਸਾਲਾਂ ਤੱਕ ਇਸ ਸਹਾਰੇ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ।",
+    "How much loan money do you still need to pay? (₹)":"ਤੁਹਾਡਾ ਕਿੰਨਾ ਕਰਜ਼ਾ ਹਾਲੇ ਬਾਕੀ ਹੈ? (₹)",
+    "Money needed for future family expenses (₹)":"ਪਰਿਵਾਰ ਦੇ ਆਉਣ ਵਾਲੇ ਖਰਚਿਆਂ ਲਈ ਕਿੰਨੇ ਪੈਸੇ ਚਾਹੀਦੇ ਹਨ? (₹)",
+    "For example: education, a wedding or other big expenses.":"ਜਿਵੇਂ ਪੜ੍ਹਾਈ, ਵਿਆਹ ਜਾਂ ਹੋਰ ਵੱਡੇ ਖਰਚੇ।",
+    "How much life insurance do you already have? (₹)":"ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਕਿੰਨਾ ਜੀਵਨ ਬੀਮਾ ਹੈ? (₹)",
+    "Show my estimate":"ਮੇਰਾ ਅੰਦਾਜ਼ਾ ਦਿਖਾਓ",
+    "Your estimate":"ਤੁਹਾਡਾ ਅੰਦਾਜ਼ਾ",
+    "Total life cover to aim for":"ਕੁੱਲ ਜੀਵਨ ਬੀਮੇ ਦਾ ਟੀਚਾ",
+    "Extra cover your family may need":"ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਹੋਰ ਕਿੰਨੇ ਕਵਰ ਦੀ ਲੋੜ ਹੈ",
+    "This is the amount left after subtracting the life insurance you already have.":"ਇਹ ਉਹ ਰਕਮ ਹੈ ਜੋ ਤੁਹਾਡਾ ਮੌਜੂਦਾ ਜੀਵਨ ਬੀਮਾ ਘਟਾਉਣ ਤੋਂ ਬਾਅਦ ਬਚਦੀ ਹੈ।",
+    "How we work it out: yearly income × number of years + loans + future expenses − life insurance you already have.":"ਹਿਸਾਬ: ਸਾਲਾਨਾ ਕਮਾਈ × ਸਾਲਾਂ ਦੀ ਗਿਣਤੀ + ਕਰਜ਼ੇ + ਭਵਿੱਖ ਦੇ ਖਰਚੇ − ਮੌਜੂਦਾ ਜੀਵਨ ਬੀਮਾ।",
+    "STEP 2 · CHECK THE LIC PREMIUM":"ਕਦਮ 2 · LIC ਦਾ ਪ੍ਰੀਮੀਅਮ ਵੇਖੋ",
+    "Want to know what an LIC policy may cost?":"ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ ਕਿ LIC ਪਾਲਿਸੀ ਦਾ ਪ੍ਰੀਮੀਅਮ ਕਿੰਨਾ ਹੋ ਸਕਦਾ ਹੈ?",
+    "The price depends on your age, the LIC plan you choose, how long the policy runs and how you pay. Check the estimate on LIC's official website.":"ਪ੍ਰੀਮੀਅਮ ਤੁਹਾਡੀ ਉਮਰ, ਚੁਣੀ LIC ਯੋਜਨਾ, ਪਾਲਿਸੀ ਦੀ ਮਿਆਦ ਅਤੇ ਭੁਗਤਾਨ ਦੇ ਤਰੀਕੇ ’ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ। ਇਸਦਾ ਅੰਦਾਜ਼ਾ LIC ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ’ਤੇ ਵੇਖੋ।",
+    "Check premium on LIC website":"LIC ਵੈੱਬਸਾਈਟ ’ਤੇ ਪ੍ਰੀਮੀਅਮ ਵੇਖੋ",
+    "Visit LIC website":"LIC ਦੀ ਵੈੱਬਸਾਈਟ ਵੇਖੋ",
+    "You will leave this website and open LIC's official website. Enter your details there, not here.":"ਤੁਸੀਂ ਇਹ ਵੈੱਬਸਾਈਟ ਛੱਡ ਕੇ LIC ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ’ਤੇ ਜਾਵੋਗੇ। ਆਪਣੀ ਜਾਣਕਾਰੀ ਉੱਥੇ ਭਰੋ।",
+    "This is only a rough guide to the life insurance your family may need. It does not calculate an LIC policy's price. For the actual premium, use LIC's official calculator or ask your LIC advisor.":"ਇਹ ਸਿਰਫ਼ ਇਸ ਗੱਲ ਦਾ ਮੁੱਢਲਾ ਅੰਦਾਜ਼ਾ ਹੈ ਕਿ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਕਿੰਨੇ ਜੀਵਨ ਬੀਮੇ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ। ਇਹ LIC ਪਾਲਿਸੀ ਦਾ ਪ੍ਰੀਮੀਅਮ ਨਹੀਂ ਕੱਢਦਾ। ਅਸਲ ਪ੍ਰੀਮੀਅਮ ਲਈ LIC ਦਾ ਅਧਿਕਾਰਤ ਕੈਲਕੁਲੇਟਰ ਵਰਤੋ ਜਾਂ ਆਪਣੇ LIC ਸਲਾਹਕਾਰ ਨੂੰ ਪੁੱਛੋ।",
+    "Please enter how much your family earns in one year.":"ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਪਰਿਵਾਰ ਦੀ ਇੱਕ ਸਾਲ ਦੀ ਕਮਾਈ ਦਰਜ ਕਰੋ।",
+    "Add what is left on your home, car or other loans. Leave blank if you have none.":"ਘਰ, ਕਾਰ ਜਾਂ ਹੋਰ ਕਰਜ਼ਿਆਂ ਦੀ ਬਾਕੀ ਰਕਮ ਜੋੜੋ। ਕਰਜ਼ਾ ਨਹੀਂ ਹੈ ਤਾਂ ਖਾਲੀ ਛੱਡੋ।",
+    "Add the life insurance amount from your current policies. Leave blank if you have none.":"ਆਪਣੀਆਂ ਮੌਜੂਦਾ ਪਾਲਿਸੀਆਂ ਦੀ ਜੀਵਨ ਬੀਮਾ ਰਕਮ ਜੋੜੋ। ਪਾਲਿਸੀ ਨਹੀਂ ਹੈ ਤਾਂ ਖਾਲੀ ਛੱਡੋ।"
+  });
   const languageButton = document.getElementById("lang");
   const supported = ["en","pa","hi"];
   function applyLanguage(language) {
