@@ -42,9 +42,9 @@ body > header .brand{
 .site-chrome-brand img,
 body > header .brand-logo{
   display:block;
-  width:46px;
-  height:46px;
-  flex:0 0 46px;
+  width:55px;
+  height:55px;
+  flex:0 0 55px;
   object-fit:cover;
   border-radius:10px;
 }
@@ -165,7 +165,7 @@ body > header .lang:hover{background:#f7f5f0;border-color:#d5c6a5}
   .site-chrome-brand,
   body > header .brand{gap:8px;font-size:1.08rem!important}
   .site-chrome-brand img,
-  body > header .brand-logo{width:40px;height:40px;flex-basis:40px}
+  body > header .brand-logo{width:48px;height:48px;flex-basis:48px}
   .site-chrome-brand b,
   body > header .brand-copy b{font-size:.92rem}
   .site-chrome-brand small,
