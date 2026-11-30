@@ -1,10 +1,37 @@
 /* Dhillon LIC Insurance — shared header for every page */
+.contact-pair{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
 .whatsapp-label{
   display:inline-flex;
   align-items:center;
   gap:6px;
   color:#168b45;
   font-weight:750;
+  text-decoration:none;
+}
+.contact-slash{
+  color:#8992a0;
+  font-weight:500;
+}
+.phone-label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#168b45;
+  font-weight:650;
+  text-decoration:none;
+}
+.phone-icon{
+  display:inline-block;
+  width:19px;
+  height:19px;
+  flex:0 0 19px;
+  object-fit:contain;
+  vertical-align:middle;
 }
 .whatsapp-icon{
   display:inline-block;
