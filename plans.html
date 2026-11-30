@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dhillon LIC">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/svg+xml" href="/assets/dhillon-lic-insurance.svg?v=3">
 <link rel="shortcut icon" type="image/svg+xml" href="/assets/dhillon-lic-insurance.svg?v=3">
-<link rel="apple-touch-icon" href="/assets/dhillon-lic-insurance.svg?v=3">
+<link rel="apple-touch-icon" href="/assets/dhillon-lic-insurance.png">
 <title>Explore LIC Plans | Dhillon LIC Insurance</title>
 <meta name="description" content="Explore LIC plans and read selected plan details from current official LIC brochures.">
 <link rel="canonical" href="https://1313advisor.vercel.app/plans.html">
@@ -37,6 +41,7 @@ footer{padding:24px 0;background:#101f34;color:#c2ccda;font-size:.77rem;line-hei
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   </style>
   <link rel="stylesheet" href="/assets/site-header.css">
+<script src="/assets/install-menu.js" defer></script>
 </head><body>
 <header class="site-chrome-header">
   <div class="site-chrome-inner">
@@ -48,6 +53,27 @@ footer{padding:24px 0;background:#101f34;color:#c2ccda;font-size:.77rem;line-hei
       <a class="nav-cta" href="/advisor.html">Contact Advisor / Agent</a>
       <a class="nav-compare" href="/compare.html">Compare Plans</a>
       <a class="nav-about" href="/about.html">About</a>
+      <div class="app-install-menu" data-app-install>
+        <button class="app-install-trigger" type="button" aria-label="Install app" aria-haspopup="true" aria-expanded="false" aria-controls="appInstallPanel" title="Install app">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="app-install-panel" id="appInstallPanel" hidden>
+          <p class="app-install-title" data-app-text="heading">Install Dhillon LIC Insurance</p>
+          <button class="app-install-option" type="button" data-install-action="browser">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8m-4-4v4m-2-10 2-2 2 2m-2-2v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong data-app-text="browser">Install browser app</strong><small data-app-text="browserHint">Add this website as an app</small></span>
+          </button>
+          <a class="app-install-option" data-install-action="apk" href="https://github.com/labscircle26-web/1313advisor/releases/download/android-latest/Dhillon-LIC-Insurance.apk" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.2 5.7 6m11.3 2.2L18.3 6M6 10h12v8.2c0 .9-.7 1.6-1.6 1.6H7.6c-.9 0-1.6-.7-1.6-1.6zM9 4.8l-.9-1.5m6.8 1.5.9-1.5M4 11v6m16-6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span><strong data-app-text="apk">Download Android APK</strong><small data-app-text="apkHint">Android phone · manual installation</small></span>
+          </a>
+          <button class="app-install-option" type="button" data-install-action="ios">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 12.8c0-2 1.6-2.9 1.7-3-1-1.4-2.5-1.6-3.1-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2-.8-2-3.6ZM14.4 6.8c.6-.8 1-1.9.9-2.9-1 .1-2.2.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1.1.1 2.2-.5 2.9-1.4Z" fill="currentColor"/></svg>
+            <span><strong data-app-text="ios">iPhone / iPad</strong><small data-app-text="iosHint">Add to Home Screen</small></span>
+          </button>
+          <p class="app-install-help" hidden aria-live="polite"></p>
+        </div>
+      </div>
       <div class="site-chrome-tools"><button class="site-chrome-lang" id="lang" type="button" data-language="en" aria-label="Language: English. Click to change language">English</button></div>
     </nav>
   </div>
