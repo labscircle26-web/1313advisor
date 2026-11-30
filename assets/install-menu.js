@@ -61,14 +61,36 @@
     if (text[key]) element.textContent = text[key];
   });
 
+  function positionPanel() {
+    if (panel.hidden || !window.matchMedia("(max-width: 760px)").matches) return;
+
+    panel.style.position = "fixed";
+    panel.style.left = "8px";
+    panel.style.right = "auto";
+    panel.style.width = "min(340px, calc(100vw - 16px))";
+    panel.style.maxHeight = "calc(100dvh - 16px)";
+    panel.style.overflowY = "auto";
+    panel.style.boxSizing = "border-box";
+
+    const triggerRect = trigger.getBoundingClientRect();
+    const panelHeight = panel.getBoundingClientRect().height;
+    const maxTop = Math.max(8, window.innerHeight - panelHeight - 8);
+    const top = Math.max(8, Math.min(triggerRect.bottom + 8, maxTop));
+    panel.style.top = top + "px";
+  }
+
   function openPanel() {
     panel.hidden = false;
     trigger.setAttribute("aria-expanded", "true");
+    positionPanel();
   }
 
   function closePanel() {
     panel.hidden = true;
     trigger.setAttribute("aria-expanded", "false");
+    ["position", "left", "right", "top", "width", "max-height", "overflow-y", "box-sizing"].forEach(property => {
+      panel.style.removeProperty(property);
+    });
   }
 
   function showHelp(message) {
@@ -120,6 +142,9 @@
       trigger.focus();
     }
   });
+
+  window.addEventListener("resize", positionPanel, { passive: true });
+  window.addEventListener("scroll", positionPanel, { passive: true, capture: true });
 
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
