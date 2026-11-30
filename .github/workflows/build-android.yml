@@ -57,6 +57,20 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Commit APK into website repository
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Dhillon-LIC.apk
+          if git diff --cached --quiet; then
+            echo "APK is already up to date"
+          else
+            git commit -m "Add Dhillon LIC APK for direct website download"
+            git push origin HEAD:main
+          fi
+
       - name: Remove previous APK asset names
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
