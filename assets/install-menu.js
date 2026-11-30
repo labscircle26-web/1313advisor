@@ -19,7 +19,7 @@
       browser: "Install browser app",
       browserHint: "Add this website as an app",
       apk: "Download Android APK",
-      apkHint: "Android phone · manual installation",
+      apkHint: "Tap to download · install on Android",
       ios: "iPhone / iPad",
       iosHint: "Add to Home Screen",
       already: "This app is already installed on this device.",
@@ -32,7 +32,7 @@
       browser: "ब्राउज़र ऐप इंस्टॉल करें",
       browserHint: "इस वेबसाइट को ऐप के रूप में जोड़ें",
       apk: "Android APK डाउनलोड करें",
-      apkHint: "Android फोन · मैन्युअल इंस्टॉलेशन",
+      apkHint: "डाउनलोड करने के लिए टैप करें · Android पर इंस्टॉल करें",
       ios: "iPhone / iPad",
       iosHint: "होम स्क्रीन पर जोड़ें",
       already: "यह ऐप इस डिवाइस पर पहले से इंस्टॉल है।",
@@ -45,7 +45,7 @@
       browser: "ਬ੍ਰਾਊਜ਼ਰ ਐਪ ਇੰਸਟਾਲ ਕਰੋ",
       browserHint: "ਇਸ ਵੈੱਬਸਾਈਟ ਨੂੰ ਐਪ ਵਜੋਂ ਜੋੜੋ",
       apk: "Android APK ਡਾਊਨਲੋਡ ਕਰੋ",
-      apkHint: "Android ਫੋਨ · ਮੈਨੂਅਲ ਇੰਸਟਾਲੇਸ਼ਨ",
+      apkHint: "ਡਾਊਨਲੋਡ ਲਈ ਟੈਪ ਕਰੋ · Android ’ਤੇ ਇੰਸਟਾਲ ਕਰੋ",
       ios: "iPhone / iPad",
       iosHint: "ਹੋਮ ਸਕ੍ਰੀਨ ’ਤੇ ਜੋੜੋ",
       already: "ਇਹ ਐਪ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਪਹਿਲਾਂ ਹੀ ਇੰਸਟਾਲ ਹੈ।",
@@ -129,7 +129,7 @@
   iosButton.addEventListener("click", () => showHelp(text.iosHelp));
 
   root.querySelector('[data-install-action="apk"]').addEventListener("click", () => {
-    showHelp(text.apkHelp);
+    closePanel();
   });
 
   document.addEventListener("click", event => {
