@@ -45,7 +45,8 @@ body > header .brand-logo{
   width:55px;
   height:55px;
   flex:0 0 55px;
-  object-fit:cover;
+  object-fit:contain;
+  background:#fffefa;
   border-radius:10px;
 }
 .site-chrome-brand span,
