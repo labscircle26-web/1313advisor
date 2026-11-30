@@ -17,6 +17,11 @@
   color:#8992a0;
   font-weight:500;
 }
+.phone-number{
+  color:#168b45;
+  font-weight:650;
+  text-decoration:none;
+}
 .phone-label{
   display:inline-flex;
   align-items:center;
