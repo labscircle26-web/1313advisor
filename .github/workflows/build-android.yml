@@ -68,6 +68,7 @@ jobs:
             echo "APK is already up to date"
           else
             git commit -m "Add Dhillon LIC APK for direct website download"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
 
