@@ -2,7 +2,7 @@ const crypto = require("crypto");
 const { ensureSchema } = require("../lib/reminders-db");
 
 const CONSENT_TEXT =
-  "I agree to receive one WhatsApp reminder before the LIC premium due date I entered from 1313 LIC Advisor. I can cancel this reminder using the cancellation link. I understand this is an independent agent website.";
+  "I agree to receive one WhatsApp reminder before the LIC premium due date I entered from Dhillon LIC Insurance. I can cancel this reminder using the cancellation link. I understand this is an independent agent website.";
 
 function indiaToday() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
