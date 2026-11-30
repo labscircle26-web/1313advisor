@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 36" role="img" aria-labelledby="t">
+<title id="t">Gmail</title>
+<path fill="#EA4335" d="M4 8.1 24 23.4 44 8.1V4.8c0-2.2-2.5-3.4-4.3-2L24 14.6 8.3 2.8C6.5 1.4 4 2.6 4 4.8z"/>
+<path fill="#4285F4" d="M4 8.1v23.1c0 1.8 1.2 3 3 3h4V13.2z"/>
+<path fill="#34A853" d="M11 13.2v21h26v-21L24 23.4z"/>
+<path fill="#FBBC04" d="M37 13.2v21h4c1.8 0 3-1.2 3-3V8.1z"/>
+<path fill="#C5221F" d="M4 8.1 8.3 2.8 24 14.6 39.7 2.8 44 8.1 24 23.4z"/>
+</svg>
