@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/1313-favicon.png">
-<link rel="shortcut icon" type="image/png" href="/assets/1313-favicon.png">
-<link rel="apple-touch-icon" href="/assets/1313-favicon.png">
-<title>Explore LIC Plans | 1313 LIC Advisor</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/dhillon-lic-insurance.svg">
+<link rel="shortcut icon" type="image/png" href="/assets/dhillon-lic-insurance.svg">
+<link rel="apple-touch-icon" href="/assets/dhillon-lic-insurance.svg">
+<title>Explore LIC Plans | Dhillon LIC Insurance</title>
 <meta name="description" content="Explore LIC plans and read selected plan details from current official LIC brochures.">
 <link rel="canonical" href="https://1313advisor.vercel.app/plans.html">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -40,9 +40,9 @@ footer{padding:24px 0;background:#101f34;color:#c2ccda;font-size:.77rem;line-hei
 </head><body>
 <header class="site-chrome-header">
   <div class="site-chrome-inner">
-    <a class="site-chrome-brand" href="/" aria-label="1313 LIC Advisor home">
-      <img src="/assets/1313-lic-advisor.webp" alt="1313 LIC Advisor logo" width="48" height="48">
-      <span><b>LIC Advisor</b><small>Personal insurance services</small></span>
+    <a class="site-chrome-brand" href="/" aria-label="Dhillon LIC Insurance home">
+      <img src="/assets/dhillon-lic-insurance.svg" alt="Dhillon LIC Insurance logo" width="48" height="48">
+      <span><b>Dhillon LIC Insurance</b><small>Personal insurance services</small></span>
     </a>
     <nav class="site-chrome-nav" aria-label="Main navigation">
       <a class="nav-cta" href="/advisor.html">Contact Advisor / Agent</a>
@@ -61,7 +61,7 @@ footer{padding:24px 0;background:#101f34;color:#c2ccda;font-size:.77rem;line-hei
 <div id="detail" class="detail-overlay" aria-hidden="true"><section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailName" aria-describedby="detailMeta" tabindex="-1"><div class="detail-head"><div><span class="tag" id="detailCategory"></span><h2 id="detailName"></h2><p class="detail-meta" id="detailMeta"></p></div><div class="detail-controls"><button class="quiet" id="backToList" type="button" data-i18n="backToPlans">← All plans</button><button class="quiet" id="shareDetailPdf" type="button" data-i18n="sharePdf">Share PDF</button><a class="primary" href="/#contact" data-i18n="askAdvisor">Ask the advisor / agent</a></div><button class="modal-close" id="closeDetail" type="button" aria-label="Close plan details" title="Close plan details" data-i18n-aria-label="closeDetails" data-i18n-title="closeDetails">×</button></div><div id="detailBody"><div class="state"><span class="spinner"></span><span data-i18n="fetchingPlan">Fetching the latest LIC brochure…</span></div></div></section></div>
 <div class="disclaimer" data-i18n="disclaimer">Independent agent information page. This is not the official LIC website. Plan details are fetched from LIC sources and are for general understanding only. Eligibility, premiums, exclusions, benefits and policy conditions are governed by the latest official brochure and policy document. This page is not a premium quotation or a personal recommendation.</div>
 </main>
-<footer><div class="wrap"><p><strong>1313 LIC Advisor</strong> · <span data-i18n="independent">Independent LIC agent website — not an official LIC website.</span></p><p><span data-i18n="sourceNote">Product names and plan information are sourced from LIC's official website. Always check the current documents before making a decision.</span> <a href="https://licindia.in/web/guest/products" target="_blank" rel="noopener" data-i18n="licSource">LIC India ↗</a></p></div></footer>
+<footer><div class="wrap"><p><strong>Dhillon LIC Insurance</strong> · <span data-i18n="independent">Independent LIC agent website — not an official LIC website.</span></p><p><span data-i18n="sourceNote">Product names and plan information are sourced from LIC's official website. Always check the current documents before making a decision.</span> <a href="https://licindia.in/web/guest/products" target="_blank" rel="noopener" data-i18n="licSource">LIC India ↗</a></p></div></footer>
 <script>
 const TXT={
 en:{backHome:"← Home",kicker:"OFFICIAL LIC PRODUCT LIST",title:"Explore LIC plans",subtitle:"Search across LIC plan categories. Open any plan to see its latest official brochure, eligibility, age limits, policy term and benefits in one place.",loadingCatalog:"Loading the current LIC product list…",officialCatalogue:"LIC official catalogue ↗",searchPlaceholder:"Search by plan name, plan number or UIN",refresh:"↻ Refresh latest list",loadingPlans:"Loading plans…",backToPlans:"← All plans",closeDetails:"Close plan details",askAdvisor:"Ask the advisor / agent",fetchingPlan:"Fetching the latest LIC brochure…",disclaimer:"Independent agent information page. This is not the official LIC website. Plan details are fetched from LIC sources and are for general understanding only. Eligibility, premiums, exclusions, benefits and policy conditions are governed by the latest official brochure and policy document. This page is not a premium quotation or a personal recommendation.",independent:"Independent LIC agent website — not an official LIC website.",sourceNote:"Product names and plan information are sourced from LIC's official website. Always check the current documents before making a decision.",licSource:"LIC India ↗",all:"All plans",health:"Health insurance",gift:"GIFT City",term:"Term assurance",endowment:"Savings / endowment",whole:"Whole life",moneyback:"Money back",pension:"Pension / annuity",unit:"Unit linked",micro:"Micro insurance",other:"Other plans",viewDetails:"View plan details",sharePdf:"Share PDF",sharingPdf:"Creating PDF…",shareFailed:"Could not create PDF. Please try again.",planNo:"Plan number",uin:"UIN",products:"plans",checkedAt:"Catalogue checked",catalogError:"LIC's live catalogue could not be reached. Please try again.",noResults:"No plans match this search.",noPlans:"No products were returned by LIC's catalogue.",tryAgain:"Try again",detailFailed:"We could not fetch the current details for this plan. The official LIC product page is available below.",latestInfo:"LATEST DETAILS FROM LIC",factsTitle:"At a glance",entryAge:"Entry age",maturityAge:"Maturity age",policyTerm:"Policy term",premiumTerm:"Premium-paying term",sumAssured:"Basic sum assured",notFound:"Nil",nil:"Nil",nilExplanation:"Nil means no single fixed value was found in the available official document. It may depend on the selected option or the individual proposal. Nil does not mean zero or no benefit.",documentUnreadable:"Could not verify from the document",simpleTitle:"In simple terms",simpleTerm:"This is a protection-focused plan. It is designed mainly to provide a life cover benefit during the selected policy term. Check the detailed benefit conditions below.",simpleSavings:"This is a savings-oriented life insurance plan. It combines life cover with benefits that depend on the selected policy and the terms in the brochure.",simpleMoney:"This plan category may provide scheduled survival payouts along with life cover. The exact payout dates and amounts depend on the individual plan.",simpleWhole:"This is a whole-life-oriented plan. The duration of cover and any income or additions depend on the exact product terms.",simplePension:"This is a retirement-income or annuity-related plan. Payment options and eligibility depend on the option selected.",simpleUnit:"This is a unit-linked plan. Fund performance and charges affect the final value. Read the official brochure carefully.",simpleMicro:"This is a micro-insurance plan designed for lower insurance needs. Exact limits and conditions depend on the product.",simpleHealth:"This is a health-insurance related plan. Covered conditions, waiting periods, exclusions and claim rules depend on the current official brochure.",simpleGift:"This is a GIFT City plan from LIC. Eligibility, currency, market and sale rules may differ from domestic plans. Check the official documents carefully.",keyFeatures:"Key features from the official brochure",benefitNotes:"Benefits as stated in the official brochure",deathBenefit:"Death benefit",maturityBenefit:"Maturity benefit",survivalBenefit:"Survival / income benefit",documents:"Official LIC documents",salesBrochure:"Latest sales brochure ↗",policyDoc:"Policy document ↗",cisDoc:"Customer information sheet ↗",officialPage:"Official LIC plan page ↗",sourceDate:"LIC page last updated",checkedNow:"Information fetched just now",brochureEnglish:"The summary above is prepared from information available in the current LIC document. See the original PDF for complete details and all policy conditions.",detailLoading:"Reading the current official LIC document…",catalogPartial:"Some LIC categories could not be loaded. Showing available results.",pdfReadFailed:"The latest brochure could not be read automatically. Open the official PDF below for full conditions.",planType:"Plan type",age:"years"},
@@ -159,7 +159,7 @@ async function loadPdfLogo(){
       }catch(error){resolve("");}
     };
     image.onerror=()=>resolve("");
-    image.src="/assets/1313-lic-advisor.webp";
+    image.src="/assets/dhillon-lic-insurance.svg";
   });
 }
 async function generateAndSharePdf(plan, data){
@@ -189,7 +189,7 @@ async function generateAndSharePdf(plan, data){
     doc.setTextColor(167,126,52);
     doc.setFont("helvetica","bold");
     doc.setFontSize(14);
-    doc.text("LIC Advisor",margin+21,12);
+    doc.text("Dhillon LIC Insurance",margin+21,12);
     doc.setTextColor(120,130,148);
     doc.setFont("helvetica","normal");
     doc.setFontSize(8);
@@ -287,7 +287,7 @@ async function generateAndSharePdf(plan, data){
   doc.line(margin,y,pageW-margin,y);
   y+=6;
   addText("Information based on official LIC documents. This is for general guidance only and is not a premium quotation or personal recommendation. Always verify with the latest official brochure and policy document.",8,"normal",[100,100,110],2);
-  addText("1313 LIC Advisor is an independent agent website and is not the official LIC website.",8,"normal",[120,120,130],2);
+  addText("Dhillon LIC Insurance is an independent agent website and is not the official LIC website.",8,"normal",[120,120,130],2);
 
   const totalPages=doc.getNumberOfPages();
   for(let page=1;page<=totalPages;page++){
@@ -298,7 +298,7 @@ async function generateAndSharePdf(plan, data){
     doc.setTextColor(105,116,135);
     doc.setFont("helvetica","normal");
     doc.setFontSize(7.5);
-    doc.text("1313 LIC Advisor  ·  Personal insurance services",margin,pageH-10);
+    doc.text("Dhillon LIC Insurance  ·  Personal insurance services",margin,pageH-10);
     doc.text("Page "+page+" of "+totalPages,pageW-margin,pageH-10,{align:"right"});
   }
 
@@ -308,7 +308,7 @@ async function generateAndSharePdf(plan, data){
     try{
       const file=new File([blob],fileName,{type:"application/pdf"});
       if(navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],title:plan.name,text:plan.name+" – LIC Plan summary from 1313 LIC Advisor"});
+        await navigator.share({files:[file],title:plan.name,text:plan.name+" – LIC Plan summary from Dhillon LIC Insurance"});
         return;
       }
     }catch(error){}
