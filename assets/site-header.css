@@ -22,6 +22,11 @@
   font-weight:650;
   text-decoration:none;
 }
+.phone-word{
+  color:#168b45;
+  font-size:.9em;
+  font-weight:700;
+}
 .phone-label{
   display:inline-flex;
   align-items:center;
