@@ -343,38 +343,43 @@ body > header .lang:hover{background:#f7f5f0;border-color:#d5c6a5}
   }
 }
 
-/* Keep the Android download row aligned with the browser and iOS rows in every header */
-.site-chrome-nav a.app-install-option,
-.site-nav a.app-install-option{
-  display:flex;
-  align-items:center;
-  justify-content:flex-start;
-  width:100%;
+/* Keep all installation rows on the same left edge, including the APK link. */
+.app-install-panel .app-install-option,
+.app-install-panel a.app-install-option,
+.app-install-panel a[href$=".apk"]{
+  box-sizing:border-box;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:11px!important;
+  width:100%!important;
   min-height:52px;
   margin:0!important;
-  padding:8px 9px;
-  text-align:left;
+  padding:8px 9px!important;
+  text-align:left!important;
+  text-indent:0!important;
 }
-.site-chrome-nav a.app-install-option>svg,
-.site-nav a.app-install-option>svg{
-  display:block;
-  width:22px;
-  height:22px;
-  margin:0;
-  flex:0 0 22px;
+.app-install-panel .app-install-option>svg,
+.app-install-panel a[href$=".apk"]>svg{
+  display:block!important;
+  width:22px!important;
+  height:22px!important;
+  margin:0!important;
+  flex:0 0 22px!important;
 }
-.site-chrome-nav a.app-install-option>span,
-.site-nav a.app-install-option>span{
-  display:flex;
+.app-install-panel .app-install-option>span,
+.app-install-panel a[href$=".apk"]>span{
+  display:flex!important;
   min-width:0;
-  flex-direction:column;
-  align-items:flex-start;
-  text-align:left;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  margin:0!important;
+  text-align:left!important;
 }
-.site-chrome-nav a.app-install-option:hover,
-.site-chrome-nav a.app-install-option:focus-visible,
-.site-nav a.app-install-option:hover,
-.site-nav a.app-install-option:focus-visible{
+.app-install-panel .app-install-option:hover,
+.app-install-panel .app-install-option:focus-visible,
+.app-install-panel a[href$=".apk"]:hover,
+.app-install-panel a[href$=".apk"]:focus-visible{
   background:#f3f0e8;
   color:#172338;
 }
