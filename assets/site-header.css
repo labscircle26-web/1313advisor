@@ -342,3 +342,21 @@ body > header .lang:hover{background:#f7f5f0;border-color:#d5c6a5}
     padding:12px;
   }
 }
+
+/* Keep the APK download row aligned with the install buttons inside the nav */
+.site-nav a.app-install-option{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:100%;
+  min-height:52px;
+  margin:0;
+  padding:8px 9px;
+  text-align:left;
+}
+.site-nav a.app-install-option>svg{margin:0;flex:0 0 22px}
+.site-nav a.app-install-option:hover,
+.site-nav a.app-install-option:focus-visible{
+  background:#f3f0e8;
+  color:#172338;
+}
