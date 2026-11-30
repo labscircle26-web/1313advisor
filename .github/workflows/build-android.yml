@@ -47,7 +47,15 @@ jobs:
         run: gradle -p android --no-daemon assembleDebug
 
       - name: Prepare APK release file
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk "Dhillon LIC.apk"
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Dhillon-LIC.apk
+
+      - name: Remove previous APK asset names
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete-asset android-latest Dhillon-LIC-Insurance.apk --yes || true
+          gh release delete-asset android-latest Dhillon.LIC.apk --yes || true
+          gh release delete-asset android-latest "Dhillon LIC.apk" --yes || true
 
       - name: Publish Android APK
         uses: softprops/action-gh-release@v2
@@ -59,7 +67,7 @@ jobs:
             Installable Android package for Dhillon LIC Insurance.
 
             This is a debug-key-signed APK for direct installation outside Google Play. Android may ask you to allow installation from your browser or file manager.
-          files: "Dhillon LIC.apk"
+          files: Dhillon-LIC.apk
           overwrite_files: true
           make_latest: true
         env:
