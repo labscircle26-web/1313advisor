@@ -1,4 +1,4 @@
-# 1313 Advisor
+# Dhillon LIC Insurance
 
 A lightweight, responsive website for an independent LIC insurance agent. Public pages use plain HTML, CSS and JavaScript; Vercel serverless functions fetch current LIC catalogue pages and selected plan brochures on demand.
 
