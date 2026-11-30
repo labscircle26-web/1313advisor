@@ -343,18 +343,36 @@ body > header .lang:hover{background:#f7f5f0;border-color:#d5c6a5}
   }
 }
 
-/* Keep the APK download row aligned with the install buttons inside the nav */
+/* Keep the Android download row aligned with the browser and iOS rows in every header */
+.site-chrome-nav a.app-install-option,
 .site-nav a.app-install-option{
   display:flex;
   align-items:center;
   justify-content:flex-start;
   width:100%;
   min-height:52px;
-  margin:0;
+  margin:0!important;
   padding:8px 9px;
   text-align:left;
 }
-.site-nav a.app-install-option>svg{margin:0;flex:0 0 22px}
+.site-chrome-nav a.app-install-option>svg,
+.site-nav a.app-install-option>svg{
+  display:block;
+  width:22px;
+  height:22px;
+  margin:0;
+  flex:0 0 22px;
+}
+.site-chrome-nav a.app-install-option>span,
+.site-nav a.app-install-option>span{
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+}
+.site-chrome-nav a.app-install-option:hover,
+.site-chrome-nav a.app-install-option:focus-visible,
 .site-nav a.app-install-option:hover,
 .site-nav a.app-install-option:focus-visible{
   background:#f3f0e8;
