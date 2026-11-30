@@ -360,6 +360,40 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
 
 </style>
   <link rel="stylesheet" href="/assets/site-header.css">
+<style>
+/* Keep Insurance Calculator directly below Explore LIC Plans. */
+.hero .cta-row{align-items:flex-start}
+.hero .cta-primary-stack{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  flex:0 1 230px;
+  width:230px;
+  max-width:230px;
+}
+.hero .cta-primary-stack .btn{width:100%}
+@media(max-width:760px){
+  .hero .cta-row{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    align-items:start;
+  }
+  .hero .cta-primary-stack{
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:100%;
+    max-width:none;
+    min-width:0;
+  }
+  .hero .cta-row>a.btn{
+    grid-column:2;
+    grid-row:1;
+    width:100%;
+    min-width:0;
+  }
+}
+</style>
+
 <script src="/assets/install-menu.js" defer></script>
 </head>
 <body>
@@ -414,7 +448,10 @@ footer p:first-child{color:#fff;font-size:.88rem;font-weight:600}
       <h1>Your LIC advisor / agent. Here to help.</h1>
       <p class="lead" id="lead">Explore LIC plans, understand your options and find guidance for your family’s insurance needs.</p>
       <div class="cta-row">
-        <a class="btn btn-line" href="/plans.html">Explore LIC Plans</a>
+        <div class="cta-primary-stack">
+          <a class="btn btn-line" href="/plans.html">Explore LIC Plans</a>
+          <a class="btn btn-line" href="/calculator.html">Insurance Calculator</a>
+        </div>
         <a class="btn btn-line" href="/reminders.html">Premium Reminder</a>
       </div>
     </div>
@@ -619,6 +656,8 @@ Object.assign(DICT.hi, {"The advisor / agent’s phone and WhatsApp details have
 Object.assign(DICT.pa, {"The advisor / agent’s phone and WhatsApp details have not been added yet. Please check back after the contact profile is completed.":"ਸਲਾਹਕਾਰ / ਏਜੰਟ ਦਾ ਫ਼ੋਨ ਅਤੇ WhatsApp ਨੰਬਰ ਹਾਲੇ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ। ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਪੂਰੀ ਹੋਣ ਤੋਂ ਬਾਅਦ ਦੁਬਾਰਾ ਵੇਖੋ।","Advisor / Agent portrait":"ਸਲਾਹਕਾਰ / ਏਜੰਟ ਦੀ ਤਸਵੀਰ","Photo of":"ਦੀ ਤਸਵੀਰ"});
 Object.assign(DICT.hi, {"Premium Reminder":"प्रीमियम रिमाइंडर"});
 Object.assign(DICT.pa, {"Premium Reminder":"ਪ੍ਰੀਮੀਅਮ ਰਿਮਾਈਂਡਰ"});
+Object.assign(DICT.hi, {"Insurance Calculator":"बीमा कैलकुलेटर"});
+Object.assign(DICT.pa, {"Insurance Calculator":"ਬੀਮਾ ਕੈਲਕੁਲੇਟਰ"});
 function tr(key) {
   return currentLang !== "en" && DICT[currentLang] && DICT[currentLang][key] ? DICT[currentLang][key] : key;
 }
