@@ -15,9 +15,7 @@ const FALLBACK_CATEGORIES = [
   { key: "health", name: "Health Insurance Plans", path: "/health-insurance-plans" },
   { key: "micro", name: "Micro Insurance Plans", path: "/web/guest/micro-insurance-plans" },
   { key: "gift", name: "GIFT City Plans", path: "/web/guest/gift-city-plans" },
-  { key: "withdrawn", name: "Withdrawn Individual Plans", path: "/web/guest/withdrawn-plans", status: "withdrawn" },
   { key: "group", name: "Pension & Group Schemes New Products", path: "/pension-group-schemes-new-product", scope: "group" },
-  { key: "group-withdrawn", name: "Pension & Group Schemes Withdrawn Products", path: "/pension-group-schemes-withdrawn-products", scope: "group", status: "withdrawn" }
 ];
 
 function decode(value) {
@@ -274,7 +272,7 @@ module.exports = async function handler(req, res) {
       }
     });
 
-    const products = mergeProducts(pages);
+    const products = mergeProducts(pages).filter(product => product.status === "active");
     if (!products.length) throw new Error(warnings.join("; ") || "No LIC products could be extracted.");
     const activeCount = products.filter(product => product.status !== "withdrawn").length;
     const withdrawnCount = products.filter(product => product.status === "withdrawn").length;
@@ -282,7 +280,7 @@ module.exports = async function handler(req, res) {
     const groupCount = products.filter(product => product.scopes.includes("group")).length;
 
     return res.status(200).json({
-      catalogVersion: "2.0",
+      catalogVersion: "3.0",
       fetchedAt: new Date().toISOString(),
       sourceUrl: LIC + "/sitemap",
       partial: warnings.length > 0 || pages.some(page => page.failed),
