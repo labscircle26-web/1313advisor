@@ -66,16 +66,14 @@ function categoryFromPath(value, label = "") {
   else if (/health-insurance-plans/.test(path)) known = { key: "health", name: "Health Insurance Plans" };
   else if (/micro-insurance-plans/.test(path)) known = { key: "micro", name: "Micro Insurance Plans" };
   else if (/gift-city-plans/.test(path)) known = { key: "gift", name: "GIFT City Plans" };
-  else if (/(plans?|riders?|products?|schemes?)/i.test(label) && /\/(?:web\/guest\/)?[^/]*(?:plan|rider|product|scheme)/i.test(path)) {
-    known = { key: slug(label) || slug(path.split("/").pop()), name: textOf(label) || "Other LIC Products" };
-  }
+
   if (!known) return null;
   return { ...known, url: url.href, sourceUrl: url.href, scope: known.scope || "individual", status: known.status || "active" };
 }
 async function fetchText(url) {
   const response = await fetch(url, {
     headers: { "User-Agent": UA, "Accept": "text/html,application/xhtml+xml" },
-    signal: AbortSignal.timeout(12000)
+    signal: AbortSignal.timeout(7500)
   });
   if (!response.ok) throw new Error("HTTP " + response.status + " from " + url);
   return response.text();
