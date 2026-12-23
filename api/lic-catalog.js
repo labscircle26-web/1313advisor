@@ -104,14 +104,14 @@ function inferProductCategory(name, uin, fallback) {
   if (fallback && fallback !== "withdrawn" && fallback !== "group-withdrawn") return fallback;
   const n = String(name || "").toLowerCase();
   const code = String(uin || "").toUpperCase();
-  if (code.startsWith("512B") || /\brider\b/.test(n)) return "rider";
+  if (code.startsWith("512B") || /\\brider\\b/.test(n)) return "rider";
   if (code.startsWith("IIOLIC")) return "gift";
   if (code.startsWith("512L")) return "unit";
   if (/health|cancer cover|medical/.test(n)) return "health";
   if (/pension|annuity|akshay|shanti|dhara/.test(n)) return "pension";
   if (/micro|jan suraksha|bhagya lakshmi|jeevan mangal/.test(n)) return "micro";
-  if (/term|credit life|saral jeevan bima|bima kavach/.test(n)) return "term";
-  if (/money back|children.?s money back|jeevan tarun/.test(n)) return "moneyback";
+  if (/term|credit life|saral jeevan bima|bima kavach|jeevan amar|jeevan kiran|jeevan raksha/.test(n)) return "term";
+  if (/money back|children.?s money back|jeevan tarun|bima shree/.test(n)) return "moneyback";
   if (/whole life|jeevan umang|jeevan utsav/.test(n)) return "whole";
   return "endowment";
 }
