@@ -103,7 +103,14 @@ function localizeFact(v){
  if(lang==="pa")return t.replace(/\bMinimum\b|\bMin\b/g,"ਘੱਟੋ-ਘੱਟ").replace(/\bMaximum\b|\bMax\b/g,"ਵੱਧ ਤੋਂ ਵੱਧ").replace(/\byears?\b/gi,"ਸਾਲ").replace(/\bRegular\b/g,"ਨਿਯਮਤ").replace(/\bLimited Premium\b/g,"ਸੀਮਿਤ ਪ੍ਰੀਮੀਅਮ").replace(/\bSingle Premium\b/g,"ਇੱਕ-ਵਾਰੀ ਪ੍ਰੀਮੀਅਮ");
  return t;
 }
-function categoryKey(p){const c=(p.categories||[p.category||""]).join(" ").toLowerCase();if(c.includes("health"))return "health";if(c.includes("gift"))return "gift";if(c.includes("term"))return "term";if(c.includes("whole"))return "whole";if(c.includes("money"))return "moneyback";if(c.includes("pension"))return "pension";if(c.includes("unit"))return "unit";if(c.includes("micro"))return "micro";return "other";}
+function categoryKey(p){
+ const scopes=p.scopes||[p.scope||"individual"];
+ const keys=p.categoryKeys||[];
+ if(scopes.includes("group")&&!scopes.includes("individual"))return "group";
+ for(const key of ["rider","health","gift","term","moneyback","pension","unit","micro","whole","endowment"]){if(keys.includes(key))return key;}
+ const c=(p.categories||[p.category||""]).join(" ").toLowerCase();
+ if(c.includes("rider"))return "rider";if(c.includes("health"))return "health";if(c.includes("gift"))return "gift";if(c.includes("term"))return "term";if(c.includes("whole"))return "whole";if(c.includes("money"))return "moneyback";if(c.includes("pension"))return "pension";if(c.includes("unit"))return "unit";if(c.includes("micro"))return "micro";if(c.includes("group"))return "group";return "endowment";
+}
 function categoryLabel(key){return tr(key);}
 function renderFilters(){
  const list=["all","term","endowment","whole","moneyback","pension","unit","micro","health","gift"];
