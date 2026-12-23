@@ -124,6 +124,8 @@ function parseTable(tableHtml, category, pageHtml, tableOffset) {
   const nameIndex = headers.findIndex(value => /product\s*name/i.test(value));
   const planIndex = headers.findIndex(value => /plan\s*no/i.test(value));
   const uinIndex = headers.findIndex(value => /uin/i.test(value));
+  const brochureIndex = headers.findIndex(value => /sales\\s+brochure|brochure/i.test(value));
+  const policyIndex = headers.findIndex(value => /policy\\s+document/i.test(value));
   const before = pageHtml.slice(Math.max(0, tableOffset - 2500), tableOffset);
   const periodMatch = before.match(/plans?\s+withdrawn\s+during\s+the\s+financial\s+year\s*([0-9]{4}\s*[-–]\s*[0-9]{2,4})/i)
     || before.match(/withdrawn\s*\(?\s*([0-9]{4})\s*\)?/i);
@@ -158,7 +160,19 @@ function parseTable(tableHtml, category, pageHtml, tableOffset) {
     const linkUrl = nameLink ? trustedUrl(decode(nameLink[1]), category.url) : null;
     const productUrl = linkUrl && !/\.pdf(?:$|\?)/i.test(linkUrl.href) && !/\/documents\//i.test(linkUrl.pathname)
       ? linkUrl.href : category.url;
-    if (!uin && planNo === "—" && !nameLink) continue;
+    const cellDocument = index => {
+      if (index < 0 || !cellsHtml[index]) return "";
+      const match = cellsHtml[index].match(/<a\b[^>]*href\s*=\s*["']([^"']+)["']/i);
+      const url = match ? trustedUrl(decode(match[1]), category.url) : null;
+      return url ? url.href : "";
+    };
+    const documents = {
+      brochure: cellDocument(brochureIndex),
+      policy: cellDocument(policyIndex)
+    };
+    if (!documents.brochure) delete documents.brochure;
+    if (!documents.policy) delete documents.policy;
+    if (!uin && planNo === "—" && !nameLink && !Object.keys(documents).length) continue;
 
     const isWithdrawn = category.status === "withdrawn";
     const categoryKey = category.key === "withdrawn" || category.key === "group-withdrawn"
@@ -173,7 +187,7 @@ function parseTable(tableHtml, category, pageHtml, tableOffset) {
       scopes: [scope], scope,
       status: isWithdrawn ? "withdrawn" : "active",
       withdrawnPeriod: isWithdrawn ? withdrawnPeriod : "",
-      productUrl, productPath: productUrl,
+      productUrl, productPath: productUrl, documents,
       sourceUrl: category.url, lastUpdated: ""
     });
   }
@@ -211,6 +225,10 @@ function mergeProducts(pages) {
         old.withdrawnPeriod = "";
       } else if (old.status !== "active" && product.withdrawnPeriod) {
         old.withdrawnPeriod = product.withdrawnPeriod;
+      }
+      old.documents = old.documents || {};
+      for (const [documentType, documentUrl] of Object.entries(product.documents || {})) {
+        if (!old.documents[documentType] && documentUrl) old.documents[documentType] = documentUrl;
       }
       if (product.lastUpdated) old.lastUpdated = product.lastUpdated;
     }
