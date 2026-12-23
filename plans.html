@@ -401,7 +401,7 @@ function applyLanguage(next){
  if(selectedDetails)renderDetails(selectedDetails);
 }
 async function loadCatalog(refresh){
- const cacheKey="lic-catalog-v2";
+ const cacheKey="lic-catalog-v3";
  if(!refresh&&!products.length){
   try{
    const saved=JSON.parse(localStorage.getItem(cacheKey)||"null");
