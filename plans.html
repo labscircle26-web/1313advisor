@@ -121,6 +121,19 @@ function categoryArt(key){
  const icons={term:"🛡️",whole:"🌳",moneyback:"🪙",pension:"🌅",unit:"📈",health:"❤️",gift:"🏙️",micro:"🌱",endowment:"🏡",rider:"➕",group:"🏢",other:"🛡️"};
  return '<span class="plan-icon" aria-hidden="true">'+(icons[key]||icons.other)+'</span>';
 }
+function hasPlanDetail(p){
+ return /\/(?:en\/)?web\/guest\/lic-[^/?#]+/i.test(p.productUrl||"");
+}
+function planActions(p){
+ if(hasPlanDetail(p)){
+  return '<button class="primary" type="button" data-open="'+safe(p.id)+'">'+tr("viewDetails")+'</button><button class="quiet share-pdf-btn" type="button" data-share="'+safe(p.id)+'">'+tr("sharePdf")+'</button>';
+ }
+ const docs=p.documents||{},actions=[];
+ if(docs.brochure)actions.push('<a class="primary" href="'+safe(docs.brochure)+'" target="_blank" rel="noopener">'+tr("salesBrochure")+'</a>');
+ if(docs.policy)actions.push('<a class="quiet" href="'+safe(docs.policy)+'" target="_blank" rel="noopener">'+tr("policyDoc")+'</a>');
+ if(!actions.length)actions.push('<a class="primary" href="'+safe(p.sourceUrl||p.productUrl)+'" target="_blank" rel="noopener">'+tr("officialPage")+'</a>');
+ return actions.join("");
+}
 function renderPlans(){
  const q=$("search").value.trim().toLowerCase();
  const list=products.filter(p=>{
@@ -135,7 +148,7 @@ function renderPlans(){
  $("planGrid").innerHTML=list.length?list.map(p=>{
   const key=categoryKey(p);
   const status=p.status==="withdrawn"?'<span class="tag status-withdrawn">'+tr("withdrawn")+(p.withdrawnPeriod?" · "+safe(p.withdrawnPeriod):"")+'</span>':"";
-  return '<article class="plan-card"><span class="tag">'+safe(categoryLabel(key))+'</span> '+status+'<h3>'+categoryArt(key)+safe(p.name)+'</h3><p class="plan-ref"><b>'+tr("planNo")+':</b> '+safe(p.planNo)+'<br><b>UIN:</b> '+safe(p.uin||"—")+'</p><div class="card-actions"><button class="primary" type="button" data-open="'+safe(p.id)+'">'+tr("viewDetails")+'</button><button class="quiet share-pdf-btn" type="button" data-share="'+safe(p.id)+'">'+tr("sharePdf")+'</button></div></article>';
+  return '<article class="plan-card"><span class="tag">'+safe(categoryLabel(key))+'</span> '+status+'<h3>'+categoryArt(key)+safe(p.name)+'</h3><p class="plan-ref"><b>'+tr("planNo")+':</b> '+safe(p.planNo)+'<br><b>UIN:</b> '+safe(p.uin||"—")+'</p><div class="card-actions">'+planActions(p)+'</div></article>';
  }).join(""):'<div class="state" style="grid-column:1/-1"><strong>'+tr(products.length?"noResults":"noPlans")+'</strong></div>';
  $("planGrid").querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openPlan(b.dataset.open)));
  $("planGrid").querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>sharePlanPdf(b.dataset.share)));
