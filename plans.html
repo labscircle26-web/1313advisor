@@ -410,7 +410,7 @@ async function loadCatalog(refresh){
  }
  $("catalogStatus").textContent=tr("loadingCatalog");catalogError=false;
  try{
-  const r=await fetch("/api/lic-catalog"+(refresh?"?refresh=1":""),{cache:"no-store"});
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);\n  let r;try{r=await fetch("/api/lic-catalog"+(refresh?"?refresh=1":""),{cache:"no-store",signal:controller.signal});}finally{clearTimeout(timeout);}
   if(!r.ok)throw new Error("catalog");
   const data=await r.json();
   products=data.products||[];catalogData=data;
