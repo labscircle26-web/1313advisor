@@ -363,6 +363,17 @@ async function generateAndSharePdf(plan, data){
   }
   doc.save(fileName);
 }
+function catalogStatusText(data){
+ const totals=data.totals||{};
+ const pages=data.sourcePages||[];
+ const successful=pages.filter(page=>!page.failed).length;
+ const all=totals.all??products.length;
+ const active=totals.active??products.filter(p=>p.status!=="withdrawn").length;
+ const withdrawn=totals.withdrawn??products.filter(p=>p.status==="withdrawn").length;
+ const riders=totals.riders??products.filter(p=>(p.categoryKeys||[]).includes("rider")).length;
+ const group=totals.group??products.filter(p=>(p.scopes||[]).includes("group")).length;
+ return (data.partial?tr("catalogPartial")+" · ":"")+all+" products found · "+active+" active · "+withdrawn+" withdrawn · "+riders+" riders · "+group+" group products · "+successful+"/"+pages.length+" LIC sections loaded";
+}
 function applyLanguage(next){
  lang=TXT[next]?next:"en";document.documentElement.lang=lang;
  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=tr(el.dataset.i18n));
@@ -371,16 +382,16 @@ function applyLanguage(next){
  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.setAttribute("title",tr(el.dataset.i18nTitle)));
  const names={en:"English",hi:"हिन्दी",pa:"ਪੰਜਾਬੀ"};$("lang").textContent=names[lang];$("lang").dataset.language=lang;$("lang").setAttribute("aria-label","Language: "+names[lang]+". Click to change language");try{localStorage.setItem("lang",lang);}catch(e){}
  renderFilters();renderPlans();
- if(catalogData){const checked=new Date(catalogData.fetchedAt).toLocaleString(lang==="en"?"en-IN":lang==="hi"?"hi-IN":"pa-IN");$("catalogStatus").textContent=(catalogData.partial?tr("catalogPartial")+" · ":"")+tr("checkedAt")+": "+checked;}else if(catalogError){$("catalogStatus").textContent=tr("catalogError");}
+ if(catalogData){$("catalogStatus").textContent=catalogStatusText(catalogData);}else if(catalogError){$("catalogStatus").textContent=tr("catalogError");}
  if(selectedProduct){$("detailCategory").textContent=categoryLabel(categoryKey(selectedProduct));$("detailMeta").textContent=tr("planNo")+": "+selectedProduct.planNo+" · UIN: "+selectedProduct.uin+(selectedDetails&&selectedDetails.product&&selectedDetails.product.planType?" · "+tr("planType")+": "+selectedDetails.product.planType:"");}
  if(selectedDetails)renderDetails(selectedDetails);
 }
 async function loadCatalog(refresh){
- const cacheKey="lic-catalog-v1";
+ const cacheKey="lic-catalog-v2";
  if(!refresh&&!products.length){
   try{
    const saved=JSON.parse(localStorage.getItem(cacheKey)||"null");
-   if(saved&&saved.products&&saved.products.length&&Date.now()-new Date(saved.fetchedAt).getTime()<6*60*60*1000){products=saved.products;catalogData=saved;renderFilters();renderPlans();const checked=new Date(saved.fetchedAt).toLocaleString();$("catalogStatus").textContent=tr("checkedAt")+": "+checked;return;}
+   if(saved&&saved.products&&saved.products.length&&Date.now()-new Date(saved.fetchedAt).getTime()<6*60*60*1000){products=saved.products;catalogData=saved;renderFilters();renderPlans();$("catalogStatus").textContent=catalogStatusText(saved);return;}
   }catch(e){}
  }
  $("catalogStatus").textContent=tr("loadingCatalog");catalogError=false;
@@ -391,7 +402,7 @@ async function loadCatalog(refresh){
   products=data.products||[];catalogData=data;
   try{localStorage.setItem(cacheKey,JSON.stringify(data));}catch(e){}
   renderFilters();renderPlans();
-  const checked=new Date(data.fetchedAt).toLocaleString();$("catalogStatus").textContent=(data.partial?tr("catalogPartial")+" · ":"")+tr("checkedAt")+": "+checked;
+  $("catalogStatus").textContent=catalogStatusText(data);
  }catch(e){catalogError=true;$("catalogStatus").textContent=tr("catalogError");if(!products.length)$("planGrid").innerHTML='<div class="state error" style="grid-column:1/-1"><strong>'+tr("catalogError")+'</strong><button class="quiet" id="retryCatalog" type="button">'+tr("tryAgain")+'</button></div>';$("retryCatalog")&&($("retryCatalog").onclick=()=>loadCatalog(true));}
 }
 function openModal(){$("detail").classList.add("show");$("detail").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$("closeDetail").focus();}
