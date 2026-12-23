@@ -141,7 +141,11 @@ function renderPlans(){
  const q=$("search").value.trim().toLowerCase();
  const list=products.filter(p=>{
   if(p.status!=="active")return false;
-  if(!p.planNo||String(p.planNo).trim()===""||String(p.planNo).trim()==="—"||String(p.planNo).trim()==="-")return false;
+  // LIC marks active riders, GIFT City and group schemes with no Plan No.
+  // Keep those products when LIC provides a UIN.
+  const hasPlanNumber=!!p.planNo&&!["","—","-"].includes(String(p.planNo).trim());
+  const hasUin=!!String(p.uin||"").trim();
+  if(!hasPlanNumber&&!hasUin)return false;
   const scopes=p.scopes||[p.scope||"individual"];
   let categoryMatch=true;
   if(activeFilter==="group")categoryMatch=scopes.includes("group");
@@ -151,7 +155,7 @@ function renderPlans(){
  $("resultCount").textContent=list.length+" "+tr("products");
  $("planGrid").innerHTML=list.length?list.map(p=>{
   const key=categoryKey(p);
-  return '<article class="plan-card"><span class="tag">'+safe(categoryLabel(key))+'</span><h3>'+categoryArt(key)+safe(p.name)+'</h3><p class="plan-ref"><b>'+tr("planNo")+':</b> '+safe(p.planNo)+'<br><b>UIN:</b> '+safe(p.uin||"—")+'</p><div class="card-actions">'+planActions(p)+'</div></article>';
+  return '<article class="plan-card"><span class="tag">'+safe(categoryLabel(key))+'</span><h3>'+categoryArt(key)+safe(p.name)+'</h3><p class="plan-ref"><b>'+tr("planNo")+':</b> '+safe(p.planNo&&String(p.planNo).trim()!=="—"&&String(p.planNo).trim()!=="-"?p.planNo:"Not assigned")+'<br><b>UIN:</b> '+safe(p.uin||"—")+'</p><div class="card-actions">'+planActions(p)+'</div></article>';
  }).join(""):'<div class="state" style="grid-column:1/-1"><strong>'+tr(products.length?"noResults":"noPlans")+'</strong></div>';
  $("planGrid").querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openPlan(b.dataset.open)));
  $("planGrid").querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>sharePlanPdf(b.dataset.share)));
@@ -418,7 +422,7 @@ function applyLanguage(next){
  if(selectedDetails)renderDetails(selectedDetails);
 }
 async function loadCatalog(refresh){
- const cacheKey="lic-catalog-v5";
+ const cacheKey="lic-catalog-v6";
  if(!refresh&&!products.length){
   try{
    const saved=JSON.parse(localStorage.getItem(cacheKey)||"null");
