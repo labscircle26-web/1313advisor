@@ -113,11 +113,14 @@ function categoryKey(p){
 }
 function categoryLabel(key){return tr(key);}
 function renderFilters(){
- const list=["all","term","endowment","whole","moneyback","pension","unit","micro","health","gift"];
+ const list=["all","term","endowment","whole","moneyback","pension","unit","micro","health","gift","rider","group","withdrawn"];
  $("filters").innerHTML=list.map(k=>'<button class="filter '+(activeFilter===k?"active":"")+'" type="button" data-filter="'+k+'">'+tr(k)+'</button>').join("");
  $("filters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;renderFilters();renderPlans();}));
 }
-function categoryArt(key){const icons={term:"🛡️",whole:"🌳",moneyback:"🪙",pension:"🌅",unit:"📈",health:"❤️",gift:"🏙️",micro:"🌱",endowment:"🏡",other:"🛡️"};return '<span class="plan-icon" aria-hidden="true">'+(icons[key]||icons.other)+'</span>';}
+function categoryArt(key){
+ const icons={term:"🛡️",whole:"🌳",moneyback:"🪙",pension:"🌅",unit:"📈",health:"❤️",gift:"🏙️",micro:"🌱",endowment:"🏡",rider:"➕",group:"🏢",other:"🛡️"};
+ return '<span class="plan-icon" aria-hidden="true">'+(icons[key]||icons.other)+'</span>';
+}
 function renderPlans(){
  const q=$("search").value.trim().toLowerCase(),list=products.filter(p=>(activeFilter==="all"||p.categoryKeys.includes(activeFilter))&&[p.name,p.planNo,p.uin,(p.categories||[]).join(" ")].join(" ").toLowerCase().includes(q));
  $("resultCount").textContent=list.length+" "+tr("products");
