@@ -137,7 +137,8 @@ function planActions(p){
 }
 function renderPlans(){
  const q=$("search").value.trim().toLowerCase();
- const list=products.filter(p=>{\n  if(!p.planNo||String(p.planNo).trim()===""||String(p.planNo).trim()==="—"||String(p.planNo).trim()==="-")return false;
+ const list=products.filter(p=>{
+  if(!p.planNo||String(p.planNo).trim()===""||String(p.planNo).trim()==="—"||String(p.planNo).trim()==="-")return false;
   const scopes=p.scopes||[p.scope||"individual"];
   let categoryMatch=true;
   if(activeFilter==="withdrawn")categoryMatch=p.status==="withdrawn";
