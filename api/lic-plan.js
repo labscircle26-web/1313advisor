@@ -48,6 +48,29 @@ module.exports=async function handler(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"Method not allowed"});}
  res.setHeader("Cache-Control","public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
  try{
+  const rawDocument=String((req.query&&req.query.document)||"");
+  if(rawDocument){
+   let documentUrl;
+   try{documentUrl=new URL(rawDocument);}catch{return res.status(400).json({error:"A valid LIC document URL is required."});}
+   if(!ALLOWED.has(documentUrl.hostname)||!(/\.pdf$/i.test(documentUrl.pathname)||/\/documents\//i.test(documentUrl.pathname))){
+    return res.status(400).json({error:"Only official LIC PDF documents can be read."});
+   }
+   const pdf=await parsePdf(documentUrl.href);
+   const t=pdf.text||"";
+   const benefits={
+    deathBenefit:section(t,"Death\\s+Benefit\\s*:",[/Maturity\s+Benefit\s*:/i,/Survival\s+Benefit\s*:/i,/Options\s+Available/i,/Payment\s+of\s+Premiums/i]),
+    maturityBenefit:section(t,"Maturity\\s+Benefit\\s*:",[/Survival\s+Benefit\s*:/i,/Options\s+Available/i,/Payment\s+of\s+Premiums/i,/Grace\s+Period/i]),
+    survivalBenefit:section(t,"Survival\\s+Benefit\\s*:",[/Options\s+Available/i,/Payment\s+of\s+Premiums/i,/Grace\s+Period/i])
+   };
+   const name=String((req.query&&req.query.name)||"LIC plan").slice(0,180);
+   const planType=(t.match(/\((A\s+(?:Non[- ]Par|Par|Linked|Non-Linked)[^)]+Plan)\)/i)||[])[1]||"";
+   return res.status(200).json({
+    product:{name,planType},productUrl:"",pageUpdated:"",fetchedAt:new Date().toISOString(),
+    facts:factsFrom(t),features:featuresFrom(t),benefits,
+    documents:{brochure:documentUrl.href},
+    pdf:{read:!!t,pages:pdf.pages,error:pdf.error||"",source:"sales brochure"}
+   });
+  }
   const raw=String((req.query&&req.query.path)||"");
   let url;try{url=new URL(raw,"https://licindia.in");}catch{return res.status(400).json({error:"A valid LIC product path is required."});}
   if(!ALLOWED.has(url.hostname)||!/^\/(?:en\/)?web\/guest\/lic-/i.test(url.pathname))return res.status(400).json({error:"Invalid official LIC product path."});
