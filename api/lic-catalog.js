@@ -124,8 +124,8 @@ function parseTable(tableHtml, category, pageHtml, tableOffset) {
   const nameIndex = headers.findIndex(value => /product\s*name/i.test(value));
   const planIndex = headers.findIndex(value => /plan\s*no/i.test(value));
   const uinIndex = headers.findIndex(value => /uin/i.test(value));
-  const brochureIndex = headers.findIndex(value => /sales\\s+brochure|brochure/i.test(value));
-  const policyIndex = headers.findIndex(value => /policy\\s+document/i.test(value));
+  const brochureIndex = headers.findIndex(value => /sales\s+brochure|brochure/i.test(value));
+  const policyIndex = headers.findIndex(value => /policy\s+document/i.test(value));
   const before = pageHtml.slice(Math.max(0, tableOffset - 2500), tableOffset);
   const periodMatch = before.match(/plans?\s+withdrawn\s+during\s+the\s+financial\s+year\s*([0-9]{4}\s*[-–]\s*[0-9]{2,4})/i)
     || before.match(/withdrawn\s*\(?\s*([0-9]{4})\s*\)?/i);
