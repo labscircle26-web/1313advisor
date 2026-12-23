@@ -73,7 +73,7 @@ function categoryFromPath(value, label = "") {
 async function fetchText(url) {
   const response = await fetch(url, {
     headers: { "User-Agent": UA, "Accept": "text/html,application/xhtml+xml" },
-    signal: AbortSignal.timeout(7500)
+    signal: AbortSignal.timeout(4500)
   });
   if (!response.ok) throw new Error("HTTP " + response.status + " from " + url);
   return response.text();
@@ -248,30 +248,20 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", forceRefresh ? "no-store" : "public, max-age=0, s-maxage=900, stale-while-revalidate=86400");
 
   try {
-    // Start sitemap discovery and the known category fetches together so a slow
-    // sitemap does not add a second full network round-trip to the request time.
-    const discoveryPromise = discoverCategories();
-    const seedCategories = FALLBACK_CATEGORIES.map(item => {
+    // Fetch only the explicit official catalogue sections. Sitemap discovery was
+    // redundant (the parser only recognises these same known sections) and added
+    // another external request to every page load.
+    const categories = FALLBACK_CATEGORIES.map(item => {
       const url = trustedUrl(item.path);
       return { ...item, url: url.href, sourceUrl: url.href, scope: item.scope || "individual", status: item.status || "active" };
     });
-    const seedResultsPromise = Promise.allSettled(seedCategories.map(async category => {
+    const settled = await Promise.allSettled(categories.map(async category => {
       const html = await fetchText(category.url);
       return parsePage(html, category);
     }));
-    const [discovery, seedSettled] = await Promise.all([discoveryPromise, seedResultsPromise]);
-    const knownKeys = new Set(FALLBACK_CATEGORIES.map(item => item.key));
-    const extraCategories = discovery.categories.filter(category => !knownKeys.has(category.key));
-    const extraSettled = await Promise.allSettled(extraCategories.map(async category => {
-      const html = await fetchText(category.url);
-      return parsePage(html, category);
-    }));
-    const categories = [...seedCategories, ...extraCategories];
-    const settled = [...seedSettled, ...extraSettled];
 
     const pages = [];
     const warnings = [];
-    if (discovery.sitemapWarning) warnings.push(discovery.sitemapWarning);
     settled.forEach((result, index) => {
       const category = categories[index];
       if (result.status === "fulfilled") {
