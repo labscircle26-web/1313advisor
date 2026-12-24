@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Dhillon LIC Insurance",
-  "short_name": "Dhillon LIC",
-  "description": "Personal LIC insurance guidance and policy services.",
+  "name": "LIC Insurance Advisor",
+  "short_name": "LIC Advisor",
+  "description": "LIC insurance guidance and policy services.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
